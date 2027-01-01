@@ -3566,7 +3566,7 @@ const Watch = {
   draw() {
     const w = Care.d.watch, c = this.code, live = c && c.exp > API.now(); let h;
     if (w) { this.code = null; const s = this.state(w); h = '<div class="wt-top"><div><div class="wt-hr">' + (w.hr ? w.hr : '–') + '<small>ครั้ง/นาที</small></div><div class="small muted">' + (w.hr ? 'วัด' + this.ago(w.hrTs).replace(/^(?=\d)/, 'เมื่อ ') : 'ยังไม่มีค่าชีพจร') + '</div></div><span class="badge ' + s[0] + '">' + s[1] + '</span></div>' + this.line(w.hrs || []) + '<div class="wt-r"><span>ก้าววันนี้ <b>' + (w.steps || 0).toLocaleString() + '</b></span><span>แบตนาฬิกา <b>' + (w.b ? w.b + '%' : '–') + '</b></span></div>' + (s[0] === 'b-bad' ? '<div class="note bad mt"><i class="fa-solid fa-triangle-exclamation"></i><span>ตอนนี้กด SOS จากนาฬิกาอาจส่งไม่ออก ให้มือถืออยู่ใกล้นาฬิกา เปิดแอป Zepp และต่ออินเทอร์เน็ต</span></div>' : '') + '<p class="small muted mt">ค่าจากนาฬิกาใช้ดูแนวโน้มเท่านั้น ไม่ใช่เครื่องมือแพทย์</p><button class="btn btn-outline-bad btn-block mt" onclick="Watch.off()">ยกเลิกการจับคู่</button>'; }
-    else if (live) { const m = Math.max(0, Math.round((c.exp - API.now()) / 1000)); h = '<p>ในมือถือที่ต่อกับนาฬิกา เปิดแอป Zepp ไปที่แอป FamilyCare ของนาฬิกา แล้วใส่รหัสนี้</p><div class="wt-c">' + c.code.slice(0, 4) + ' ' + c.code.slice(4) + '</div><p class="small muted center">ใช้ได้ครั้งเดียว เหลือเวลา ' + Math.floor(m / 60) + ':' + pad(m % 60) + '</p>'; }
+    else if (live) { const m = Math.max(0, Math.round((c.exp - API.now()) / 1000)); h = '<p>เปิดแอป FamilyCare บนนาฬิกา กด “ใส่รหัส” แล้วพิมพ์รหัสนี้ เปิดแอป Zepp ในมือถือไว้ด้วย</p><div class="wt-c">' + c.code.slice(0, 4) + ' ' + c.code.slice(4) + '</div><p class="small muted center">ใช้ได้ครั้งเดียว เหลือเวลา ' + Math.floor(m / 60) + ':' + pad(m % 60) + '</p>'; }
     else h = '<p>กด SOS จากข้อมือได้ และเห็นชีพจรในแอปนี้ ใช้กับนาฬิกา Amazfit ที่ลงแอป FamilyCare แล้ว</p><div class="note warn mt"><i class="fa-solid fa-mobile-screen"></i><span>ต้องมีมือถือที่ลงแอป Zepp อยู่ใกล้นาฬิกาและต่ออินเทอร์เน็ต ไม่อย่างนั้น SOS จะส่งไม่ออก</span></div><button class="btn btn-primary btn-block btn-lg mt" id="f-wt-go" onclick="Watch.make()">สร้างรหัส</button>';
     if (h !== this._h && !this.mk) { this._h = h; $('#f-wt-b').innerHTML = h; }
   },
@@ -3577,7 +3577,7 @@ const Watch = {
    APP BOOT
    ===================================================================== */
 const Update = {
-  V: 'fc-v3.4.0', busy() { return !!(Call.pc || Room.on || Elder.sos || Elder.sosTimer || Family.sosData || UI.anyOpen()); },
+  V: 'fc-v3.4.1', busy() { return !!(Call.pc || Room.on || Elder.sos || Elder.sosTimer || Family.sosData || UI.anyOpen()); },
   async check() {
     if (!navigator.onLine || this.found) return; let m; try { m = /const V = '([^']+)'/.exec(await (await fetch('sw.js', { cache: 'no-store' })).text()); } catch (e) { return; } if (!m || m[1] === this.V) return; this.found = true;
     const b = document.createElement('button'); b.className = 'upd'; b.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i> มีรุ่นใหม่ แตะเพื่ออัปเดต'; b.onclick = () => { if (this.busy()) return UI.toast('รอจบสายหรือเหตุฉุกเฉินก่อน', 'warn'); location.reload(); }; document.body.appendChild(b);
