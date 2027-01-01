@@ -1,5 +1,5 @@
 /* FamilyCare service worker: เปิดได้แม้เน็ตหลุด + รับแจ้งเตือนฉุกเฉินแม้ปิดแอป */
-const V = 'fc-v3.4.2', SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/badge.png'];
+const V = 'fc-v4.0.0', SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/badge.png'];
 const CDN = ['https://cdn.jsdelivr.net/npm/mqtt@5.18.1/dist/mqtt.min.js', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css',
   'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/webfonts/fa-solid-900.woff2', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/webfonts/fa-regular-400.woff2'];
 const CACHE_HOSTS = ['cdn.jsdelivr.net', 'unpkg.com', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'images.unsplash.com'];
@@ -12,6 +12,7 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
 })()));
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url); if (r.method !== 'GET' || u.pathname.endsWith('/sw.js')) return;   // ให้หน้าเว็บถามรุ่นล่าสุดได้จริง
+  if (r.mode === 'navigate' && !/\/(index\.html)?$/.test(u.pathname)) return;      // หน้าอื่น เช่น หน้าแนะนำแอป ไม่ใช่ตัวแอป ห้ามเอาไปทับหน้าที่เก็บไว้
   if (r.mode === 'navigate') {          // หน้าเว็บ: เอาตัวใหม่ก่อน ถ้าเน็ตช้าเกิน 4 วินาทีหรือหลุด ใช้ตัวที่เก็บไว้
     e.respondWith((async () => {
       const c = await caches.open(V), net = fetch(r).then(x => { if (x.ok) c.put('./', x.clone()); return x; });
@@ -36,6 +37,9 @@ const TEXT = {
   appoint: (n, d) => ['นัดหมอของ' + n, d.text || ''], pill_low: (n, d) => ['ยาของ' + n + ' ใกล้หมด', d.text || ''], no_checkin: (n, d) => [n + ' ยังไม่ได้กดว่าสบายดี', 'ลองโทรไปถามดู'], battery_low: (n, d) => ['แบตหน้าจอของ' + n + ' ใกล้หมด', (d.text || '') + ' บอกให้เสียบสายชาร์จ'],
   scam: n => ['มีคนโทรหา' + n + ' น่าสงสัย', 'โทรหาเดี๋ยวนี้ ก่อนมีการโอนเงิน'], sos_ack: (n, d) => [(d.text || 'ครอบครัว') + ' รับเรื่อง SOS แล้ว', 'SOS ของ' + n], sos_ok: n => [n + ' กดจากนาฬิกาว่าไม่เป็นไรแล้ว', 'โทรถามอีกครั้งเพื่อความแน่ใจ'], health_trend: (n, d) => ['ค่าสุขภาพของ' + n + ' ผิดปกติหลายวัน', d.text || ''], calendar: (n, d) => [d.text || 'วันนี้มีวันสำคัญ', n],
   air: (n, d) => ['อากาศที่บ้าน' + n + ' วันนี้ต้องระวัง', d.text || ''], weekly: (n, d) => ['สรุปสัปดาห์นี้ของ' + n, d.text || ''], group_call: (n, d) => [(d.text || 'ครอบครัว') + ' ชวนคุยสายกลุ่ม', 'แตะเพื่อเข้าร่วม'], pay_ok: (n, d) => ['ต่ออายุเรียบร้อยแล้ว', d.text || ''], pay_no: () => ['สลิปยังไม่ผ่านการตรวจ', 'แตะเพื่อดูรายละเอียด'],
+  geo_out: (n, d) => [n + ' ออกนอกระยะบ้าน', d.text || 'แตะเพื่อดูตำแหน่ง'], geo_in: n => [n + ' กลับเข้าเขตบ้านแล้ว', ''], lost: n => ['ฉุกเฉิน: ' + n + ' หลงทาง', 'แตะเพื่อดูตำแหน่ง'], bed_miss: n => [n + ' ยังไม่ได้ยืนยันปิดแก๊สและล็อกประตู', 'ลองโทรไปถามดู'],
+  pain_bad: (n, d) => [n + ' บอกว่าปวดมาก', d.text || ''], sad: n => [n + ' อาจกำลังรู้สึกแย่', 'โทรไปคุยสักหน่อยไหม'], out_late: (n, d) => [n + ' ยังไม่กลับบ้าน', d.text || ''], turn_due: (n, d) => ['ถึงเวลาพลิกตัว' + n, d.text || ''], weight: (n, d) => ['น้ำหนักของ' + n + ' ลดเร็ว', d.text || ''],
+  pill_exp: (n, d) => ['ยาของ' + n + ' ใกล้หมดอายุ', d.text || ''], vac_due: (n, d) => ['ใกล้วันฉีดวัคซีนของ' + n, d.text || ''], no_stool: (n, d) => [n + ' ท้องผูกหลายวัน', d.text || ''], joined: (n, d) => [(d.text || 'มีคน') + ' เข้าร่วมแล้ว', 'ช่วยดูแล' + n], ref: (n, d) => ['ได้วันใช้ฟรีเพิ่ม', d.text || ''],
   test: () => ['แจ้งเตือนใช้งานได้แล้ว', 'ถ้ามี SOS จะเด้งขึ้นมาแบบนี้']
 };
 self.addEventListener('push', e => e.waitUntil((async () => {
@@ -48,7 +52,7 @@ self.addEventListener('push', e => e.waitUntil((async () => {
       const r = await api({ url: c.url, token: k.token }, { action: 'alerts' }), since = last[k.id] || 0, now = r.now || Date.now(), al = r.alerts || [];
       const list = al.filter(a => now - a.ts < 864e5 && (a.ts > since || (a.type === 'SOS' && !a.ackBy && now - a.ts < 3600e3))).slice(0, 4);
       for (const a of list.reverse()) {
-        if (a.ackBy) continue; const t = (TEXT[a.type] || TEXT.test)(k.name || 'ผู้สูงอายุ', a.data || {}), hot = a.type === 'SOS' || a.type === 'INACTIVITY', body = t[1] + (hot && r.duty ? ' เวรวันนี้: ' + r.duty : '');
+        if (a.ackBy) continue; const t = (TEXT[a.type] || TEXT.test)(k.name || 'ผู้สูงอายุ', a.data || {}), hot = a.type === 'SOS' || a.type === 'INACTIVITY' || a.type === 'lost', body = t[1] + (hot && r.duty ? ' เวรวันนี้: ' + r.duty : '');
         await self.registration.showNotification(t[0], Object.assign({}, base, { body: body, tag: 'fc-' + a.aid, timestamp: a.ts, requireInteraction: hot, vibrate: hot ? [500, 200, 500, 200, 500, 200, 900] : [200], data: { aid: a.aid, type: a.type, id: k.id }, actions: hot ? [{ action: 'ack', title: 'รับทราบ กำลังไป' }, { action: 'open', title: 'เปิดดู' }] : [] })); shown++;
       }
       if (al.length) last[k.id] = Math.max(since, ...al.map(a => a.ts));
