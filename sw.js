@@ -1,5 +1,5 @@
 /* FamilyCare service worker: เปิดได้แม้เน็ตหลุด + รับแจ้งเตือนฉุกเฉินแม้ปิดแอป */
-const V = 'fc-v3.4.1', SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/badge.png'];
+const V = 'fc-v3.4.2', SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/badge.png'];
 const CDN = ['https://cdn.jsdelivr.net/npm/mqtt@5.18.1/dist/mqtt.min.js', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css',
   'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/webfonts/fa-solid-900.woff2', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/webfonts/fa-regular-400.woff2'];
 const CACHE_HOSTS = ['cdn.jsdelivr.net', 'unpkg.com', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'images.unsplash.com'];
@@ -34,7 +34,7 @@ const TEXT = {
   offline: n => ['หน้าจอของ' + n + ' ขาดการติดต่อ', 'ตรวจสอบไฟและอินเทอร์เน็ตที่บ้าน'], call_request: n => [n + ' อยากให้โทรกลับ', 'แตะเพื่อโทรหา'],
   pill_missed: (n, d) => [n + ' ยังไม่ได้ทานยา', d.text || ''], health_flag: (n, d) => ['ค่าสุขภาพของ' + n + ' ต้องระวัง', d.text || ''], mood_low: (n, d) => [n + ' รู้สึก' + (d.text || 'ไม่ค่อยดี'), 'โทรไปคุยสักหน่อยไหม'],
   appoint: (n, d) => ['นัดหมอของ' + n, d.text || ''], pill_low: (n, d) => ['ยาของ' + n + ' ใกล้หมด', d.text || ''], no_checkin: (n, d) => [n + ' ยังไม่ได้กดว่าสบายดี', 'ลองโทรไปถามดู'], battery_low: (n, d) => ['แบตหน้าจอของ' + n + ' ใกล้หมด', (d.text || '') + ' บอกให้เสียบสายชาร์จ'],
-  scam: n => ['มีคนโทรหา' + n + ' น่าสงสัย', 'โทรหาเดี๋ยวนี้ ก่อนมีการโอนเงิน'], sos_ack: (n, d) => [(d.text || 'ครอบครัว') + ' รับเรื่อง SOS แล้ว', 'SOS ของ' + n], health_trend: (n, d) => ['ค่าสุขภาพของ' + n + ' ผิดปกติหลายวัน', d.text || ''], calendar: (n, d) => [d.text || 'วันนี้มีวันสำคัญ', n],
+  scam: n => ['มีคนโทรหา' + n + ' น่าสงสัย', 'โทรหาเดี๋ยวนี้ ก่อนมีการโอนเงิน'], sos_ack: (n, d) => [(d.text || 'ครอบครัว') + ' รับเรื่อง SOS แล้ว', 'SOS ของ' + n], sos_ok: n => [n + ' กดจากนาฬิกาว่าไม่เป็นไรแล้ว', 'โทรถามอีกครั้งเพื่อความแน่ใจ'], health_trend: (n, d) => ['ค่าสุขภาพของ' + n + ' ผิดปกติหลายวัน', d.text || ''], calendar: (n, d) => [d.text || 'วันนี้มีวันสำคัญ', n],
   air: (n, d) => ['อากาศที่บ้าน' + n + ' วันนี้ต้องระวัง', d.text || ''], weekly: (n, d) => ['สรุปสัปดาห์นี้ของ' + n, d.text || ''], group_call: (n, d) => [(d.text || 'ครอบครัว') + ' ชวนคุยสายกลุ่ม', 'แตะเพื่อเข้าร่วม'], pay_ok: (n, d) => ['ต่ออายุเรียบร้อยแล้ว', d.text || ''], pay_no: () => ['สลิปยังไม่ผ่านการตรวจ', 'แตะเพื่อดูรายละเอียด'],
   test: () => ['แจ้งเตือนใช้งานได้แล้ว', 'ถ้ามี SOS จะเด้งขึ้นมาแบบนี้']
 };
