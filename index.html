@@ -1358,13 +1358,15 @@ const newAid = () => 'a-' + Date.now().toString(36) + '-' + randId();
 /* =====================================================================
    PUSH — แจ้งเตือนถึงมือถือแม้ปิดแอป
    ===================================================================== */
+const InApp = /median/i.test(navigator.userAgent);
+function askAppLocation() { try { if (/MedianAndroid/i.test(navigator.userAgent)) window.median.android.geoLocation.promptLocationServices(); } catch (e) {} }
 const Push = {
   reg: null,
   async init() { if (!('serviceWorker' in navigator)) return; try { this.reg = await navigator.serviceWorker.register('sw.js'); } catch (e) { console.warn('sw', e); } },
   supported() { return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; },
   iosNeedsInstall() { return /iphone|ipad|ipod/i.test(navigator.userAgent) && !(navigator.standalone || matchMedia('(display-mode: standalone)').matches); },
   async state() {
-    if (this.iosNeedsInstall()) return 'install'; if (!this.supported()) return 'none';
+    if (InApp) return 'app'; if (this.iosNeedsInstall()) return 'install'; if (!this.supported()) return 'none';
     if (Notification.permission === 'denied') return 'denied'; if (Notification.permission !== 'granted') return 'off';
     const r = await navigator.serviceWorker.ready; return (await r.pushManager.getSubscription()) ? 'on' : 'off';
   },
@@ -1706,7 +1708,7 @@ const Elder = {
   K(k) { return 'fc:e:' + this.id + ':' + k; },
 
   start(s) {
-    this.id = s.id; Call.init('elder', this.id);
+    this.id = s.id; Call.init('elder', this.id); if (InApp) setTimeout(askAppLocation, 2500);
     this.loadCache(); this.hf = HealthForm($('#e-hf'));
     $('#e-mood-grid').innerHTML = MOODS.map(m => '<button class="mood-btn" data-k="' + m.k + '" onclick="Elder.setMood(' + m.k + ')"><span>' + m.e + '</span>' + m.l + '</button>').join('');
     this.renderAll();
@@ -2255,7 +2257,8 @@ const Family = {
     const st = await Push.state(), on = st === 'on', M = {
       on: ['', 'fa-circle-check', 'เครื่องนี้เปิดรับแล้ว', 'SOS จะเด้งเข้ามาแม้ปิดแอปอยู่'], off: ['warn', 'fa-bell-slash', 'เครื่องนี้ยังไม่ได้เปิด', 'ถ้าปิดแอปอยู่ จะไม่รู้ว่ามี SOS'],
       denied: ['bad', 'fa-ban', 'เบราว์เซอร์บล็อกการแจ้งเตือนไว้', 'เปิดการตั้งค่าของเบราว์เซอร์ แล้วอนุญาตการแจ้งเตือนให้เว็บนี้'],
-      install: ['warn', 'fa-mobile-screen', 'iPhone / iPad ต้องเพิ่มลงหน้าจอโฮมก่อน', 'เปิดเว็บนี้ใน Safari กดปุ่มแชร์ เลือก "เพิ่มไปยังหน้าจอโฮม" แล้วเปิดจากไอคอนใหม่'], none: ['bad', 'fa-circle-xmark', 'เบราว์เซอร์นี้ไม่รองรับ', 'ลองใช้ Chrome บน Android หรือ Safari บน iPhone'] }[st];
+      install: ['warn', 'fa-mobile-screen', 'iPhone / iPad ต้องเพิ่มลงหน้าจอโฮมก่อน', 'เปิดเว็บนี้ใน Safari กดปุ่มแชร์ เลือก "เพิ่มไปยังหน้าจอโฮม" แล้วเปิดจากไอคอนใหม่'],
+      app: ['bad', 'fa-bell-slash', 'แอปนี้ยังรับ SOS ตอนปิดแอปไม่ได้', 'ตอนนี้ให้เปิดแอปค้างไว้ หรือเปิด dulae.vercel.app ใน Chrome แล้วกดเปิดแจ้งเตือนที่นั่นด้วย'], none: ['bad', 'fa-circle-xmark', 'เบราว์เซอร์นี้ไม่รองรับ', 'ลองใช้ Chrome บน Android หรือ Safari บน iPhone'] }[st];
     $('#f-bell').className = 'fa-solid ' + (on ? 'fa-bell txt-ok' : 'fa-bell-slash txt-warn'); $('#f-nopush').hidden = on || !this.synced || !this.vapid;
     $('#f-nt-state').innerHTML = '<div class="note ' + M[0] + '"><i class="fa-solid ' + M[1] + '"></i><div><b>' + M[2] + '</b><div>' + M[3] + '</div></div></div>'; $('#f-nt-on').hidden = st !== 'off'; $('#f-nt-test').hidden = !on;
   },
