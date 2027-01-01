@@ -542,6 +542,8 @@ body.night .ss-sos{display:flex;position:relative;width:auto;margin:0 6vw calc(5
 .emg .card{margin-bottom:14px}.emg .al{background:var(--bad-soft);color:var(--bad);font-size:1.3rem;font-weight:700;padding:16px 18px;border-radius:var(--r-lg);margin-bottom:14px;line-height:1.45}
 @media(prefers-reduced-motion:reduce){.mic-pulse,.rec.on .rec-b{animation:none}}
 .upd{position:fixed;top:calc(12px + var(--safe-t));left:50%;transform:translateX(-50%);z-index:890;background:#F7B267;color:#3A1B02;font-weight:700;padding:13px 22px;border-radius:99px;box-shadow:var(--shadow-2);white-space:nowrap}body[data-app=elder] .upd{font-size:1.2rem;padding:16px 26px}
+.e-shout{display:inline-flex;align-items:center;gap:10px;margin-top:10px;padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.12);color:inherit;font-weight:600;font-size:1.02rem;text-align:left}.e-shout.hot{background:#F7B267;color:#3A1B02}
+.sh-dots{display:flex;justify-content:center;gap:16px;font-size:2rem}
 </style>
 <style id="dynamic-css"></style>
 </head>
@@ -659,6 +661,7 @@ body.night .ss-sos{display:flex;position:relative;width:auto;margin:0 6vw calc(5
         <div class="e-clock" id="e-clock">--:--</div>
         <div class="e-date" id="e-date"></div>
         <div class="e-day" id="e-day"></div>
+        <button class="e-shout" id="e-shout-c" hidden onclick="Shout.tap()"></button>
         <div class="e-next" id="e-next" hidden></div>
         <button class="e-checkin" id="e-checkin" hidden onclick="Elder.checkIn()"><i class="fa-solid fa-sun"></i> ตื่นแล้ว สบายดี</button>
       </section>
@@ -853,6 +856,15 @@ body.night .ss-sos{display:flex;position:relative;width:auto;margin:0 6vw calc(5
   <h2 id="e-ls-t" style="margin:16px 0 8px">พูดได้เลยค่ะ</h2>
   <p class="muted" id="e-ls-s">เช่น “โทรหาลูก” “วันนี้กินยาอะไร” “นัดหมอวันไหน” “กี่โมงแล้ว”</p>
   <button class="btn btn-soft btn-block btn-lg mt" data-close>ปิด</button>
+</div></div>
+
+<div class="sheet center" id="e-shout" data-dismiss="no"><div class="sheet-panel center">
+  <div class="mic-pulse" id="e-sh-m" hidden><i class="fa-solid fa-microphone"></i></div>
+  <div class="sh-dots" id="e-sh-d"></div>
+  <h2 id="e-sh-t" style="margin:12px 0 8px"></h2><p class="muted" id="e-sh-s"></p>
+  <button class="btn btn-primary btn-block btn-lg mt" id="e-sh-b" onclick="Shout.take()"></button>
+  <p class="xs muted mt">เครื่องจำเฉพาะเสียงคนที่อัด เก็บไว้ในเครื่องนี้ ไม่ส่งเสียงออกไปไหน</p>
+  <button class="btn btn-ghost btn-block" data-close>ปิด</button>
 </div></div>
 
 <!-- สายกลุ่ม (ใช้ร่วมกันทั้งสองฝั่ง) -->
@@ -1154,10 +1166,12 @@ body.night .ss-sos{display:flex;position:relative;width:auto;margin:0 6vw calc(5
   <h3>เตือนความร้อนและฝุ่น</h3><p class="muted small mb" id="f-cr-area">ยังไม่ได้ตั้งที่อยู่</p>
   <div class="grid-2"><button class="btn btn-soft" id="f-cr-a1" onclick="Care.areaSet(true)"><i class="fa-solid fa-display"></i> ใช้ที่ตั้งหน้าจอ</button><button class="btn btn-soft" id="f-cr-a2" onclick="Care.areaSet(false)"><i class="fa-solid fa-mobile-screen"></i> ใช้ที่ตั้งมือถือนี้</button></div>
   <div class="divider"></div>
-  <h3>สั่งด้วยเสียง (ทดลอง)</h3><p class="muted small mb">ใช้ได้เมื่อหน้าจอเปิดด้วย Chrome ใช้ในแอปที่ติดตั้งไม่ได้ เสียงจะถูกส่งให้ Google แปลงเป็นข้อความ</p>
-  <div class="row-wrap"><button type="button" class="toggle" id="f-cr-vc" aria-pressed="false" onclick="Care.tog(this)">ปิดอยู่</button><span>ปุ่มสั่งด้วยเสียง</span></div>
-  <div class="row-wrap mt"><button type="button" class="toggle" id="f-cr-vs" aria-pressed="false" onclick="Care.tog(this)">ปิดอยู่</button><span>ตะโกน “ช่วยด้วย” แทนกด SOS</span></div>
-  <p class="xs muted mt">แบบตะโกนจะเปิดไมค์ฟังตลอดเวลา และอาจฟังพลาดได้ ห้ามใช้แทนปุ่ม SOS</p>
+  <h3>ตะโกน “ช่วยด้วย” แทนกด SOS</h3><p class="muted small mb">เปิดแล้วไปที่หน้าจอ กดอัดเสียงผู้สูงอายุ 3 ครั้ง ใช้ได้ทุกเบราว์เซอร์และในแอป เสียงไม่ออกนอกเครื่อง</p>
+  <div class="row-wrap"><button type="button" class="toggle" id="f-cr-vs" aria-pressed="false" onclick="Care.tog(this)">ปิดอยู่</button><span class="badge" id="f-cr-vst" hidden></span></div>
+  <p class="xs muted mt">เป็นตัวช่วยเสริม อาจไม่ได้ยินถ้าเสียงเบา อยู่ไกล หรือทีวีดัง ห้ามใช้แทนปุ่ม SOS</p>
+  <div class="divider"></div>
+  <h3>ปุ่มสั่งด้วยเสียง (ทดลอง)</h3><p class="muted small mb">ใช้ได้เฉพาะหน้าจอที่เปิดด้วย Chrome ใช้ใน Brave หรือในแอปไม่ได้ เสียงจะถูกส่งให้ Google แปลงเป็นข้อความ</p>
+  <div class="row-wrap"><button type="button" class="toggle" id="f-cr-vc" aria-pressed="false" onclick="Care.tog(this)">ปิดอยู่</button></div>
   <button class="btn btn-primary btn-block btn-lg mt" id="f-cr-go" onclick="Care.careSave()">บันทึก</button>
   <button class="btn btn-ghost btn-block" data-close>ปิด</button>
 </div></div>
@@ -1525,7 +1539,10 @@ const Theme = {
 const Voice = {
   v: null,
   init() { if (!('speechSynthesis' in window)) return; const pick = () => { const vs = speechSynthesis.getVoices(); this.v = vs.find(x => /^th/i.test(x.lang)) || null; }; pick(); speechSynthesis.onvoiceschanged = pick; },
-  say(t, rate) { if (!('speechSynthesis' in window)) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'th-TH'; if (this.v) u.voice = this.v; u.rate = rate || 0.9; speechSynthesis.speak(u); } catch (e) {} }
+  /* เบราว์เซอร์มักกลืนประโยคที่พูดทันทีหลังสั่งหยุด จึงเว้นจังหวะ ลองซ้ำถ้าไม่ออกเสียง และไม่ให้เรื่องเล็กพูดแทรกเรื่องฉุกเฉิน (pri สูง = สำคัญกว่า) */
+  say(t, rate, pri) { if (!('speechSynthesis' in window)) return; pri = pri || 0; const c = this.cur, was = speechSynthesis.speaking || speechSynthesis.pending; if (c && c.pri > pri && Date.now() - c.at < 15000) return; if (was) try { speechSynthesis.cancel(); } catch (e) {} const j = this.cur = { t: t, rate: rate || 0.9, pri: pri, at: Date.now(), n: 0 }; setTimeout(() => this.go(j), was ? 120 : 0); },
+  go(j) { if (this.cur !== j) return; try { const u = this.u = new SpeechSynthesisUtterance(j.t), end = () => { if (this.cur === j && j.u === u) this.cur = null; }; j.u = u; u.lang = 'th-TH'; if (this.v) u.voice = this.v; u.rate = j.rate; u.onstart = () => { j.on = true; }; u.onend = u.onerror = end; speechSynthesis.resume(); speechSynthesis.speak(u); setTimeout(() => { if (this.cur !== j || j.on) return; if (j.n++ < 1) { try { speechSynthesis.cancel(); } catch (e) {} this.cur = j; setTimeout(() => this.go(j), 150); } else this.cur = null; }, 2000); } catch (e) { this.cur = null; } },
+  hush() { this.cur = null; try { speechSynthesis.cancel(); } catch (e) {} }
 };
 
 const Beep = {
@@ -2141,7 +2158,7 @@ const Elder = {
   },
   beat() {
     const b = this.batt;
-    Bus.pub(Bus.t(this.id, 'status', 'heartbeat'), { t: Date.now(), b: b ? Math.round(b.level * 100) : null, c: b ? b.charging : null, ss: document.body.classList.contains('ss') });
+    Bus.pub(Bus.t(this.id, 'status', 'heartbeat'), { t: Date.now(), b: b ? Math.round(b.level * 100) : null, c: b ? b.charging : null, v: Shout.st, ss: document.body.classList.contains('ss') });
   },
 
   /* ---------- render ---------- */
@@ -2247,7 +2264,7 @@ const Elder = {
     $('#e-rem-title').textContent = 'ถึงเวลาทานยามื้อ' + slotLabel(k) + 'แล้วค่ะ';
     $('#e-rem-list').innerHTML = pend.map(p => '<div class="item"><i class="fa-solid fa-capsules txt-ok"></i><div class="grow" style="text-align:left"><b>' + esc(p.name) + '</b>' + (p.note ? '<div class="small muted">' + esc(p.note) + '</div>' : '') + '</div></div>').join('');
     UI.open('e-reminder'); this.flash(3000); Beep.tone(880, .3, .35);
-    Voice.say((fullName(this.profile) || '') + ' คะ ถึงเวลาทานยามื้อ' + slotLabel(k) + 'แล้วค่ะ มียา ' + pend.map(p => p.name).join(' ') + ' ค่ะ');
+    Voice.say((fullName(this.profile) || '') + ' คะ ถึงเวลาทานยามื้อ' + slotLabel(k) + 'แล้วค่ะ มียา ' + pend.map(p => p.name).join(' ') + ' ค่ะ', 0.9, 1);
   },
   reminderDone() {
     const k = this.remSlot; UI.close('e-reminder'); if (!k) return;
@@ -2408,14 +2425,14 @@ const Elder = {
   sosStart() {
     if (this.sosTimer) return; if (this.sos) { $('#e-sos-state').dataset.state = 'sent'; UI.open('e-sos'); this.sosRender(); return; } let n = 5;
     $('#e-sos-state').dataset.state = 'count'; $('#e-sos-n').textContent = n; UI.open('e-sos');
-    Voice.say('กำลังจะส่งสัญญาณขอความช่วยเหลือ ถ้ากดผิดให้กดยกเลิกค่ะ');
+    Voice.say('กำลังจะส่งสัญญาณขอความช่วยเหลือ ถ้ากดผิดให้กดยกเลิกค่ะ', 0.9, 2);
     this.sosTimer = setInterval(() => { n--; $('#e-sos-n').textContent = n; Beep.tone(1046, .12, .3); if (n <= 0) this.sosNow(); }, 1000);
   },
   /* ส่งทันทีสองทาง (MQTT + เซิร์ฟเวอร์) ไม่รอ GPS และบอกสถานะตามจริง */
   sosNow() {
     clearInterval(this.sosTimer); this.sosTimer = null; if (this.sos) return;
     this.sos = { aid: newAid(), ts: API.now(), start: Date.now(), live: false, cloud: false, devices: 0, seen: false, tries: 0 };
-    this.flash(4000); vibrate([300, 100, 300]); Voice.say('กำลังส่งสัญญาณหาลูกหลานค่ะ'); this.sosBegin();
+    this.flash(4000); vibrate([300, 100, 300]); Voice.say('กำลังส่งสัญญาณหาลูกหลานค่ะ', 0.9, 2); this.sosBegin();
   },
   sosResume() { const o = store.get(this.K('sos'), null); if (!o || API.now() - o.ts > 60 * 60e3) return store.del(this.K('sos')); this.sos = Object.assign(o, { live: false, seen: false, start: Date.now(), tries: 0 }); this.sosBegin(); },
   sosBegin() {
@@ -2432,7 +2449,7 @@ const Elder = {
     if (Bus.up()) Bus.pub(Bus.t(this.id, 'status', 'sos'), p, { qos: 1 }).then(ok => { if (ok && this.sos === S) { S.live = true; this.sosRender(); } });
     if (S.cloud || S.busy || S.noCloud) return; S.busy = true; S.tries++;
     const r = await API.call(Object.assign({ action: 'sos', aid: S.aid, type: 'SOS', b: b }, S.loc || {}), { timeout: 15000 }); S.busy = false; if (this.sos !== S) return;
-    if (r.status === 'success') { S.cloud = true; S.devices = r.devices || 0; store.set(this.K('sos'), { aid: S.aid, ts: S.ts, cloud: true, devices: S.devices }); if (!S.said) { S.said = true; Voice.say('ส่งสัญญาณถึงระบบแล้วค่ะ'); } this.sosLoc(S); }
+    if (r.status === 'success') { S.cloud = true; S.devices = r.devices || 0; store.set(this.K('sos'), { aid: S.aid, ts: S.ts, cloud: true, devices: S.devices }); if (!S.said) { S.said = true; Voice.say('ส่งสัญญาณถึงระบบแล้วค่ะ', 0.9, 2); } this.sosLoc(S); }
     else if (/UNKNOWN_ACTION/.test(r.message || '')) S.noCloud = true;
     this.sosRender();
   },
@@ -2445,7 +2462,7 @@ const Elder = {
     const S = this.sos; if (!S || $('#e-sos-state').dataset.state !== 'sent') return;
     const sent = S.live || S.cloud, slow = !sent && Date.now() - S.start > 7000, li = (c, ic, t, sub) => '<li class="' + c + '"><i class="fa-solid ' + ic + '"></i><div>' + t + (sub ? '<small>' + sub + '</small>' : '') + '</div></li>';
     $('#e-sos-h').textContent = S.seen ? 'ลูกหลานเห็นแล้ว' : sent ? 'ส่งสัญญาณแล้ว' : slow ? 'ยังส่งไม่สำเร็จ' : 'กำลังส่งสัญญาณ';
-    if (slow && !S.warned) { S.warned = true; Voice.say('ยังส่งไม่สำเร็จค่ะ กรุณากดโทรที่ปุ่มด้านล่าง'); }
+    if (slow && !S.warned) { S.warned = true; Voice.say('ยังส่งไม่สำเร็จค่ะ กรุณากดโทรที่ปุ่มด้านล่าง', 0.9, 2); }
     const html = li(sent ? 'ok' : slow ? 'fail' : 'now', sent ? 'fa-check' : slow ? 'fa-xmark' : 'fa-circle-notch fa-spin', sent ? 'ส่งออกจากเครื่องนี้แล้ว' : slow ? ($('#e-relogin').hidden ? 'อินเทอร์เน็ตขัดข้อง' : 'เครื่องนี้ต้องเข้าสู่ระบบใหม่ก่อน') : 'กำลังส่ง', slow ? 'กดโทรด้านล่างได้เลย ระบบจะลองส่งซ้ำให้เรื่อย ๆ' : '')
       + (S.devices ? li('ok', 'fa-check', 'เด้งเตือนที่มือถือลูกหลาน ' + S.devices + ' เครื่อง', '') : '')
       + li(S.seen ? 'ok' : 'now', S.seen ? 'fa-check' : 'fa-hourglass-half', S.seen ? 'ลูกหลานเปิดดูแล้ว' : 'รอลูกหลานรับทราบ', S.seen ? 'กำลังติดต่อกลับ' : 'ถ้าเจ็บหนักหรือรอนาน ให้กดโทรด้านล่าง');
@@ -2454,14 +2471,14 @@ const Elder = {
   sosEnd() { clearInterval(this.sosLoop); this.sos = null; store.del(this.K('sos')); $('.e-sos-t').textContent = 'ขอความช่วยเหลือด่วน'; document.body.classList.remove('flash'); },
   sosAck(p) {
     const d = typeof p === 'object' ? p : parseJSON(p, { by: p }) || {}; if (d.aid && this.sos && d.aid !== this.sos.aid) return; if (!this.sos && d.aid) return;
-    this.sosEnd(); this.wake(); const by = d.by || 'ลูกหลาน'; $('#e-sos-by').textContent = by + ' รับทราบแล้ว'; $('#e-sos-state').dataset.state = 'ack'; UI.open('e-sos'); Voice.say(by + 'รับทราบแล้วค่ะ อยู่ในที่ปลอดภัย แล้วรอสักครู่นะคะ');
+    this.sosEnd(); this.wake(); const by = d.by || 'ลูกหลาน'; $('#e-sos-by').textContent = by + ' รับทราบแล้ว'; $('#e-sos-state').dataset.state = 'ack'; UI.open('e-sos'); Voice.say(by + 'รับทราบแล้วค่ะ อยู่ในที่ปลอดภัย แล้วรอสักครู่นะคะ', 0.9, 2);
   },
   async sosStop() {
     if (!(await UI.confirm('ลูกหลานจะได้รับข้อความว่าไม่เป็นไรแล้ว', { title: 'ยกเลิกการขอความช่วยเหลือ?', ok: 'ไม่เป็นไรแล้ว', cancel: 'ยังต้องการความช่วยเหลือ' }))) return;
     const S = this.sos; if (S) { Bus.pub(Bus.t(this.id, 'status', 'sos_cancel'), { aid: S.aid, ts: API.now() }, { qos: 1 }); if (S.cloud) API.write({ action: 'ackAlert', aid: S.aid, by: 'ผู้สูงอายุแจ้งว่าไม่เป็นไรแล้ว' }); }
     this.sosEnd(); UI.close('e-sos');
   },
-  sosCancel() { clearInterval(this.sosTimer); this.sosTimer = null; UI.close('e-sos'); },
+  sosCancel() { clearInterval(this.sosTimer); this.sosTimer = null; Voice.hush(); UI.close('e-sos'); },
   sosClose() { UI.close('e-sos'); },
 
   /* ---------- pill camera ---------- */
@@ -2591,7 +2608,7 @@ const Family = {
     }
   },
   onBeat(d) {
-    this.lastBeat = Date.now(); const b = $('#f-online'); b.className = 'badge b-ok'; b.innerHTML = '<span class="dot"></span> ออนไลน์';
+    this.lastBeat = Date.now(); Care.shout(d.v); const b = $('#f-online'); b.className = 'badge b-ok'; b.innerHTML = '<span class="dot"></span> ออนไลน์';
     if (d.b != null) { const bt = $('#f-batt'); bt.hidden = false; bt.className = 'badge ' + (d.b <= 20 && !d.c ? 'b-bad' : ''); bt.innerHTML = '<i class="fa-solid fa-battery-' + (+d.b > 75 ? 'full' : +d.b > 50 ? 'three-quarters' : +d.b > 25 ? 'half' : 'quarter') + '"></i> ' + (+d.b) + '%' + (d.c ? ' กำลังชาร์จ' : ''); }
     this.renderLast();
     clearTimeout(this.beatTO); this.beatTO = setTimeout(() => { b.className = 'badge b-bad'; b.innerHTML = '<span class="dot"></span> ออฟไลน์'; }, CFG.OFFLINE_MS);
@@ -3157,7 +3174,8 @@ const Emg = {
 /* =====================================================================
    v3.2 หน้าจอผู้สูงอายุ
    ===================================================================== */
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+/* Brave มีคำสั่งนี้แต่ปิดบริการไว้ จึงถือว่าใช้ไม่ได้ */
+let SR = navigator.brave || InApp ? null : window.SpeechRecognition || window.webkitSpeechRecognition;
 Object.assign(Elder, {
   x: { care: {}, clips: [], days: [] }, air: null,
   xStart() {
@@ -3173,7 +3191,7 @@ Object.assign(Elder, {
     $('#e-checkin').hidden = this.checked() || h < 4 || h >= 15;
     $('#e-day').innerHTML = ev.map(e => '<span><i class="fa-solid ' + (e.holy ? 'fa-dharmachakra' : 'fa-cake-candles') + '"></i>วันนี้' + (/^วัน/.test(e.t) ? '' : ' ') + esc(e.t) + '</span>').join('') + (!ev.some(e => e.holy) && tm.length ? '<span><i class="fa-solid fa-dharmachakra"></i>พรุ่งนี้' + esc(tm[0].t) + '</span>' : '') + airChips(this.air);
     const n = (this.x.clips || []).filter(c => !c.heard).length, b = $('#e-clip-n'); b.hidden = !n; b.textContent = n;
-    $('#e-voice-tile').hidden = !(SR && !InApp && care.voice && care.voice.cmd);
+    $('#e-voice-tile').hidden = !(SR && care.voice && care.voice.cmd);
   },
   async loadAir() { const a = (this.x.care || {}).area; if (!a || !a.lat) return; const r = await API.call({ action: 'air' }); if (r.status === 'success') { this.air = r.air; this.xRender(); } },
   /* เช็กอินตอนเช้า */
@@ -3232,10 +3250,10 @@ const Move = {
 const Listen = {
   r: null,
   open() {
-    if (!SR || Call.pc || Room.on) return; Shout.pause(); try { speechSynthesis.cancel(); } catch (e) {} $('#e-ls-t').textContent = 'พูดได้เลยค่ะ'; UI.open('e-listen');
+    if (!SR || Call.pc || Room.on) return; Shout.stop(); try { speechSynthesis.cancel(); } catch (e) {} $('#e-ls-t').textContent = 'พูดได้เลยค่ะ'; UI.open('e-listen');
     const r = this.r = new SR(); r.lang = 'th-TH'; r.interimResults = true; r.maxAlternatives = 1; let got = '';
     r.onresult = e => { const x = e.results[e.results.length - 1]; got = x[0].transcript; $('#e-ls-t').textContent = got; if (x.isFinal) { const t = got; got = ''; this.close(); this.run(t); } };
-    r.onerror = e => { if (e.error === 'not-allowed') UI.toast('ยังไม่ได้อนุญาตไมโครโฟน', 'bad'); }; r.onend = () => { if (this.r === r) { this.close(); if (got) this.run(got); } }; try { r.start(); } catch (e) { this.close(); }
+    r.onerror = e => { if (e.error === 'not-allowed') UI.toast('ยังไม่ได้อนุญาตไมโครโฟน', 'bad'); else if (e.error === 'network' || e.error === 'service-not-allowed') { SR = null; UI.toast('เบราว์เซอร์นี้สั่งด้วยเสียงไม่ได้ ให้เปิดหน้าจอด้วย Chrome', 'warn', 7000); Elder.xRender(); } else if (e.error === 'no-speech') UI.toast('ไม่ได้ยินเสียง ลองพูดใหม่', 'info'); }; r.onend = () => { if (this.r === r) { this.close(); if (got) this.run(got); } }; try { r.start(); } catch (e) { this.close(); }
   },
   close() { const r = this.r; this.r = null; if (r) try { r.stop(); } catch (e) {} if (UI.isOpen('e-listen')) UI.close('e-listen'); setTimeout(() => Shout.sync(), 1500); },
   run(t) {
@@ -3251,16 +3269,88 @@ const Listen = {
   }
 };
 UI.onClose['e-listen'] = () => { if (Listen.r) Listen.close(); };
-/* ตะโกนขอความช่วยเหลือ: ปิดไว้เป็นค่าเริ่มต้น เป็นตัวช่วยเสริม ไม่แทนปุ่ม SOS ยังนับถอยหลัง 5 วินาทีให้ยกเลิกได้ */
-const Shout = {
-  r: null, hold: false,
-  want() { const v = (Elder.x.care || {}).voice; return !!(SR && !InApp && v && v.shout) && !this.hold && !Call.pc && !Room.on && !Listen.r && !Elder.sos && !document.hidden; },
-  pause() { const r = this.r; this.r = null; if (r) try { r.abort(); } catch (e) {} },
-  sync() { if (document.body.dataset.app !== 'elder') return; if (!this.want()) return this.pause(); if (this.r) return; const r = this.r = new SR(); r.lang = 'th-TH'; r.continuous = true; r.interimResults = true;
-    r.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) if (/ช่วยด้วย|ช่วยที|ช่วยฉันด้วย/.test(e.results[i][0].transcript.replace(/\s/g, ''))) { this.pause(); Elder.wake(); Elder.sosStart(); return; } };
-    r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') this.hold = true; }; r.onend = () => { if (this.r === r) { this.r = null; setTimeout(() => this.sync(), 1200); } }; try { r.start(); } catch (e) { this.r = null; } }
+/* ตัวฟังคำขอความช่วยเหลือในเครื่อง: เทียบเสียงกับตัวอย่างที่เจ้าของเสียงอัดไว้ (MFCC + DTW) ไม่ส่งเสียงออกไปไหน */
+const KW = (() => {
+  const SR = 16000, N = 512, WIN = 400, HOP = 160, NM = 26, NC = 12, win = Float32Array.from({ length: WIN }, (_, i) => .54 - .46 * Math.cos(2 * Math.PI * i / (WIN - 1)));
+  const mel = f => 1127 * Math.log(1 + f / 700), inv = m => 700 * (Math.exp(m / 1127) - 1), pts = Array.from({ length: NM + 2 }, (_, i) => inv(mel(120) + (mel(6800) - mel(120)) * i / (NM + 1)) * N / SR);
+  const fb = Array.from({ length: NM }, (_, m) => { const o = []; for (let k = Math.ceil(pts[m]); k < pts[m + 2]; k++) o.push([k, k <= pts[m + 1] ? (k - pts[m]) / (pts[m + 1] - pts[m]) : (pts[m + 2] - k) / (pts[m + 2] - pts[m + 1])]); return o; });
+  const dct = Array.from({ length: NC }, (_, c) => Float32Array.from({ length: NM }, (_, m) => Math.cos(Math.PI * (c + 1) * (m + .5) / NM) * (1 + 11 * Math.sin(Math.PI * (c + 1) / 22)) / 6));
+  const re = new Float32Array(N), im = new Float32Array(N), cosT = Float32Array.from({ length: N / 2 }, (_, i) => Math.cos(2 * Math.PI * i / N)), sinT = Float32Array.from({ length: N / 2 }, (_, i) => Math.sin(2 * Math.PI * i / N)), rev = Uint16Array.from({ length: N }, (_, i) => { let r = 0; for (let b = 0; b < 9; b++) r = r << 1 | i >> b & 1; return r; });
+  function fft() { for (let s = 1; s < N; s <<= 1) { const d = N / (2 * s); for (let i = 0; i < N; i += 2 * s) for (let j = 0; j < s; j++) { const w = j * d, a = i + j, b = a + s, tr = re[b] * cosT[w] + im[b] * sinT[w], ti = im[b] * cosT[w] - re[b] * sinT[w]; re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti; } } }
+  /* หนึ่งเฟรม: คืน { e: ความดัง dB, c: cepstrum } */
+  function frame(x, o) { let e = 0; re.fill(0); im.fill(0); for (let i = 0; i < WIN; i++) { const v = x[o + i], p = o + i ? x[o + i - 1] : 0; e += v * v; re[rev[i]] = (v - .95 * p) * win[i]; } fft(); const L = new Float32Array(NM); for (let m = 0; m < NM; m++) { let s = 1e-7; for (const [k, w] of fb[m]) s += w * (re[k] * re[k] + im[k] * im[k]); L[m] = s; } return { e: 10 * Math.log10(e / WIN + 1e-9), m: L }; }
+  /* หักค่าเฉลี่ยเฉพาะเฟรมที่มีเสียง แล้วต่อด้วยอัตราการเปลี่ยนแปลง */
+  /* ยกพื้นเสียงตามจุดที่ดังที่สุด เสียงพัดลมหรือทีวีเบา ๆ จึงไม่รบกวนการเทียบ */
+  const FLOOR = .0001;
+  function ceps(F) { let p = 1e-6; F.forEach(f => { for (let m = 0; m < NM; m++) if (f.m[m] > p) p = f.m[m]; }); F.forEach(f => { const c = new Float32Array(NC); for (let m = 0; m < NM; m++) { const l = Math.log(f.m[m] + p * FLOOR); for (let i = 0; i < NC; i++) c[i] += dct[i][m] * l; } f.c = c; }); }
+  function feats(F, loud) { ceps(F); const use = F.filter(f => f.e > loud), M = new Float32Array(NC); (use.length > 8 ? use : F).forEach(f => { for (let i = 0; i < NC; i++) M[i] += f.c[i]; }); const n = use.length > 8 ? use.length : F.length; return F.map((f, t) => { const a = F[Math.max(0, t - 2)].c, b = F[Math.min(F.length - 1, t + 2)].c, v = new Float32Array(NC * 2); for (let i = 0; i < NC; i++) { v[i] = f.c[i] - M[i] / n; v[NC + i] = (b[i] - a[i]) * .9; } return v; }); }
+  const dist = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) { const d = a[i] - b[i]; s += d * d; } return Math.sqrt(s); };
+  /* DTW แบบเริ่มและจบตรงไหนของเสียงก็ได้ คืนค่าเฉลี่ยความต่าง (ยิ่งน้อยยิ่งเหมือน) */
+  function match(T, X) { const n = T.length, m = X.length; let D = new Float32Array(m), S = new Int32Array(m).map((_, j) => j), best = 1e9, at = 0; for (let j = 0; j < m; j++) D[j] = dist(T[0], X[j]); for (let i = 1; i < n; i++) { const E = new Float32Array(m), Q = new Int32Array(m); for (let j = 0; j < m; j++) { let b = D[j] + 1.2, s = S[j]; if (j) { if (D[j - 1] < b) { b = D[j - 1]; s = S[j - 1]; } if (j > 1 && D[j - 2] + .6 < b) { b = D[j - 2] + .6; s = S[j - 2]; } } E[j] = b + dist(T[i], X[j]); Q[j] = s; } D = E; S = Q; } for (let j = 0; j < m; j++) { const len = j - S[j] + 1; if (len > n * .5 && len < n * 2 && D[j] / n < best) { best = D[j] / n; at = j; } } match.at = at; return best; }
+  function frames(x) { const F = []; for (let o = 0; o + WIN <= x.length; o += HOP) F.push(frame(x, o)); return F; }
+  function floor(F) { const s = F.map(f => f.e).sort((a, b) => a - b); return s[Math.floor(s.length * .1)]; }
+  /* ตัดช่วงเงียบหัวท้ายออกจากเสียงที่อัดเป็นตัวอย่าง */
+  function trim(F) { const pk = Math.max(...F.map(f => f.e)), th = Math.max(pk - 22, floor(F) + 6); let a = F.findIndex(f => f.e > th), b = F.length - 1; while (b > a && F[b].e <= th) b--; return { F: F.slice(a, b + 1), th: th, snr: pk - floor(F) }; }
+  function template(x) { const t = trim(frames(x)); return { n: t.F.length, snr: t.snr, pk: Math.max(...t.F.map(f => f.e)), m: t.F.map(f => Array.from(f.m, v => +v.toPrecision(4))), e: t.F.map(f => +f.e.toFixed(1)) }; }
+  const sum = a => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i]; return s; };
+  /* เติมเสียงแวดล้อมตอนนี้ลงในตัวอย่างก่อนเทียบ เสียงในห้องเปลี่ยนไปก็ยังเทียบกันได้ */
+  function score(tpls, F) {
+    const E = F.map(f => f.e), pk = Math.max(...E), q = E.slice().sort((a, b) => a - b), fl = q[Math.floor(q.length * .15)], Q = F.filter(f => f.e <= fl), no = new Float32Array(NM); Q.forEach(f => { for (let m = 0; m < NM; m++) no[m] += f.m[m] / Q.length; });
+    const th = Math.max(pk - 22, fl + 3), X = feats(F, th), top = F.map(f => sum(f.m)).sort((a, b) => b - a)[4];
+    const d = tpls.map(t => { const g = top / t.m.map(sum).sort((a, b) => b - a)[4], G = t.m.map((m, i) => ({ e: 10 * Math.log10(Math.pow(10, t.e[i] / 10) * g + Math.pow(10, fl / 10)), m: m.map((v, k) => v * g + no[k]) })); const f = feats(G, th); const a = match(f, X), end = match.at; return [a, match(f.slice().reverse(), X), end]; }); const av = k => { const l = d.map(x => x[k]).sort((a, b) => a - b); return (l[0] + (l[1] === undefined ? l[0] : l[1])) / 2; }; const r = av(0) / av(1); return { c: r + av(0) * .01, snr: pk - fl, pk: pk, end: d.slice().sort((a, b) => a[0] - b[0])[0][2] };
+  }
+  /* ฟังต่อเนื่อง: เก็บเสียง 2.6 วินาทีล่าสุด ตรวจทุก 0.2 วินาทีเฉพาะตอนมีเสียงดังระดับตะโกน
+     เหมือนมาก (SURE) = ขอความช่วยเหลือทันที แค่คล้าย (LIMIT) = ต้องได้ยินซ้ำอีกครั้งใน 8 วินาที เสียงคุยทั่วไปจะได้ไม่ลั่น */
+  const LIMIT = 1.05, SURE = .97;
+  class Listener {
+    constructor(tpls, hit, near) { this.t = tpls; this.hit = hit; this.near = near || (() => {}); this.b = new Float32Array(WIN); this.n = 0; this.F = []; this.k = 0; this.L = []; this.at = -1e9; this.need = Math.min(...tpls.map(t => t.pk)) - 12; }
+    push(x) { for (let i = 0; i < x.length; i++) { this.b[this.n++] = x[i]; if (this.n === WIN) { this.F.push(frame(this.b, 0)); this.b.copyWithin(0, HOP, WIN); this.n = WIN - HOP; if (this.F.length > 260) this.F.shift(); if (++this.k % 20 === 0 && this.F.length > 60) this.look(); } } }
+    look() {
+      const E = this.F.map(f => f.e), q = E.slice().sort((a, b) => a - b), fl = q[Math.floor(q.length * .15)], pk = q[q.length - 4], loud = E.filter(e => e > pk - 15).length; let c = 9; if (pk >= this.need && pk >= fl + 7 && loud >= 15) { const z = score(this.t, this.F); c = z.c; if (c < LIMIT && (!this.L.length || c < Math.min(...this.L))) this.end = this.k - this.F.length + z.end; } this.last = c;
+      if (c < LIMIT) { this.L.push(c); if (this.L.length < 4) return; } const L = this.L; this.L = []; if (L.length < 2) return; L.sort((a, b) => a - b); this.F = this.F.slice(Math.max(0, this.end - (this.k - this.F.length)));          // ตัดเฉพาะคำที่นับแล้ว คำที่ตะโกนต่อทันทียังอยู่
+      if (L[1] < SURE || this.k - this.at < 800) { this.at = -1e9; this.hit(L[0]); } else { this.at = this.k; this.near(L[0]); }
+    }
+  }
+  return { LIMIT, SR, WIN, HOP, frame, frames, feats, match, trim, template, score, floor, Listener };
+})();
+
+/* ตะโกนขอความช่วยเหลือ: ฟังในเครื่องเอง ใช้ได้ทุกเบราว์เซอร์และในแอป เป็นตัวช่วยเสริม ไม่แทนปุ่ม SOS และยังนับถอยหลัง 5 วินาทีให้ยกเลิกได้ */
+const Mic = {
+  s: null, async open(cb) { this.close(); const s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false, channelCount: 1 } }), C = window.AudioContext || window.webkitAudioContext; const c = new C(), src = c.createMediaStreamSource(s), p = c.createScriptProcessor(4096, 1, 1), k = c.sampleRate / KW.SR; let pos = 0, acc = 0, n = 0;
+    p.onaudioprocess = e => { const x = e.inputBuffer.getChannelData(0), o = []; for (let i = 0; i < x.length; i++) { acc += x[i]; n++; pos++; if (pos >= k) { pos -= k; o.push(acc / n); acc = 0; n = 0; } } this.beat = Date.now(); cb(Float32Array.from(o)); };
+    src.connect(p); p.connect(c.destination); if (c.state === 'suspended') c.resume().catch(() => {}); this.s = s; this.c = c; this.p = p; this.beat = Date.now(); s.getAudioTracks()[0].onended = () => this.close(); return true; },
+  close() { if (this.p) { this.p.onaudioprocess = null; try { this.p.disconnect(); } catch (e) {} } if (this.s) this.s.getTracks().forEach(t => { t.onended = null; t.stop(); }); if (this.c) this.c.close().catch(() => {}); this.s = this.c = this.p = null; }
 };
-setInterval(() => Shout.sync(), 20000);
+const Shout = {
+  st: 'off', t: null, busy: false, on: false,
+  cfg() { const v = (Elder.x.care || {}).voice; return !!(v && v.shout); },
+  async load() { const k = await DB.get('kw:' + Elder.id); this.t = k && k.v === 1 && k.t && k.t.length === 3 ? k.t : null; this.loaded = true; },
+  set(s) { if (this.st !== s) { this.st = s; Elder.beat(); } const M = { on: ['fa-ear-listen', 'กำลังฟังคำว่า “ช่วยด้วย”'], setup: ['fa-microphone', 'แตะเพื่ออัดเสียง “ช่วยด้วย” ก่อนใช้'], nomic: ['fa-microphone-slash', 'ไมค์ใช้ไม่ได้ แตะเพื่อเปิดใหม่'] }[s], b = $('#e-shout-c'); b.hidden = !M; if (M && b.dataset.s !== s) { b.dataset.s = s; b.innerHTML = '<i class="fa-solid ' + M[0] + '"></i>' + M[1]; b.classList.toggle('hot', s !== 'on'); } },
+  stop() { if (this.on) Mic.close(); this.on = false; },
+  async sync() {
+    if (document.body.dataset.app !== 'elder' || this.busy || this.enrolling) return; if (!this.loaded) await this.load();
+    if (!this.cfg()) { this.stop(); return this.set('off'); } if (!this.t) { this.stop(); return this.set('setup'); }
+    if (Call.pc || Room.on || Listen.r || Elder.sos || Elder.sosTimer || UI.isOpen('call-incoming')) return this.stop();          // คืนไมค์ให้สายหรือเหตุฉุกเฉิน
+    if (this.on && Mic.s && Mic.c.state !== 'suspended' && Date.now() - Mic.beat < 6000) return this.set('on');
+    this.stop(); if (this.fail && Date.now() - this.fail < 30000) return this.set('nomic'); this.busy = true;
+    try { const L = new KW.Listener(this.t, () => this.heard(), () => { UI.toast('ได้ยินคล้ายขอความช่วยเหลือ ถ้าใช่ ตะโกนอีกครั้ง', 'warn', 6000); }); await Mic.open(x => L.push(x)); this.on = true; this.fail = 0; await new Promise(r => setTimeout(r, 700)); this.set(Mic.c && Mic.c.state === 'running' ? 'on' : 'nomic'); } catch (e) { this.fail = Date.now(); this.set('nomic'); } this.busy = false;
+  },
+  heard() { if (Elder.sos || Elder.sosTimer || !this.cfg()) return; this.stop(); Elder.wake(); Elder.sosStart(); },
+  tap() { if (this.st === 'nomic') { this.fail = 0; return this.sync(); } this.open(); },
+  /* ---- อัดตัวอย่าง 3 ครั้ง เก็บเฉพาะลักษณะเสียงไว้ในเครื่องนี้ ---- */
+  open() { this.enrolling = true; this.stop(); this.nt = []; this.step('ตะโกนคำว่า “ช่วยด้วย” ดังเหมือนขอความช่วยเหลือจริง 3 ครั้ง', 'อยู่ตรงที่นั่งประจำ ปิดทีวีก่อน แล้วกดเริ่ม', 'เริ่ม ครั้งที่ 1'); UI.open('e-shout'); },
+  step(t, s, b) { $('#e-sh-t').textContent = t; $('#e-sh-s').textContent = s; const x = $('#e-sh-b'); x.hidden = !b; x.textContent = b || ''; $('#e-sh-d').innerHTML = [0, 1, 2].map(i => '<i class="fa-' + (i < this.nt.length ? 'solid fa-circle-check txt-ok' : 'regular fa-circle muted') + '"></i>').join(''); },
+  async take() {
+    if (this.nt.length >= 3) return this.try(); const b = []; this.step('ตะโกนเลย “ช่วยด้วย”', 'กำลังฟัง…', ''); $('#e-sh-m').hidden = false; try { await Mic.open(x => b.push(x)); } catch (e) { $('#e-sh-m').hidden = true; return this.step('เปิดไมโครโฟนไม่ได้', 'กรุณาอนุญาตไมโครโฟน แล้วลองใหม่', 'ลองใหม่'); }
+    await new Promise(r => setTimeout(r, 3200)); Mic.close(); $('#e-sh-m').hidden = true; if (!UI.isOpen('e-shout')) return; const x = new Float32Array(b.reduce((a, v) => a + v.length, 0)); let o = 0; b.forEach(v => { x.set(v, o); o += v.length; }); const again = m => this.step(m, 'ลองครั้งนี้ใหม่', 'อัดครั้งที่ ' + (this.nt.length + 1) + ' ใหม่'); if (x.length < 24000) return again('ไมโครโฟนไม่ส่งเสียงมา');
+    const t = KW.template(x.subarray(3200)); if (t.snr < 14) return again('เบาไป หรือรอบข้างดังเกินไป'); if (t.n < 35) return again('สั้นไป พูดให้ครบ “ช่วยด้วย”'); if (t.n > 190) return again('ยาวไป พูด “ช่วยด้วย” ครั้งเดียว');
+    if (this.nt.length && KW.score(this.nt, KW.frames(x.subarray(3200))).c > 1.16) return again('ครั้งนี้ไม่เหมือนครั้งก่อน'); this.nt.push(t); if (this.nt.length < 3) return this.step('ดีมาก', 'อีก ' + (3 - this.nt.length) + ' ครั้ง', 'ครั้งที่ ' + (this.nt.length + 1));
+    await DB.set('kw:' + Elder.id, { v: 1, t: this.nt }); this.t = this.nt; this.step('จำเสียงได้แล้ว', 'ลองตะโกน “ช่วยด้วย” 2 ครั้ง เพื่อดูว่าได้ยินไหม (ยังไม่ส่งหาใคร)', 'ทดลอง');
+  },
+  async try() { this.step('ตะโกน “ช่วยด้วย ช่วยด้วย”', 'กำลังฟัง…', ''); $('#e-sh-m').hidden = false; let ok = false; const L = new KW.Listener(this.t, () => { ok = true; }); try { await Mic.open(x => L.push(x)); } catch (e) {} for (let i = 0; i < 40 && !ok && UI.isOpen('e-shout'); i++) await new Promise(r => setTimeout(r, 250)); Mic.close(); $('#e-sh-m').hidden = true; if (ok) { this.step('ได้ยินแล้ว ใช้งานได้', 'เวลาต้องการความช่วยเหลือ ให้ตะโกน “ช่วยด้วย” 2 ครั้ง', ''); Beep.tone(880, .3, .3); } else this.step('ยังไม่ได้ยิน', 'ลองอีกครั้งให้ดังขึ้น หรือปิดแล้วอัดใหม่', 'ลองอีกครั้ง'); }
+};
+UI.onClose['e-shout'] = () => { Mic.close(); Shout.enrolling = false; Shout.sync(); };
+setInterval(() => Shout.sync(), 2000); window.addEventListener('pointerdown', () => { if (Mic.c && Mic.c.state === 'suspended') Mic.c.resume().catch(() => {}); });
 
 /* =====================================================================
    v3.2 แอปครอบครัว
@@ -3301,6 +3391,8 @@ const Care = {
   sec(k, v) { const c = this.d.care || {}; return c[k] === undefined ? v : c[k]; },
   ping(k) { Bus.pub(Bus.t(Family.id, 'command', 'care'), { k: k }, { qos: 1 }); },
   async put(section, value) { const r = await API.call({ action: 'carePut', section: section, value: value }); if (r.status !== 'success') { UI.toast(r.message, 'bad'); return false; } this.d.care = r.care; this.set(this.d); this.ping(section); return true; },
+  /* สถานะจริงจากหน้าจอ: กำลังฟังอยู่หรือยัง */
+  shout(s) { const b = $('#f-cr-vst'), M = { on: ['b-ok', 'หน้าจอกำลังฟังอยู่'], setup: ['b-warn', 'ต้องไปอัดเสียงที่หน้าจอก่อน'], nomic: ['b-bad', 'หน้าจอเปิดไมค์ไม่ได้'] }[s]; b.hidden = !M; if (M) { b.className = 'badge ' + M[0]; b.textContent = M[1]; } },
   duty() { return txtOf(this.sec('roster', {})[new Date().getDay()]); },
   tog(b, v) { const on = v === undefined ? b.getAttribute('aria-pressed') !== 'true' : v; b.setAttribute('aria-pressed', on); b.textContent = on ? 'เปิดอยู่' : 'ปิดอยู่'; },
   draw() {
@@ -3452,7 +3544,7 @@ Object.assign(Admin, {
    APP BOOT
    ===================================================================== */
 const Update = {
-  V: 'fc-v3.2.2', busy() { return !!(Call.pc || Room.on || Elder.sos || Elder.sosTimer || Family.sosData || UI.anyOpen()); },
+  V: 'fc-v3.3.0', busy() { return !!(Call.pc || Room.on || Elder.sos || Elder.sosTimer || Family.sosData || UI.anyOpen()); },
   async check() {
     if (!navigator.onLine || this.found) return; let m; try { m = /const V = '([^']+)'/.exec(await (await fetch('sw.js', { cache: 'no-store' })).text()); } catch (e) { return; } if (!m || m[1] === this.V) return; this.found = true;
     const b = document.createElement('button'); b.className = 'upd'; b.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i> มีรุ่นใหม่ แตะเพื่ออัปเดต'; b.onclick = () => { if (this.busy()) return UI.toast('รอจบสายหรือเหตุฉุกเฉินก่อน', 'warn'); location.reload(); }; document.body.appendChild(b);
