@@ -465,6 +465,82 @@ body[data-role=staff] .need-super,body[data-role=viewer] .need-super,body[data-r
   .tbl-stack tr:hover td{background:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* =========================================================  v3.2 ผู้ช่วยดูแล  */
+body[data-app=emg] #app-emg{display:block}
+.e-day{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.e-day span{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.12);font-weight:600;font-size:1.02rem;line-height:1.4}
+.e-day .hot{background:#F7B267;color:#3A1B02}
+.e-checkin{width:100%;margin-top:18px;min-height:76px;border-radius:var(--r-lg);background:#EAF6F1;color:#0B4A40;font-size:1.4rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:14px;transition:transform .18s var(--ease)}
+.e-checkin:active{transform:scale(.98)}.e-checkin i{color:#B4620F}
+.tile.half{grid-column:span 3;flex-direction:row;justify-content:flex-start;padding:16px 18px;min-height:88px;text-align:left;font-size:1.12rem;gap:14px;line-height:1.35}
+.tile.half.warn>i{color:var(--warn)}.tile.half.bad>i{color:var(--bad)}
+.tile .cnt{position:absolute;top:10px;right:10px;min-width:30px;height:30px;border-radius:99px;background:var(--sos);color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:700;padding:0 8px}
+.tile{position:relative}
+.big-steps{list-style:none;text-align:left;counter-reset:s;display:flex;flex-direction:column;gap:12px;font-size:1.18rem;line-height:1.5}
+.big-steps li{counter-increment:s;display:block;padding-left:48px;position:relative;min-height:36px;padding-top:3px}
+.big-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--warn-soft);color:var(--warn)}
+.clip{display:flex;align-items:center;gap:14px;padding:14px 2px;width:100%;text-align:left;font-size:1.12rem}
+.clip .play{width:58px;height:58px;border-radius:50%;background:var(--brand);color:var(--on-brand);display:grid;place-items:center;font-size:1.3rem;flex-shrink:0}
+.clip.new .play{background:var(--warn);color:#fff}
+/* ท่าบริหาร */
+.mv-stage{border-radius:var(--r-xl);padding:10px;position:relative;display:grid;place-items:center}
+.mv{width:min(100%,330px);height:auto;stroke:#EAF6F1;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.mv .chair{stroke:#3E8373;stroke-width:8}.mv circle{fill:#EAF6F1;stroke:none}.mv .arm,.mv .hand{stroke:#F7B267}.mv .hand{fill:#F7B267}
+.mv g{transform-box:view-box}.mv .head{transform-origin:84px 58px}.mv .arm{transform-origin:82px 68px}.mv .leg{transform-origin:82px 118px}.mv .shin{transform-origin:134px 118px}.mv .foot{transform-origin:134px 168px}.mv .hand{transform-box:fill-box;transform-origin:center}.mv .torso{transform-origin:82px 118px}
+.mv-n{position:absolute;right:18px;top:12px;font-size:4rem;font-weight:300;color:#EAF6F1;font-variant-numeric:tabular-nums;line-height:1}
+.mv[data-m=arm] .arm{animation:m-arm 4s infinite ease-in-out}.mv[data-m=knee] .shin{animation:m-knee 4s infinite ease-in-out}.mv[data-m=foot] .foot{animation:m-foot 4s infinite ease-in-out}.mv[data-m=march] .leg{animation:m-march 4s infinite ease-in-out}.mv[data-m=fist] .hand{animation:m-fist 4s infinite ease-in-out}.mv[data-m=fist] .arm{transform:rotate(-62deg)}.mv[data-m=neck] .head{animation:m-neck 4s infinite ease-in-out}
+@keyframes m-arm{50%{transform:rotate(-128deg)}}@keyframes m-knee{50%{transform:rotate(-78deg)}}@keyframes m-foot{50%{transform:rotate(-32deg)}}@keyframes m-march{50%{transform:rotate(-18deg)}}@keyframes m-fist{50%{transform:scale(1.9)}}@keyframes m-neck{50%{transform:rotate(24deg)}}
+/* คู่มือฉุกเฉิน */
+.gd-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gd-list button{display:flex;align-items:center;gap:12px;text-align:left;padding:14px;border-radius:var(--r-lg);background:var(--surface-2);font-weight:600;font-size:1.05rem;line-height:1.35;min-height:76px}
+.gd-list i{font-size:1.5rem;color:var(--bad);width:1.2em;text-align:center;flex-shrink:0}
+.gd-step{font-size:1.4rem;line-height:1.55;font-weight:600;padding:20px;border-radius:var(--r-xl);background:var(--surface-2);min-height:170px;display:flex;flex-direction:column;justify-content:center}
+.gd-step small{font-size:1rem;color:var(--muted);font-weight:500;margin-bottom:8px}
+.gd-step.no{background:var(--bad-soft)}.gd-step.no small{color:var(--bad);font-weight:700}
+.gd-step ul{padding-left:1.1em;font-size:1.2rem}
+.mic-pulse{width:104px;height:104px;border-radius:50%;margin:0 auto;display:grid;place-items:center;font-size:2.6rem;color:var(--on-brand);background:var(--brand);animation:mic 1.5s infinite}
+@keyframes mic{0%{box-shadow:0 0 0 0 rgba(14,102,87,.45)}100%{box-shadow:0 0 0 28px rgba(14,102,87,0)}}
+/* กลางคืน: นาฬิกา + SOS ใหญ่ */
+.ss-sos{display:none}
+body.night #screensaver{flex-direction:column;align-items:stretch;justify-content:space-between;padding-top:calc(6vh + var(--safe-t))}
+body.night .ss-sos{display:flex;position:relative;width:auto;margin:0 6vw calc(5vh + var(--safe-b));min-height:19vh;font-size:2rem;background:#7E1A12;color:#FFE9E6;box-shadow:none}
+/* ครอบครัว */
+.f-swap{display:inline-flex;align-items:center;gap:8px;text-align:left;max-width:100%;border-radius:var(--r-sm)}.f-swap>i{color:var(--muted);font-size:.9rem}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tools button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:14px 4px 12px;border-radius:var(--r-lg);font-weight:600;font-size:.92rem;line-height:1.35;text-align:center;min-height:88px;transition:background .18s}
+.tools button:hover{background:var(--brand-soft)}.tools i{font-size:1.35rem;color:var(--brand)}
+@media(min-width:900px){.tools{grid-template-columns:repeat(6,1fr)}}
+#sc-cv{width:100%;border-radius:var(--r-lg);touch-action:none;cursor:crosshair;display:block;max-height:60vh;object-fit:contain;background:var(--surface-2)}
+.sc-res{display:grid;gap:16px}.sc-res>img{width:100%;border-radius:var(--r-lg);max-height:46vh;object-fit:contain;background:var(--surface-2)}
+@media(min-width:760px){.sc-res{grid-template-columns:1fr 1fr;align-items:start}.sc-res>img{position:sticky;top:0;max-height:70vh}}
+.sc-it{padding:16px 0;border-top:1px solid var(--line)}.sc-it:first-child{border:0;padding-top:0}
+.input.unsure{border-color:var(--warn);background:var(--warn-soft)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:var(--r-md);background:var(--surface-2);margin:12px 0;font-weight:600;cursor:pointer}.chk input{width:24px;height:24px;flex-shrink:0;margin-top:1px}
+.nb{padding:13px 2px}.nb p{white-space:pre-wrap;overflow-wrap:anywhere}
+.ro{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:center;margin-bottom:8px}.ro b.now{color:var(--brand)}
+.rec{display:flex;align-items:center;gap:16px;padding:16px;border-radius:var(--r-xl);background:var(--surface-2);margin-bottom:12px}
+.rec-b{width:76px;height:76px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-size:1.7rem;flex-shrink:0}.rec.on .rec-b{background:var(--sos);color:#fff;animation:mic 1.5s infinite}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:150px;margin-bottom:6px}
+.wk>div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:5px;font-size:.84rem;color:var(--muted)}
+.wk i{display:block;width:100%;max-width:38px;background:var(--brand);border-radius:7px 7px 3px 3px;min-height:4px}.wk .none i{background:var(--surface-3)}.wk b{font-size:.86rem;color:var(--text);font-weight:600}
+.pay-qr{display:grid;place-items:center;background:#fff;padding:18px;border-radius:var(--r-lg);margin:12px 0;border:1px solid var(--line)}
+.pay-cfg{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media(min-width:1000px){.pay-cfg{grid-template-columns:repeat(4,1fr)}}@media(max-width:480px){.pay-cfg{grid-template-columns:1fr}}
+#f-air{display:flex}
+/* สายกลุ่ม */
+#room{z-index:950;background:#041713;color:#fff;padding:0;justify-content:stretch}
+.room-g{flex:1;width:100%;display:grid;gap:6px;padding:6px 6px 120px;grid-template-columns:1fr;min-height:0}
+.room-g[data-n="2"]{grid-template-rows:1fr 1fr}.room-g[data-n="3"],.room-g[data-n="4"]{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+@media(orientation:landscape){.room-g[data-n="2"]{grid-template-rows:1fr;grid-template-columns:1fr 1fr}}
+.room-v{position:relative;border-radius:var(--r-lg);overflow:hidden;background:#0C2A24;min-height:0;display:grid;place-items:center;font-size:3rem;color:#5E9C8C}
+.room-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.room-v span{position:absolute;left:10px;bottom:10px;background:rgba(3,18,14,.72);padding:4px 12px;border-radius:99px;font-size:1rem;color:#fff;z-index:2}
+.room-s{position:absolute;bottom:calc(112px + var(--safe-b));left:0;right:0;font-size:1.05rem;text-shadow:0 1px 6px #000}
+#room-sos{display:none}body[data-app=elder] #room-sos{display:block}#room-sos .call-btn{width:auto;padding:0 26px;border-radius:99px;font-size:1.3rem;font-weight:700}
+/* หน้าข้อมูลฉุกเฉิน */
+.emg{max-width:640px;margin:0 auto;padding:calc(18px + var(--safe-t)) 16px 40px;font-size:1.1rem}
+.emg-h{background:var(--sos);color:#fff;border-radius:var(--r-xl);padding:20px;margin-bottom:14px}.emg-h h1{font-size:1.7rem}
+.emg .card{margin-bottom:14px}.emg .al{background:var(--bad-soft);color:var(--bad);font-size:1.3rem;font-weight:700;padding:16px 18px;border-radius:var(--r-lg);margin-bottom:14px;line-height:1.45}
+@media(prefers-reduced-motion:reduce){.mic-pulse,.rec.on .rec-b{animation:none}}
 </style>
 <style id="dynamic-css"></style>
 </head>
@@ -581,7 +657,9 @@ body[data-role=staff] .need-super,body[data-role=viewer] .need-super,body[data-r
       <section class="e-hero glaze" aria-label="เวลา">
         <div class="e-clock" id="e-clock">--:--</div>
         <div class="e-date" id="e-date"></div>
+        <div class="e-day" id="e-day"></div>
         <div class="e-next" id="e-next" hidden></div>
+        <button class="e-checkin" id="e-checkin" hidden onclick="Elder.checkIn()"><i class="fa-solid fa-sun"></i> ตื่นแล้ว สบายดี</button>
       </section>
       <section class="card e-card-pills">
         <div class="card-h"><h2 class="card-t"><i class="fa-solid fa-capsules"></i> ยาวันนี้</h2></div>
@@ -593,6 +671,12 @@ body[data-role=staff] .need-super,body[data-role=viewer] .need-super,body[data-r
         <button class="tile call" onclick="Elder.requestCall()"><i class="fa-solid fa-phone"></i><span>ขอให้ลูกหลานโทรหา<small>ส่งข้อความเข้ามือถือลูกหลาน</small></span></button>
         <button class="tile big" onclick="Elder.drinkWater()"><span id="e-water-t">ดื่มน้ำ</span><span class="cups" id="e-water-bar" aria-hidden="true"></span></button>
         <button class="tile big" onclick="Elder.openHealth()"><i class="fa-solid fa-heart-pulse"></i>บันทึกสุขภาพ</button>
+        <button class="tile half warn" onclick="Elder.openScam()"><i class="fa-solid fa-user-shield"></i>มีคนโทรมาน่าสงสัย</button>
+        <button class="tile half bad" onclick="Guide.open()"><i class="fa-solid fa-kit-medical"></i>คู่มือฉุกเฉิน</button>
+        <button class="tile half" id="e-voice-tile" style="grid-column:1/-1" hidden onclick="Listen.open()"><i class="fa-solid fa-microphone"></i>สั่งด้วยเสียง</button>
+        <button class="tile" onclick="Elder.openClips()"><i class="fa-solid fa-microphone-lines"></i>ข้อความเสียง<span class="cnt" id="e-clip-n" hidden></span></button>
+        <button class="tile" onclick="Move.open()"><i class="fa-solid fa-person-walking"></i>บริหารร่างกาย</button>
+        <button class="tile" onclick="Elder.openCal()"><i class="fa-regular fa-calendar"></i>วันสำคัญ</button>
         <button class="tile" onclick="UI.open('e-mood')"><span class="mood-now" id="e-mood-ic"><i class="fa-regular fa-face-smile"></i></span><span id="e-mood-t">อารมณ์วันนี้</span></button>
         <button class="tile" onclick="Elder.openGallery()"><i class="fa-regular fa-images"></i>อัลบั้มรูป</button>
         <button class="tile" id="e-radio-tile" onclick="Elder.toggleRadio()"><i class="fa-solid fa-radio"></i><span id="e-radio-t">ฟังวิทยุ</span></button>
@@ -621,6 +705,7 @@ body[data-role=staff] .need-super,body[data-role=viewer] .need-super,body[data-r
       <div class="ss-next" id="ss-next" hidden></div>
       <div class="ss-hint">แตะหน้าจอเพื่อใช้งาน</div>
     </div>
+    <button class="e-sos ss-sos" onpointerdown="event.stopPropagation()" ontouchstart="event.stopPropagation()" onclick="event.stopPropagation();Elder.wake();Elder.sosStart()"><i class="fa-solid fa-hand-holding-medical"></i> ขอความช่วยเหลือ</button>
   </div>
 </section>
 
@@ -714,6 +799,73 @@ body[data-role=staff] .need-super,body[data-role=viewer] .need-super,body[data-r
 <div class="lock lock-red" id="e-suspended"><i class="fa-solid fa-ban big"></i><h1>บัญชีถูกระงับการใช้งาน</h1><p style="font-size:1.25rem">โปรดติดต่อลูกหลานหรือผู้ให้บริการ</p><div class="acts"><button class="e-sos" onclick="Elder.sosStart()"><i class="fa-solid fa-hand-holding-medical"></i> ขอความช่วยเหลือด่วน</button></div></div>
 <div class="lock lock-amber" id="e-maint"><i class="fa-solid fa-person-digging big"></i><h1>กำลังปรับปรุงระบบ</h1><p style="font-size:1.25rem">รอสักครู่ แล้วจะกลับมาใช้ได้ตามปกติ</p><div class="acts"><button class="e-sos" onclick="Elder.sosStart()"><i class="fa-solid fa-hand-holding-medical"></i> ขอความช่วยเหลือด่วน</button></div></div>
 
+<div class="sheet center" id="e-scam"><div class="sheet-panel center">
+  <i class="fa-solid fa-user-shield" style="font-size:52px;color:var(--warn)"></i>
+  <h2 style="margin:14px 0 10px">มีคนโทรมาน่าสงสัย?</h2>
+  <ol class="big-steps"><li><b>วางสายก่อน</b> ไม่ต้องเกรงใจ</li><li><b>อย่าโอนเงิน</b> อย่ากดลิงก์ที่ส่งมา</li><li><b>อย่าบอกรหัส</b> หรือเลข OTP กับใคร แม้บอกว่าเป็นตำรวจหรือธนาคาร</li></ol>
+  <button class="btn btn-warn btn-block btn-lg mt" id="e-scam-go" onclick="Elder.scamAlert()"><i class="fa-solid fa-bell"></i> บอกลูกหลานเดี๋ยวนี้</button>
+  <a class="btn btn-soft btn-block btn-lg mt" href="tel:1441"><i class="fa-solid fa-phone"></i> โทร 1441 ศูนย์รับแจ้งภัยออนไลน์</a>
+  <button class="btn btn-ghost btn-block" data-close>ปิด</button>
+</div></div>
+
+<div class="sheet" id="e-clips"><div class="sheet-panel"><div class="grab"></div>
+  <div class="sheet-title"><i class="fa-solid fa-microphone-lines txt-brand"></i> ข้อความเสียงจากลูกหลาน</div>
+  <div class="list" id="e-clips-l"></div>
+  <button class="btn btn-soft btn-block btn-lg mt" data-close>ปิด</button>
+</div></div>
+
+<div class="sheet" id="e-cal"><div class="sheet-panel"><div class="grab"></div>
+  <div class="sheet-title"><i class="fa-regular fa-calendar txt-brand"></i> วันพระและวันสำคัญ</div>
+  <div class="list" id="e-cal-l"></div>
+  <button class="btn btn-soft btn-block btn-lg mt" data-close>ปิด</button>
+</div></div>
+
+<div class="sheet" id="e-move" data-dismiss="no"><div class="sheet-panel"><div class="grab"></div>
+  <div class="sheet-title"><i class="fa-solid fa-person-walking txt-brand"></i> <span id="e-mv-t">บริหารร่างกายบนเก้าอี้</span></div>
+  <div id="e-mv-intro">
+    <div class="note warn mb"><i class="fa-solid fa-chair"></i><span>นั่งเก้าอี้ที่มั่นคง ไม่มีล้อ เท้าวางเต็มพื้น ทำเท่าที่ไหว <b>ถ้าเจ็บหน้าอก เวียนหัว หรือหายใจไม่ทัน ให้หยุดทันที</b> ถ้าเพิ่งผ่าตัดหรือหมอห้ามออกแรง ให้ถามหมอก่อน</span></div>
+    <div class="list" id="e-mv-list"></div>
+    <button class="btn btn-ok btn-block btn-lg mt" onclick="Move.start()"><i class="fa-solid fa-play"></i> เริ่มทำ ประมาณ 5 นาที</button>
+    <button class="btn btn-ghost btn-block" data-close>ปิด</button>
+  </div>
+  <div id="e-mv-run" hidden>
+    <div class="mv-stage glaze"><svg viewBox="0 0 200 190" class="mv" id="e-mv-fig" aria-hidden="true">
+      <path class="chair" d="M62 62v118M62 122h62M118 122v58"/>
+      <g class="torso"><path d="M82 118V62"/><g class="head"><circle cx="84" cy="36" r="17"/></g><g class="arm"><path d="M82 68l12 40"/><circle class="hand" cx="95" cy="112" r="7"/></g></g>
+      <g class="leg"><path d="M82 118h52"/><g class="shin"><path d="M134 118v50"/><g class="foot"><path d="M134 170h20"/></g></g></g>
+    </svg><div class="mv-n" id="e-mv-n">1</div></div>
+    <h2 id="e-mv-d" class="center mt"></h2><p class="center muted" id="e-mv-s"></p>
+    <div class="grid-2 mt"><button class="btn btn-soft btn-lg" onclick="Move.next()">ท่าถัดไป</button><button class="btn btn-danger btn-lg" onclick="Move.stop()">หยุด</button></div>
+  </div>
+</div></div>
+
+<div class="sheet" id="guide"><div class="sheet-panel"><div class="grab"></div>
+  <div class="sheet-title"><i class="fa-solid fa-kit-medical txt-bad"></i> <span id="gd-t">คู่มือฉุกเฉิน</span></div>
+  <div id="gd-b"></div>
+  <a class="btn btn-danger btn-block btn-lg mt" href="tel:1669"><i class="fa-solid fa-truck-medical"></i> โทร 1669 ฟรี 24 ชั่วโมง</a>
+  <div class="grid-2 mt" id="gd-nav" hidden><button class="btn btn-soft btn-lg" onclick="Guide.step(-1)"><i class="fa-solid fa-chevron-left"></i> ก่อนหน้า</button><button class="btn btn-primary btn-lg" id="gd-next" onclick="Guide.step(1)">ถัดไป <i class="fa-solid fa-chevron-right"></i></button></div>
+  <button class="btn btn-ghost btn-block" data-close>ปิด</button>
+</div></div>
+
+<div class="sheet center" id="e-listen"><div class="sheet-panel center">
+  <div class="mic-pulse"><i class="fa-solid fa-microphone"></i></div>
+  <h2 id="e-ls-t" style="margin:16px 0 8px">พูดได้เลยค่ะ</h2>
+  <p class="muted" id="e-ls-s">เช่น “โทรหาลูก” “วันนี้กินยาอะไร” “นัดหมอวันไหน” “กี่โมงแล้ว”</p>
+  <button class="btn btn-soft btn-block btn-lg mt" data-close>ปิด</button>
+</div></div>
+
+<!-- สายกลุ่ม (ใช้ร่วมกันทั้งสองฝั่ง) -->
+<div class="sheet center" id="room-inv" data-dismiss="no"><div class="sheet-panel center">
+  <i class="fa-solid fa-users" style="font-size:52px;color:var(--ok)"></i>
+  <h2 style="margin:16px 0 18px" id="room-inv-t">ชวนคุยสายกลุ่ม</h2>
+  <button class="btn btn-ok btn-block btn-lg" onclick="Room.accept()"><i class="fa-solid fa-video"></i> เข้าร่วม</button>
+  <button class="btn btn-soft btn-block btn-lg mt" onclick="Room.decline()">ไว้ก่อน</button>
+</div></div>
+<div class="lock" id="room"><div class="room-g" id="room-g"></div>
+  <p class="room-s" id="room-s" role="status"></p>
+  <div class="call-bar"><div><button class="call-btn gray" id="room-mic" onclick="Room.mic()" aria-label="ปิดหรือเปิดไมค์"><i class="fa-solid fa-microphone"></i></button></div><div><button class="call-btn gray" id="room-cam" onclick="Room.cam()" aria-label="ปิดหรือเปิดกล้อง"><i class="fa-solid fa-video"></i></button></div><div id="room-sos"><button class="call-btn red" onclick="Elder.sosStart()">ขอความช่วยเหลือ</button></div><div><button class="call-btn red" onclick="Room.leave()" aria-label="ออกจากสาย"><i class="fa-solid fa-phone-slash"></i></button></div></div>
+</div>
+
 <!-- ===================================================================
      FAMILY APP
      =================================================================== -->
@@ -723,7 +875,7 @@ body[data-role=staff] .need-super,body[data-role=viewer] .need-super,body[data-r
       <div class="f-id">
         <div class="avatar" id="f-avatar"><i class="fa-solid fa-user"></i></div>
         <div class="grow">
-          <h1 class="f-name ellipsis" id="f-name">—</h1>
+          <button class="f-swap" onclick="Accts.open()" aria-label="สลับหรือเพิ่มคนที่ดูแล"><h1 class="f-name ellipsis" id="f-name">—</h1><i class="fa-solid fa-chevron-down" id="f-swap-i"></i></button>
           <div class="row-wrap small"><span class="badge b-bad" id="f-online"><span class="dot"></span> ออฟไลน์</span><span class="badge" id="f-batt" hidden></span><span class="muted" id="f-last">ยังไม่ได้รับสัญญาณจากหน้าจอ</span></div>
         </div>
       </div>
@@ -738,6 +890,10 @@ body[data-role=staff] .need-super,body[data-role=viewer] .need-super,body[data-r
     <div id="f-callreq" role="alert" hidden></div>
     <div id="f-nopush" class="alert-bar amber" hidden><i class="fa-solid fa-bell-slash alert-ic"></i><div class="grow"><div class="t">มือถือเครื่องนี้ยังไม่รับแจ้งเตือนฉุกเฉิน</div>เปิดไว้ แล้ว SOS จะเด้งเข้ามาแม้ปิดแอปอยู่</div><button class="btn" onclick="Family.openNotify()">เปิดแจ้งเตือน</button></div>
     <div id="f-suspended" class="alert-bar amber" hidden><i class="fa-solid fa-ban alert-ic"></i><div class="grow"><div class="t">บัญชีนี้ถูกระงับการใช้งาน</div>หน้าจอผู้สูงอายุจะใช้ได้เฉพาะปุ่มฉุกเฉิน กรุณาติดต่อผู้ให้บริการ</div><button class="btn" onclick="Family.openTicket()">แจ้งปัญหา</button></div>
+
+    <div id="f-other" class="alert-bar red" role="alert" hidden></div>
+    <div class="note warn" id="f-trend" hidden><i class="fa-solid fa-chart-line"></i><span id="f-trend-t"></span></div>
+    <div class="row-wrap" id="f-day" hidden></div>
 
     <section class="card today" aria-label="ภาพรวมวันนี้">
       <div class="today-dose glaze"><h2 id="f-dose-h">ยาวันนี้</h2><div class="dose-line" id="f-doses"></div></div>
@@ -759,10 +915,26 @@ body[data-role=staff] .need-super,body[data-role=viewer] .need-super,body[data-r
       <button class="last" onclick="Family.openTicket()"><i class="fa-solid fa-headset"></i>แจ้งปัญหา</button>
     </div>
 
+    <section class="card" aria-label="ผู้ช่วยดูแล"><div class="tools">
+      <button onclick="Care.openNotes()"><i class="fa-solid fa-book-open"></i>สมุดดูแล</button>
+      <button onclick="Clip.open()"><i class="fa-solid fa-microphone-lines"></i>ส่งเสียง</button>
+      <button onclick="Room.invite()"><i class="fa-solid fa-users"></i>สายกลุ่ม</button>
+      <button onclick="Care.openDocs()"><i class="fa-solid fa-folder-open"></i>เอกสารหมอ</button>
+      <button onclick="Care.openRoster()"><i class="fa-solid fa-user-clock"></i>เวรดูแล</button>
+      <button onclick="Care.openWeek()"><i class="fa-solid fa-chart-simple"></i>สรุป 7 วัน</button>
+      <button onclick="Care.openCal()"><i class="fa-regular fa-calendar"></i>วันสำคัญ</button>
+      <button onclick="Care.openMedia()"><i class="fa-solid fa-music"></i>เพลงและสวด</button>
+      <button onclick="Guide.open()"><i class="fa-solid fa-kit-medical"></i>คู่มือฉุกเฉิน</button>
+      <button onclick="Care.openEmg()"><i class="fa-solid fa-link"></i>ลิงก์ฉุกเฉิน</button>
+      <button onclick="Care.openCare()"><i class="fa-solid fa-sliders"></i>ตั้งค่าดูแล</button>
+      <button onclick="Pay.open()"><i class="fa-solid fa-qrcode"></i>ต่ออายุ</button>
+    </div></section>
+
     <div class="f-grid">
       <div class="f-col">
         <section class="card">
           <div class="card-h"><h2 class="card-t"><i class="fa-solid fa-pills"></i> จัดการยา</h2><span class="badge b-ok" id="f-pill-sync"><i class="fa-solid fa-cloud"></i> ซิงก์อัตโนมัติ</span></div>
+          <button class="btn btn-soft btn-block mb" onclick="Scan.open()"><i class="fa-solid fa-camera"></i> ถ่ายฉลากยา ให้กรอกอัตโนมัติ</button>
           <div class="grid-2"><input class="input" id="fp-name" placeholder="ชื่อยา"><input class="input" id="fp-qty" type="number" min="0" placeholder="จำนวนเม็ด"></div>
           <input class="input mt" id="fp-note" placeholder="หมายเหตุ เช่น หลังอาหาร 1 เม็ด (ไม่บังคับ)">
           <div class="row-wrap mt" id="fp-slots"></div>
@@ -832,6 +1004,7 @@ body[data-role=staff] .need-super,body[data-role=viewer] .need-super,body[data-r
   <div class="divider"></div>
   <label class="field"><span>ชื่อของคุณ (ใช้ตอนกดรับทราบ)</span><input class="input" id="f-nt-me" placeholder="เช่น ลูกสาว, พี่เอ" maxlength="40"></label>
   <label class="field"><span>อีเมลสำรองสำหรับ SOS (ไม่บังคับ)</span><input class="input" id="f-nt-mail" type="email" placeholder="name@example.com"></label>
+  <label class="field"><span>อีเมลคนสำรอง ส่งเมื่อ SOS ไม่มีใครรับใน 5 นาที (ไม่บังคับ)</span><input class="input" id="f-nt-mail2" type="email" placeholder="ญาติหรือเพื่อนบ้าน"></label>
   <button class="btn btn-soft btn-block" onclick="Family.saveNotify()">บันทึก</button>
   <button class="btn btn-ghost btn-block" data-close>ปิด</button>
 </div></div>
@@ -880,6 +1053,134 @@ body[data-role=staff] .need-super,body[data-role=viewer] .need-super,body[data-r
   <button class="btn btn-ghost btn-block" data-close>ยกเลิก</button>
 </div></div>
 
+<div class="sheet" id="f-accts"><div class="sheet-panel"><div class="grab"></div>
+  <div class="sheet-title"><i class="fa-solid fa-people-roof txt-brand"></i> คนที่ดูแลอยู่</div>
+  <div class="list mb" id="f-ac-l"></div>
+  <div class="divider"></div>
+  <b>เพิ่มอีกคน</b>
+  <div class="grid-2 mt"><input class="input" id="f-ac-id" placeholder="รหัสเครื่อง" autocomplete="off" autocapitalize="characters"><input class="input" id="f-ac-pw" type="password" placeholder="รหัสผ่าน" autocomplete="off"></div>
+  <button class="btn btn-primary btn-block mt" id="f-ac-add" onclick="Accts.add()"><i class="fa-solid fa-plus"></i> เพิ่ม</button>
+  <button class="btn btn-ghost btn-block" data-close>ปิด</button>
+</div></div>
+
+<div class="sheet wide" id="f-scan" data-dismiss="no"><div class="sheet-panel"><div class="grab"></div>
+  <div class="sheet-title"><i class="fa-solid fa-camera txt-brand"></i> ถ่ายฉลากยา</div>
+  <div id="sc-1">
+    <div class="note mb"><i class="fa-solid fa-circle-info"></i><span>ถ่ายให้เห็นทั้งฉลาก ชัด ไม่มีเงาสะท้อน รูปจะถูกส่งให้ Gemini ของ Google อ่าน <b>ปิดชื่อและเลขคนไข้ (HN) ก่อนส่งทุกครั้ง</b></span></div>
+    <label class="upload btn btn-primary btn-block btn-lg"><i class="fa-solid fa-camera"></i> ถ่ายรูปหรือเลือกรูป<input type="file" accept="image/*" id="sc-file" onchange="Scan.pick(event)"></label>
+  </div>
+  <div id="sc-2" hidden>
+    <p class="mb"><b>ลากนิ้วทับชื่อและเลข HN</b> เพื่อปิดเป็นแถบดำ แล้วกดอ่านฉลาก</p>
+    <canvas id="sc-cv"></canvas>
+    <div class="grid-2 mt"><button class="btn btn-soft" onclick="Scan.undo()"><i class="fa-solid fa-rotate-left"></i> เอาแถบดำออก</button><button class="btn btn-primary" id="sc-go" onclick="Scan.read()"><i class="fa-solid fa-wand-magic-sparkles"></i> อ่านฉลาก</button></div>
+  </div>
+  <div id="sc-3" hidden>
+    <div class="note warn mb"><i class="fa-solid fa-triangle-exclamation"></i><span>เครื่องอ่านผิดได้ <b>เทียบกับฉลากจริงทุกช่องก่อนเพิ่ม</b> ช่องสีส้มคือช่องที่อ่านไม่ชัดหรือฉลากไม่ได้เขียนไว้ ถ้าสงสัยให้ถามเภสัชกร</span></div>
+    <div class="sc-res"><img id="sc-img" alt="รูปฉลากยาที่ถ่าย"><div id="sc-items"></div></div>
+  </div>
+  <div class="grid-2 mt"><button class="btn btn-soft" onclick="Scan.reset()">ถ่ายใหม่</button><button class="btn btn-ghost" data-close>ปิด</button></div>
+</div></div>
+
+<div class="sheet" id="f-notes"><div class="sheet-panel"><div class="grab"></div>
+  <div class="sheet-title"><i class="fa-solid fa-book-open txt-brand"></i> สมุดดูแล</div>
+  <p class="muted mb">ทุกคนที่ใช้บัญชีนี้เห็นเหมือนกัน</p>
+  <textarea class="input" id="f-nb-t" rows="3" maxlength="800" placeholder="เช่น บ่ายนี้ทานข้าวได้ครึ่งชาม ปวดเข่านิดหน่อย" style="min-height:84px"></textarea>
+  <button class="btn btn-primary btn-block mt" id="f-nb-add" onclick="Care.noteAdd()"><i class="fa-solid fa-pen"></i> จดลงสมุด</button>
+  <div class="list mt" id="f-nb-l"></div>
+  <button class="btn btn-ghost btn-block" data-close>ปิด</button>
+</div></div>
+
+<div class="sheet" id="f-docs"><div class="sheet-panel"><div class="grab"></div>
+  <div class="sheet-title"><i class="fa-solid fa-folder-open txt-brand"></i> เอกสารหมอ</div>
+  <div class="grid-2"><input class="input" id="f-dc-t" maxlength="120" placeholder="ชื่อเอกสาร เช่น ผลเลือด ม.ค."><select class="input" id="f-dc-k"><option>ใบนัด</option><option>ผลตรวจ</option><option>ใบสั่งยา</option><option>สิทธิการรักษา</option><option>อื่น ๆ</option></select></div>
+  <label class="upload btn btn-primary btn-block mt" id="f-dc-up"><i class="fa-solid fa-camera"></i> <span>ถ่ายรูปหรือเลือกรูป</span><input type="file" accept="image/*" onchange="Care.docAdd(event)"></label>
+  <p class="xs muted mt">รูปเก็บในพื้นที่ส่วนตัวของผู้ให้บริการ เปิดได้เฉพาะคนที่เข้าบัญชีนี้และผู้ดูแลระบบ</p>
+  <div class="list mt" id="f-dc-l"></div>
+  <button class="btn btn-ghost btn-block" data-close>ปิด</button>
+</div></div>
+<div class="sheet center" id="f-docv"><div class="sheet-panel" style="max-width:760px">
+  <div class="sheet-title" id="f-dv-t"></div><div id="f-dv-b"></div>
+  <div class="grid-2 mt"><button class="btn btn-outline-bad" onclick="Care.docDel()"><i class="fa-solid fa-trash"></i> ลบ</button><button class="btn btn-soft" data-close>ปิด</button></div>
+</div></div>
+
+<div class="sheet" id="f-roster"><div class="sheet-panel"><div class="grab"></div>
+  <div class="sheet-title"><i class="fa-solid fa-user-clock txt-brand"></i> เวรดูแล</div>
+  <p class="muted mb">SOS ยังเด้งหาทุกคนเหมือนเดิม ชื่อเวรจะขึ้นให้เห็นว่าวันนี้ใครต้องไปก่อน</p>
+  <div id="f-ro-l"></div>
+  <button class="btn btn-primary btn-block btn-lg mt" onclick="Care.rosterSave()">บันทึกเวร</button>
+  <button class="btn btn-ghost btn-block" data-close>ปิด</button>
+</div></div>
+
+<div class="sheet" id="f-cal"><div class="sheet-panel"><div class="grab"></div>
+  <div class="sheet-title"><i class="fa-regular fa-calendar txt-brand"></i> วันพระและวันสำคัญ</div>
+  <div class="grid-2"><input class="input" id="f-cl-n" maxlength="80" placeholder="เช่น วันเกิดยาย"><input class="input" id="f-cl-d" type="date"></div>
+  <div class="row mt"><button type="button" class="toggle" id="f-cl-y" aria-pressed="true" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')">เตือนทุกปี</button><button class="btn btn-primary grow" onclick="Care.calAdd()"><i class="fa-solid fa-plus"></i> เพิ่ม</button></div>
+  <div class="list mt" id="f-cl-l"></div>
+  <p class="xs muted mt">วันพระมีข้อมูลถึงสิ้นปี 2570</p>
+  <button class="btn btn-ghost btn-block" data-close>ปิด</button>
+</div></div>
+
+<div class="sheet" id="f-clip"><div class="sheet-panel"><div class="grab"></div>
+  <div class="sheet-title"><i class="fa-solid fa-microphone-lines txt-brand"></i> ส่งข้อความเสียง</div>
+  <div class="rec" id="f-rc"><button class="rec-b" id="f-rc-b" onclick="Clip.toggle()" aria-label="เริ่มหรือหยุดอัดเสียง"><i class="fa-solid fa-microphone"></i></button><div class="grow"><b id="f-rc-t">แตะเพื่ออัดเสียง</b><div class="muted small" id="f-rc-s">ยาวได้ 60 วินาที ให้หลาน ๆ พูดก็ได้</div></div></div>
+  <div id="f-rc-p" hidden><audio id="f-rc-a" controls style="width:100%"></audio><div class="grid-2 mt"><button class="btn btn-soft" onclick="Clip.reset()">อัดใหม่</button><button class="btn btn-ok" id="f-rc-go" onclick="Clip.send()"><i class="fa-solid fa-paper-plane"></i> ส่งขึ้นจอ</button></div></div>
+  <div class="list mt" id="f-rc-l"></div>
+  <button class="btn btn-ghost btn-block" data-close>ปิด</button>
+</div></div>
+
+<div class="sheet" id="f-week"><div class="sheet-panel"><div class="grab"></div>
+  <div class="sheet-title"><i class="fa-solid fa-chart-simple txt-brand"></i> 7 วันที่ผ่านมา</div>
+  <div id="f-wk"></div>
+  <p class="xs muted mt">สรุปจะเด้งเข้ามือถือทุกวันอาทิตย์ 18.00 น.</p>
+  <button class="btn btn-soft btn-block mt" data-close>ปิด</button>
+</div></div>
+
+<div class="sheet" id="f-media"><div class="sheet-panel"><div class="grab"></div>
+  <div class="sheet-title"><i class="fa-solid fa-music txt-brand"></i> ตั้งเวลาเปิดเพลงและบทสวด</div>
+  <div class="grid-2"><input class="input" id="f-md-t" type="time" value="06:30"><input class="input" id="f-md-n" maxlength="80" placeholder="เช่น สวดมนต์เช้า"></div>
+  <input class="input mt" id="f-md-u" placeholder="วางลิงก์ YouTube หรือไฟล์เสียง .mp3">
+  <button class="btn btn-primary btn-block mt" onclick="Care.mediaAdd()"><i class="fa-solid fa-plus"></i> เพิ่ม เปิดทุกวัน</button>
+  <p class="xs muted mt">จอจะเปิดเองตามเวลา ถ้ากำลังขอความช่วยเหลือหรือคุยสายอยู่จะไม่เปิดแทรก</p>
+  <div class="list mt" id="f-md-l"></div>
+  <button class="btn btn-ghost btn-block" data-close>ปิด</button>
+</div></div>
+
+<div class="sheet" id="f-care"><div class="sheet-panel"><div class="grab"></div>
+  <div class="sheet-title"><i class="fa-solid fa-sliders txt-brand"></i> ตั้งค่าการดูแล</div>
+  <h3>เช็กอินตอนเช้า</h3><p class="muted small mb">ถ้ายังไม่กด “ตื่นแล้ว สบายดี” ตามเวลานี้ จะเตือนเข้ามือถือทุกคน</p>
+  <div class="row"><button type="button" class="toggle" id="f-cr-ck" aria-pressed="false" onclick="Care.tog(this)">ปิดอยู่</button><input class="input grow" type="time" id="f-cr-by" value="09:00"></div>
+  <div class="divider"></div>
+  <h3>เตือนความร้อนและฝุ่น</h3><p class="muted small mb" id="f-cr-area">ยังไม่ได้ตั้งที่อยู่</p>
+  <div class="grid-2"><button class="btn btn-soft" id="f-cr-a1" onclick="Care.areaSet(true)"><i class="fa-solid fa-display"></i> ใช้ที่ตั้งหน้าจอ</button><button class="btn btn-soft" id="f-cr-a2" onclick="Care.areaSet(false)"><i class="fa-solid fa-mobile-screen"></i> ใช้ที่ตั้งมือถือนี้</button></div>
+  <div class="divider"></div>
+  <h3>สั่งด้วยเสียง (ทดลอง)</h3><p class="muted small mb">ใช้ได้เมื่อหน้าจอเปิดด้วย Chrome ใช้ในแอปที่ติดตั้งไม่ได้ เสียงจะถูกส่งให้ Google แปลงเป็นข้อความ</p>
+  <div class="row-wrap"><button type="button" class="toggle" id="f-cr-vc" aria-pressed="false" onclick="Care.tog(this)">ปิดอยู่</button><span>ปุ่มสั่งด้วยเสียง</span></div>
+  <div class="row-wrap mt"><button type="button" class="toggle" id="f-cr-vs" aria-pressed="false" onclick="Care.tog(this)">ปิดอยู่</button><span>ตะโกน “ช่วยด้วย” แทนกด SOS</span></div>
+  <p class="xs muted mt">แบบตะโกนจะเปิดไมค์ฟังตลอดเวลา และอาจฟังพลาดได้ ห้ามใช้แทนปุ่ม SOS</p>
+  <button class="btn btn-primary btn-block btn-lg mt" id="f-cr-go" onclick="Care.careSave()">บันทึก</button>
+  <button class="btn btn-ghost btn-block" data-close>ปิด</button>
+</div></div>
+
+<div class="sheet" id="f-emg"><div class="sheet-panel"><div class="grab"></div>
+  <div class="sheet-title"><i class="fa-solid fa-link txt-bad"></i> ลิงก์ฉุกเฉิน</div>
+  <p class="mb">ส่งให้กู้ภัยหรือเพื่อนบ้านที่กำลังไปช่วย เปิดดูได้โดยไม่ต้องเข้าสู่ระบบ เห็นชื่อ โรคประจำตัว ยาที่แพ้ ยาที่ทาน เบอร์ญาติ และตำแหน่ง</p>
+  <div class="note warn mb"><i class="fa-solid fa-clock"></i><span>ใครมีลิงก์ก็เปิดได้ จึงหมดอายุเองใน 1 ชั่วโมง สร้างใหม่เมื่อไร ลิงก์เก่าจะใช้ไม่ได้ทันที</span></div>
+  <div id="f-em-r" hidden><input class="input mono" id="f-em-u" readonly><p class="small muted mt" id="f-em-x"></p><div class="grid-2 mt"><button class="btn btn-ok" onclick="Care.emgShare('line')"><i class="fa-brands fa-line"></i> ส่งเข้า LINE</button><button class="btn btn-soft" onclick="Care.emgShare()"><i class="fa-solid fa-share-nodes"></i> ส่งทางอื่น</button></div><button class="btn btn-outline-bad btn-block mt" onclick="Care.emgOff()">ปิดลิงก์นี้เดี๋ยวนี้</button></div>
+  <button class="btn btn-danger btn-block btn-lg mt" id="f-em-go" onclick="Care.emgMake()">สร้างลิงก์</button>
+  <button class="btn btn-ghost btn-block" data-close>ปิด</button>
+</div></div>
+
+<div class="sheet" id="f-pay"><div class="sheet-panel"><div class="grab"></div>
+  <div class="sheet-title"><i class="fa-solid fa-qrcode txt-brand"></i> ต่ออายุ</div>
+  <p class="mb" id="f-py-x"></p>
+  <div id="f-py-b"></div>
+  <div class="list mt" id="f-py-l"></div>
+  <button class="btn btn-ghost btn-block" data-close>ปิด</button>
+</div></div>
+
+<!-- หน้าข้อมูลฉุกเฉินจากลิงก์ชั่วคราว -->
+<section id="app-emg" class="app"><main class="emg" id="emg-b"></main></section>
+
 <!-- ===================================================================
      ADMIN CONSOLE
      =================================================================== -->
@@ -890,6 +1191,7 @@ body[data-role=staff] .need-super,body[data-role=viewer] .need-super,body[data-r
     <button class="a-nav need-super" data-nav="system" onclick="Admin.go('system')"><i class="fa-solid fa-sliders"></i><span>ควบคุมระบบ</span></button>
     <button class="a-nav" data-nav="audit" onclick="Admin.go('audit')"><i class="fa-solid fa-clock-rotate-left"></i><span>ประวัติ</span></button>
     <button class="a-nav" data-nav="tickets" onclick="Admin.go('tickets')"><i class="fa-solid fa-headset"></i><span>แจ้งปัญหา</span></button>
+    <button class="a-nav" data-nav="pay" onclick="Admin.go('pay')"><i class="fa-solid fa-receipt"></i><span>ต่ออายุ</span></button>
     <div class="sp"></div>
     <div class="a-role"><b id="a-role-name">—</b> <span class="badge" id="a-conn"><span class="dot"></span> กำลังเชื่อมต่อ</span></div>
     <button class="a-nav" onclick="Theme.toggle()"><i class="fa-solid fa-circle-half-stroke"></i><span>ธีม</span></button>
@@ -967,10 +1269,27 @@ body[data-role=staff] .need-super,body[data-role=viewer] .need-super,body[data-r
       <div class="a-h"><div><h1>เรื่องแจ้งปัญหา</h1><p class="muted" id="a-tk-sub">เรื่องที่ครอบครัวแจ้งเข้ามา</p></div><button class="btn btn-soft" onclick="Admin.loadTickets()"><i class="fa-solid fa-rotate"></i> รีเฟรช</button></div>
       <div class="tbl-wrap"><table><thead><tr><th>Ticket</th><th>ลูกค้า</th><th>หัวข้อ</th><th>รายละเอียด</th><th>เวลา</th><th>สถานะ</th><th></th></tr></thead><tbody id="a-tickets"></tbody></table></div>
     </section>
+    <!-- PAYMENTS -->
+    <section class="a-view" data-view="pay">
+      <div class="a-h"><div><h1>ต่ออายุและสลิป</h1><p class="muted">ตรวจยอดเงินเข้าในแอปธนาคารก่อนกดอนุมัติทุกครั้ง สลิปปลอมทำได้ง่าย</p></div><button class="btn btn-soft" onclick="Admin.loadPay()"><i class="fa-solid fa-rotate"></i> รีเฟรช</button></div>
+      <div class="card mb need-super">
+        <h2 class="card-t mb"><i class="fa-solid fa-qrcode"></i> รับเงินผ่านพร้อมเพย์</h2>
+        <div class="pay-cfg"><label class="field"><span>เบอร์หรือเลขพร้อมเพย์</span><input class="input" id="ap-id" inputmode="numeric" placeholder="08xxxxxxxx"></label><label class="field"><span>ชื่อบัญชีที่ลูกค้าจะเห็น</span><input class="input" id="ap-name"></label><label class="field"><span>มาตรฐาน (บาท/30 วัน)</span><input class="input" id="ap-basic" type="number" min="0"></label><label class="field"><span>VIP (บาท/30 วัน)</span><input class="input" id="ap-vip" type="number" min="0"></label></div>
+        <button class="btn btn-primary" onclick="Admin.savePay()">บันทึก</button> <span class="small muted">เว้นเบอร์ว่างไว้ = ปิดรับชำระในแอป</span>
+      </div>
+      <div class="card"><div class="list" id="ap-list"></div></div>
+    </section>
   </main>
 </section>
 
 <!-- admin sheets -->
+<div class="sheet center" id="a-slip"><div class="sheet-panel center" style="max-width:480px">
+  <div class="sheet-title" style="justify-content:center">ตรวจสลิป</div><p class="bold txt-warn mb" id="ap-amt"></p>
+  <img id="ap-slip" alt="สลิปที่ลูกค้าส่งมา" style="width:100%;border-radius:16px;max-height:60vh;object-fit:contain">
+  <div class="grid-2 mt"><button class="btn btn-outline-bad" onclick="Admin.decide(false)">ไม่อนุมัติ</button><button class="btn btn-ok" onclick="Admin.decide(true)">อนุมัติ</button></div>
+  <button class="btn btn-ghost btn-block" data-close>ปิด</button>
+</div></div>
+
 <div class="sheet" id="a-create"><div class="sheet-panel"><div class="grab"></div>
   <div class="sheet-title"><i class="fa-solid fa-user-plus txt-brand"></i> สร้างบัญชีลูกค้าใหม่</div>
   <div class="grid-2">
@@ -1374,7 +1693,7 @@ const AppPush = {
     let i = null; for (let n = 0; n < 25; n++) { i = await this.info(); if (i && i.id && i.on) break; await new Promise(r => setTimeout(r, 1000)); }
     if (!i || !i.id || !i.on) throw new Error('ยังไม่ได้อนุญาตแจ้งเตือน เปิดได้ที่ ตั้งค่ามือถือ > แอป > FamilyCare > การแจ้งเตือน');
     const r = await API.call({ action: 'pushSub', endpoint: 'os:' + i.id, device: 'แอป FamilyCare' }); if (r.status !== 'success') throw new Error(r.message);
-    store.set('fc:os', this.mark(i.id)); return r.devices;
+    store.set('fc:os', this.mark(i.id)); Accts.pushAll(); return r.devices;
   },
   async off() { const m = store.get('fc:os'); if (!m) return; store.del('fc:os'); await API.call({ action: 'pushUnsub', endpoint: 'os:' + String(m).split('|')[1] }, { raw: true }); }
 };
@@ -1389,7 +1708,7 @@ const Push = {
     const r = await navigator.serviceWorker.ready; return (await r.pushManager.getSubscription()) ? 'on' : 'off';
   },
   key(b) { return Uint8Array.from(atob(b.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)); },
-  async save(vapid) { await DB.set('push', { url: CFG.GAS_URL, token: API.token, id: API.uid, vapid: vapid, name: Family.displayName() }); },
+  async save(vapid) { await DB.set('push', { url: CFG.GAS_URL, token: API.token, id: API.uid, vapid: vapid, name: Family.displayName(), accts: Accts.all() }); },
   async subscribe(vapid) {
     if (InApp) return AppPush.subscribe();
     if (!vapid) throw new Error('ต้องอัปเดต Code.gs เป็นเวอร์ชัน 3 ก่อน');
@@ -1398,7 +1717,7 @@ const Push = {
     if (!s) s = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: this.key(vapid) });
     await this.save(vapid);
     const ua = navigator.userAgent, dev = /iphone|ipad/i.test(ua) ? 'iPhone/iPad' : /android/i.test(ua) ? 'Android' : 'คอมพิวเตอร์';
-    const res = await API.call({ action: 'pushSub', endpoint: s.endpoint, device: dev }); if (res.status !== 'success') throw new Error(res.message);
+    const res = await API.call({ action: 'pushSub', endpoint: s.endpoint, device: dev }); if (res.status !== 'success') throw new Error(res.message); Accts.pushAll();
     return res.devices;
   },
   async off() { try { if (InApp) return await AppPush.off(); await DB.del('push'); if (!this.supported()) return; const r = await navigator.serviceWorker.getRegistration(), s = r && await r.pushManager.getSubscription(); if (s) { API.call({ action: 'pushUnsub', endpoint: s.endpoint }, { raw: true }); await s.unsubscribe(); } } catch (e) {} }
@@ -1746,7 +2065,7 @@ const Elder = {
     if (navigator.getBattery) navigator.getBattery().then(b => { this.batt = b; }).catch(() => {});
     this.keepAwake(); document.addEventListener('visibilitychange', () => { if (!document.hidden) this.keepAwake(); });
     $('#radio').src = CFG.RADIO_URL;
-    this.sosResume();
+    this.sosResume(); this.xStart();
   },
   checkSound() { Beep.unlock(); setTimeout(() => { $('#e-sound').hidden = !Beep.ctx || Beep.ctx.state === 'running'; }, 150); },
   async reportSeen() { const r = await API.call({ action: 'seen' }); if (r.status === 'success' && r.state && r.state !== this.status) this.setStatus(r.state, true); },
@@ -1780,7 +2099,7 @@ const Elder = {
     const w = parseWater(d.water); if (w.date === today() && w.count > this.water.count) { this.water.count = w.count; store.set(this.K('water'), this.water); }
     const st = parseJSON(d.settings, {}); if (st && typeof st === 'object') { this.settings = Object.assign({}, this.settings, st); store.set(this.K('settings'), this.settings); }
     if (d.status) this.setStatus(d.status, false);
-    this.renderAll();
+    this.renderAll(); this.xSet(r.extra);
   },
   mergePills(incoming) {
     const local = {}; this.pills.forEach(p => { local[p.name] = p; });
@@ -1849,7 +2168,7 @@ const Elder = {
   /* ---------- loop ---------- */
   tick() {
     const n = new Date(), ts = hhmm(n), ds = thDate(n);
-    if ($('#e-clock').textContent !== ts) { $('#e-clock').textContent = ts; $('#ss-clock').textContent = ts; $('#e-date').textContent = ds; $('#ss-date').textContent = ds; this.renderNext(); const nh = n.getHours(); document.body.classList.toggle('night', nh >= CFG.NIGHT[0] || nh < CFG.NIGHT[1]); if (n.getMinutes() === 0) { this.renderHeader(); this.renderPills(); } }
+    if ($('#e-clock').textContent !== ts) { $('#e-clock').textContent = ts; $('#ss-clock').textContent = ts; $('#e-date').textContent = ds; $('#ss-date').textContent = ds; this.renderNext(); const nh = n.getHours(); document.body.classList.toggle('night', nh >= CFG.NIGHT[0] || nh < CFG.NIGHT[1]); this.xMinute(ts); if (n.getMinutes() === 0) { this.renderHeader(); this.renderPills(); } }
     if (today(n) !== this.day) this.newDay();
     if ($('.sheet.open') || Call.pc) this.idle = 0; else this.idle++;
     if (this.idle >= CFG.SCREENSAVER_SEC && !document.body.classList.contains('ss')) { document.body.classList.add('ss'); this.ssRotate(true); }
@@ -1944,8 +2263,10 @@ const Elder = {
     const a = topic.split('/'); if (a[0] !== this.id && a[0] !== '_all') return;
     const kind = a[1], act = a[2];
     if (kind === 'webrtc') { if (a[0] === this.id && !retained) Call.signal(act, p); return; }
+    if (kind === 'room') { if (!retained) Room.onMsg(p); return; }
     if (kind !== 'command') return;
     switch (act) {
+      case 'care': case 'ask_loc': if (!retained) this.xCmd(act, p); break;
       case 'status_update': if (Bus.legacy) this.setStatus(p, !retained); else if (!retained) this.reportSeen(); break;   // ถามเซิร์ฟเวอร์เสมอ ไม่เชื่อข้อความอย่างเดียว
       case 'alert': if (!retained && p) this.showAlert(p); break;
       case 'banner': if (!retained && p) this.showBanner(p); break;
@@ -2175,7 +2496,7 @@ const Family = {
     $('#fa-date').min = today();
     this.renderAll(); this.renderProfileForm();
     const T = x => Bus.t(this.id, x);
-    ['status/#', 'command/pills_update', 'command/appoint', 'command/profile_updated', 'command/rescue_updated', 'command/settings', 'command/status_update', 'command/kill_switch', 'command/ack_sos', 'webrtc/#'].forEach(x => Bus.sub(T(x)));
+    ['status/#', 'command/pills_update', 'command/appoint', 'command/profile_updated', 'command/rescue_updated', 'command/settings', 'command/status_update', 'command/kill_switch', 'command/ack_sos', 'command/care', 'webrtc/#'].forEach(x => Bus.sub(T(x)));
     Bus.on((t, p, r) => this.onMsg(t, p, r));
     Bus.connCb = on => { if (on) { Bus.pub(Bus.t(this.id, 'command', 'request_sync'), 'true'); Outbox.flush(); } };
     (async () => { const rt = store.get('fc:rt:' + this.id) || s.rt; if (await Bus.setKey(this.id, rt)) { if (rt.ice) Call.ice = rt.ice; Bus.connect(); } await this.sync(); })();
@@ -2183,7 +2504,8 @@ const Family = {
     setInterval(() => this.renderLast(), 15000);
     setInterval(() => { if (!Bus.ready() || (!Bus.up() && !document.hidden)) this.sync(); }, 45000);      // MQTT หลุดก็ยังเห็นเหตุฉุกเฉิน
     document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - (this.synced || 0) > 15000) this.sync(); });
-    if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'alert') this.sync(); });
+    if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'alert') { this.sync(); Accts.watch(); } else if (e.data && e.data.go && e.data.go !== this.id) Accts.go(e.data.go); });
+    Care.start();
   },
   async sync() {
     const r = await API.call({ action: 'read' });
@@ -2198,7 +2520,7 @@ const Family = {
     const w = parseWater(d.water); if (w.date === today()) this.water = Math.max(this.water, w.count);
     const hh = parseJSON(d.healthHistory, []); if (Array.isArray(hh) && hh.length) { const seen = {}; hh.forEach(x => { seen[x.ts] = 1; }); this.health = hh.concat(this.health.filter(x => x.ts && !seen[x.ts] && x.ts > ((hh[hh.length - 1] || {}).ts || 0))).slice(-60); store.set(this.K('health'), this.health); }
     const st = parseJSON(d.settings, {}); if (st) { this.settings = Object.assign({}, this.settings, st); store.set(this.K('settings'), this.settings); }
-    $('#f-suspended').hidden = d.status !== 'Suspended';
+    $('#f-suspended').hidden = d.status !== 'Suspended'; Accts.note(this.displayName()); Care.set(r.extra);
     this.renderAll(); this.renderProfileForm();
   },
 
@@ -2207,8 +2529,10 @@ const Family = {
     const a = topic.split('/'); if (a[0] !== this.id) return;
     const kind = a[1], act = a[2];
     if (kind === 'webrtc') { if (!retained) Call.signal(act, p); return; }
+    if (kind === 'room') { if (!retained) Room.onMsg(p); return; }
     if (kind === 'command') {
-      if (act === 'pills_update') { const l = parseJSON(p, null); if (Array.isArray(l)) { this.pills = normPills(l); store.set(this.K('pills'), this.pills); this.renderPills(); this.renderKpis(); } }
+      if (act === 'care') { if (!retained) { clearTimeout(this._xs); this._xs = setTimeout(() => this.sync(), 900); } }
+      else if (act === 'pills_update') { const l = parseJSON(p, null); if (Array.isArray(l)) { this.pills = normPills(l); store.set(this.K('pills'), this.pills); this.renderPills(); this.renderKpis(); } }
       else if (act === 'appoint') { const l = parseJSON(p, null); if (Array.isArray(l)) { this.appoints = l; store.set(this.K('appoints'), l); this.renderAppoints(); } }
       else if (act === 'profile_updated' || act === 'rescue_updated') { const d = parseJSON(p, null); if (d) { this.profile = Object.assign({}, this.profile, d); store.set(this.K('profile'), this.profile); this.renderHeader(); if (!retained && !$('.f-grid').contains(document.activeElement)) this.renderProfileForm(); } }
       else if (act === 'settings') { const s = parseJSON(p, null); if (s) { this.settings = s; store.set(this.K('settings'), s); this.renderSettings(); } }
@@ -2230,6 +2554,12 @@ const Family = {
       case 'health': if (d && d._src !== Bus.cid) this.addHealth(d, true); break;
       case 'sos': if (d && typeof d === 'object') { if (!this.handled(d.aid)) Bus.pub(Bus.t(this.id, 'command', 'sos_seen'), { aid: d.aid }, { qos: 1 }); this.showSOS(d); } break;
       case 'call_request': this.showCallReq(d || {}); break;
+      case 'scam': this.showScam(d || {}); break;
+      case 'battery_low': if (d && this.fresh(d.aid)) { this.log('warn', 'แบตหน้าจอใกล้หมด ' + (d.text || ''), d.aid); UI.toast('แบตหน้าจอใกล้หมด ' + (d.text || ''), 'warn', 6000); } break;
+      case 'checkin': { const D = Care.d.days = Care.d.days || []; let x = D.find(y => y.d === today()); if (!x) D.push(x = { d: today() }); x.in = (d && d.t) || hhmm(); Care.draw(); this.log('ok', 'ตื่นแล้ว สบายดี'); UI.toast(this.displayName() + ' ตื่นแล้ว สบายดี', 'ok'); break; }
+      case 'exercise': this.log('ok', 'บริหารร่างกายครบทุกท่า'); break;
+      case 'clip_heard': { const c = (Care.d.clips || []).find(y => y.id === (d && d.id)); if (c) { c.heard = Date.now(); Care.draw(); } this.log('ok', 'ฟังข้อความเสียงแล้ว'); break; }
+      case 'loc': Care.gotLoc(d); break;
     }
   },
   onBeat(d) {
@@ -2249,6 +2579,9 @@ const Family = {
     const d = Object.assign({ aid: a.aid, ts: a.ts, type: a.type }, a.data || {});
     if (a.type === 'SOS' || a.type === 'INACTIVITY') { if (a.ackBy) { if (this.sosData && this.sosData.aid === a.aid) this.closeSOS(a.aid, a.ackBy + ' รับทราบแล้ว'); else if (this.fresh(a.aid)) this.log('sos', (a.type === 'SOS' ? 'กดปุ่ม SOS' : 'ไม่ได้ใช้หน้าจอนานผิดปกติ') + ' (' + a.ackBy + ' รับทราบแล้ว)', a.aid, a.ts); } else if (API.now() - a.ts < 864e5) this.showSOS(d); }
     else if (a.type === 'call_request') { if (this.fresh(a.aid)) { if (API.now() - a.ts < 2 * 3600e3) this.showCallReq(d); else this.log('call', 'ขอให้โทรกลับ', a.aid, a.ts); } }
+    else if (a.type === 'scam') { if (this.fresh(a.aid)) { if (API.now() - a.ts < 2 * 3600e3) this.showScam(d); else this.log('sos', 'แจ้งว่ามีคนโทรมาน่าสงสัย', a.aid, a.ts); } }
+    else if (a.type === 'group_call') { if (this.fresh(a.aid)) { this.log('call', (d.text || 'ลูกหลาน') + ' ชวนคุยสายกลุ่ม', a.aid, a.ts); if (API.now() - a.ts < 10 * 60e3) Room.ring({ n: d.text }, true); } }
+    else if (X_ALERT[a.type]) { if (this.fresh(a.aid)) { const t = X_ALERT[a.type](d); if (t) this.log(t[0], t[1], a.aid, a.ts); } }
     else if (this.fresh(a.aid)) { const t = { pill_missed: ['warn', 'ยังไม่ได้ทานยา' + (d.text || '')], health_flag: ['warn', 'ค่าสุขภาพต้องระวัง: ' + (d.text || '')], mood_low: ['mood', 'รู้สึก' + (d.text || 'ไม่ค่อยดี')], offline: ['warn', 'หน้าจอขาดการติดต่อ ตรวจสอบไฟและอินเทอร์เน็ต'] }[a.type]; if (t) this.log(t[0], t[1], a.aid, a.ts); }
   },
   showSOS(d) {
@@ -2257,21 +2590,21 @@ const Family = {
     const map = d.lat ? '<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps?q=' + (+d.lat) + ',' + (+d.lng) + '"><i class="fa-solid fa-location-dot"></i> ดูตำแหน่ง</a>' : '';
     const tel = this.profile.rescue_phone ? '<a class="btn" href="tel:' + telOf(this.profile.rescue_phone) + '"><i class="fa-solid fa-truck-medical"></i> โทรกู้ภัย</a>' : '';
     box.className = 'alert-bar red'; box.hidden = false;
-    box.innerHTML = '<i class="fa-solid fa-triangle-exclamation alert-ic"></i><div class="grow"><div class="t">' + (inact ? 'ไม่ได้ใช้หน้าจอนานกว่า ' + (+d.hours || CFG.INACTIVITY_HOURS) + ' ชั่วโมง' : esc(this.displayName() || 'ผู้สูงอายุ') + ' กดขอความช่วยเหลือ') + '</div><div>' + (today(new Date(d.ts || Date.now())) === today() ? '' : thDate(d.ts, { day: 'numeric', month: 'short' }) + ' ') + thTime(d.ts || Date.now()) + ' น.' + (+d.acc ? ' ตำแหน่งคลาดเคลื่อนราว ' + Math.round(+d.acc) + ' เมตร' : '') + (d.b != null ? ' แบตเตอรี่ ' + (+d.b) + '%' : '') + '</div></div><div class="row-wrap"><button class="btn solid" onclick="Family.ackSOS()"><i class="fa-solid fa-check"></i> รับทราบ กำลังไป</button><button class="btn" onclick="Call.start(true)"><i class="fa-solid fa-video"></i> วิดีโอคอล</button>' + tel + map + '</div>';
+    box.innerHTML = '<i class="fa-solid fa-triangle-exclamation alert-ic"></i><div class="grow"><div class="t">' + (inact ? 'ไม่ได้ใช้หน้าจอนานกว่า ' + (+d.hours || CFG.INACTIVITY_HOURS) + ' ชั่วโมง' : esc(this.displayName() || 'ผู้สูงอายุ') + ' กดขอความช่วยเหลือ') + '</div><div>' + (today(new Date(d.ts || Date.now())) === today() ? '' : thDate(d.ts, { day: 'numeric', month: 'short' }) + ' ') + thTime(d.ts || Date.now()) + ' น.' + (+d.acc ? ' ตำแหน่งคลาดเคลื่อนราว ' + Math.round(+d.acc) + ' เมตร' : '') + (d.b != null ? ' แบตเตอรี่ ' + (+d.b) + '%' : '') + (Care.duty() ? '<br>เวรวันนี้: <b>' + esc(Care.duty()) + '</b>' : '') + '</div></div><div class="row-wrap"><button class="btn solid" onclick="Family.ackSOS()"><i class="fa-solid fa-check"></i> รับทราบ กำลังไป</button><button class="btn" onclick="Call.start(true)"><i class="fa-solid fa-video"></i> วิดีโอคอล</button>' + tel + map + '</div>';
     if (again) return;
     if (this.fresh(d.aid)) this.log('sos', inact ? 'ไม่ได้ใช้หน้าจอนานผิดปกติ' : 'กดปุ่ม SOS ขอความช่วยเหลือ', d.aid, d.ts);
     Beep.loop('alarm'); vibrate([400, 150, 400, 150, 400]); notify('แจ้งเตือนฉุกเฉิน', inact ? 'ไม่ได้ใช้หน้าจอนานผิดปกติ' : this.displayName() + ' กดขอความช่วยเหลือ', d.aid);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   },
   closeSOS(aid, why) { if (!this.sosData || (aid && this.sosData.aid && this.sosData.aid !== aid)) return; const id = this.sosData.aid; if (id) store.set(this.K('handled'), store.get(this.K('handled'), []).concat(id).slice(-50)); this.sosData = null; $('#f-sos').hidden = true; Beep.stop(); if (why) this.log('ok', why); },
-  ackSOS() { const d = this.sosData || {}, by = this.me(); Bus.pub(Bus.t(this.id, 'command', 'ack_sos'), Bus.legacy ? by : { aid: d.aid, by: by }, { qos: 1 }); if (d.aid) API.write({ action: 'ackAlert', aid: d.aid, by: by }); this.closeSOS(d.aid, by + ' รับทราบเหตุฉุกเฉินแล้ว'); UI.toast('แจ้งผู้สูงอายุแล้วว่ารับทราบ', 'ok'); },
+  ackSOS() { const d = this.sosData || {}, by = this.me(); Bus.pub(Bus.t(this.id, 'command', 'ack_sos'), Bus.legacy ? by : { aid: d.aid, by: by }, { qos: 1 }); if (d.aid) API.write({ action: 'ackAlert', aid: d.aid, by: by }).then(r => { if (r && r.ackBy && r.ackBy !== by) UI.toast(r.ackBy + ' รับเรื่องไว้ก่อนแล้ว', 'info', 5000); }); this.closeSOS(d.aid, by + ' รับทราบเหตุฉุกเฉินแล้ว'); UI.toast('แจ้งผู้สูงอายุแล้วว่ารับทราบ', 'ok'); },
   showCallReq(d) {
     if (!this.fresh(d.aid)) return;
     const box = $('#f-callreq'), hide = "$('#f-callreq').hidden=true"; box.className = 'alert-bar blue'; box.hidden = false;
     box.innerHTML = '<i class="fa-solid fa-phone-volume alert-ic"></i><div class="grow"><div class="t">' + esc(this.displayName() || 'ผู้สูงอายุ') + ' อยากคุยด้วย</div><div>ขอให้โทรกลับเมื่อ ' + thTime(d.ts || Date.now()) + ' น.</div></div><div class="row-wrap"><button class="btn solid" onclick="' + hide + ';Call.start(true)"><i class="fa-solid fa-video"></i> วิดีโอคอล</button><button class="btn" onclick="' + hide + ';Call.start(false)"><i class="fa-solid fa-phone"></i> โทรเสียง</button><button class="btn" onclick="' + hide + '">ไว้ก่อน</button></div>';
     this.log('call', 'ขอให้โทรกลับ', d.aid, d.ts); Beep.tone(880, .2, .3); notify('ขอให้โทรกลับ', this.displayName() + ' อยากคุยด้วย', d.aid);
   },
-  async openNotify() { $('#f-nt-me').value = store.get(this.K('me'), '') || ''; $('#f-nt-mail').value = this.settings.alertEmail || ''; UI.open('f-notify'); Beep.unlock(); this.updateBell(); },
+  async openNotify() { $('#f-nt-me').value = store.get(this.K('me'), '') || ''; $('#f-nt-mail').value = this.settings.alertEmail || ''; $('#f-nt-mail2').value = this.settings.backupEmail || ''; UI.open('f-notify'); Beep.unlock(); this.updateBell(); },
   async updateBell() {
     const st = await Push.state(), on = st === 'on', M = {
       on: ['', 'fa-circle-check', 'เครื่องนี้เปิดรับแล้ว', 'SOS จะเด้งเข้ามาแม้ปิดแอปอยู่'], off: ['warn', 'fa-bell-slash', 'เครื่องนี้ยังไม่ได้เปิด', 'ถ้าปิดแอปอยู่ จะไม่รู้ว่ามี SOS'],
@@ -2289,8 +2622,8 @@ const Family = {
   },
   async testNotify() { const r = await API.call({ action: 'pushTest' }); UI.toast(r.status !== 'success' ? r.message : r.devices ? 'ส่งไป ' + r.devices + ' เครื่องแล้ว รอสักครู่' : 'ส่งไม่ออก ลองปิดแล้วเปิดแจ้งเตือนใหม่', r.devices ? 'ok' : 'bad', 4500); },
   async saveNotify() {
-    const mail = $('#f-nt-mail').value.trim(); if (mail && !/^[^@\s,;]+@[^@\s,;]+\.[^@\s,;]+$/.test(mail)) return UI.toast('อีเมลไม่ถูกต้อง', 'warn');
-    store.set(this.K('me'), $('#f-nt-me').value.trim()); this.settings = Object.assign({}, this.settings, { alertEmail: mail }); store.set(this.K('settings'), this.settings);
+    const mail = $('#f-nt-mail').value.trim(), mail2 = $('#f-nt-mail2').value.trim(), bad = m => m && !/^[^@\s,;]+@[^@\s,;]+\.[^@\s,;]+$/.test(m); if (bad(mail) || bad(mail2)) return UI.toast('อีเมลไม่ถูกต้อง', 'warn');
+    store.set(this.K('me'), $('#f-nt-me').value.trim()); this.settings = Object.assign({}, this.settings, { alertEmail: mail, backupEmail: mail2 }); store.set(this.K('settings'), this.settings);
     Bus.pub(Bus.t(this.id, 'command', 'settings'), this.settings, { retain: true, qos: 1 }); const r = await API.write({ action: 'updateSettings', settings: JSON.stringify(this.settings) });
     UI.toast(r.status === 'error' ? r.message : 'บันทึกแล้ว', r.status === 'error' ? 'bad' : 'ok'); if (r.status !== 'error') UI.close('f-notify');
   },
@@ -2487,7 +2820,7 @@ const Admin = {
   go(v) {
     $$('.a-nav[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === v));
     $$('.a-view').forEach(s => s.classList.toggle('active', s.dataset.view === v));
-    if (v === 'audit') this.loadLogs(); if (v === 'tickets') this.loadTickets();
+    if (v === 'audit') this.loadLogs(); if (v === 'tickets') this.loadTickets(); if (v === 'pay') this.loadPay();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   },
   log(msg) { API.call({ action: 'adminLog', msg: msg }); },
@@ -2674,12 +3007,426 @@ const Admin = {
 };
 
 /* =====================================================================
+   v3.2 ผู้ช่วยดูแล: ส่วนที่ใช้ร่วมกันทั้งสองฝั่ง
+   ===================================================================== */
+/* วันพระ 2570: คำนวณจากปฏิทินจันทรคติไทยและตรวจตรงกับตารางที่เผยแพร่ครบ 50 วัน ปีอื่นยังไม่มีข้อมูล จึงไม่เดา */
+const WANPHRA = { 2027: '0101 0107 0115 0122 0130 0206 0214 0221 0301 0307 0315 0322 0330 0406 0414 0421 0429 0505 0513 0520 0528 0604 0612 0619 0627 0703 0711 0718 0726 0802 0810 0817 0825 0831 0908 0915 0923 0930 1008 1015 1023 1029 1106 1113 1121 1128 1206 1213 1221 1227'.split(' ') };
+const HOLY = { '2027-02-21': 'วันมาฆบูชา', '2027-05-20': 'วันวิสาขบูชา', '2027-05-28': 'วันอัฏฐมีบูชา', '2027-07-18': 'วันอาสาฬหบูชา', '2027-07-19': 'วันเข้าพรรษา', '2027-10-15': 'วันออกพรรษา' };
+const addDays = (ds, n) => { const d = new Date(ds + 'T12:00:00'); d.setDate(d.getDate() + n); return today(d); };
+function dayEvents(ds, cal) {
+  const o = [], y = WANPHRA[ds.slice(0, 4)];
+  if (HOLY[ds]) o.push({ t: HOLY[ds], holy: 1 }); else if (y && y.indexOf(ds.slice(5, 7) + ds.slice(8)) !== -1) o.push({ t: 'วันพระ', holy: 1 });
+  (cal || []).forEach(c => { if (c && c.date && (c.date === ds || (c.yearly && c.date.slice(5) === ds.slice(5)))) o.push({ t: c.name, id: c.id }); });
+  return o;
+}
+function nextEvents(cal, days, max) { const o = []; for (let i = 0; i < days && o.length < max; i++) { const ds = addDays(today(), i); dayEvents(ds, cal).forEach(e => o.push(Object.assign({ ds: ds }, e))); } return o.slice(0, max); }
+const evRow = (e, act) => { const d = new Date(e.ds + 'T12:00:00'); return '<div class="e-ap"><div class="e-ap-d"><b>' + d.getDate() + '</b><small>' + d.toLocaleDateString('th-TH', { month: 'short' }) + '</small></div><div class="grow"><b>' + esc(e.t) + '</b><div class="small muted">' + d.toLocaleDateString('th-TH', { weekday: 'long' }) + '</div></div><span class="badge b-brand">' + relDay(e.ds) + '</span>' + (act || '') + '</div>'; };
+function heatLabel(h) { return h >= 52 ? 'อันตรายมาก' : h >= 42 ? 'อันตราย' : h >= 33 ? 'เตือนภัย' : ''; }   // เกณฑ์เดียวกับประกาศของหน่วยงานรัฐ
+function airChips(a) {
+  if (!a) return ''; const o = [];
+  if (a.heat != null && a.heat >= 33) o.push('<span class="' + (a.heat >= 42 ? 'hot' : '') + '"><i class="fa-solid fa-temperature-high"></i>ร้อนสุดวันนี้รู้สึกราว ' + Math.floor(a.heat) + '° ' + heatLabel(a.heat) + '</span>');
+  if (a.pm != null) o.push('<span class="' + (a.pm > 37.5 ? 'hot' : '') + '"><i class="fa-solid fa-smog"></i>ฝุ่น PM2.5 ' + Math.round(a.pm) + (a.pm > 37.5 ? ' เกินมาตรฐาน' : '') + '</span>');
+  return o.join('');
+}
+/* แนวโน้ม: ผิดปกติหลายวันใน 7 วัน (เกณฑ์เดียวกับหลังบ้าน) ไม่ใช่การวินิจฉัย */
+function healthTrend(list) {
+  const from = Date.now() - 7 * 864e5, hi = {}, lo = {}, ox = {}, n = o => Object.keys(o).length, t = [];
+  (list || []).forEach(r => { if (!r || !(r.ts > from)) return; const b = String(r.bp || '').split('/').map(Number); if (b[0] >= 140 || b[1] >= 90) hi[r.date] = 1; else if (b[0] && b[0] < 90) lo[r.date] = 1; if (r.o2 && +r.o2 < 94) ox[r.date] = 1; });
+  if (n(hi) >= 3) t.push('ความดันสูง ' + n(hi) + ' วัน'); if (n(lo) >= 3) t.push('ความดันต่ำ ' + n(lo) + ' วัน'); if (n(ox) >= 2) t.push('ออกซิเจนต่ำ ' + n(ox) + ' วัน');
+  return t.join(' และ ');
+}
+const blobUrl = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(b); });
+const jattr = s => esc(JSON.stringify(s));
+
+/* ---------- คู่มือฉุกเฉิน ---------- */
+const GUIDE = [
+  { ic: 'fa-person-falling', t: 'หกล้ม', s: ['อย่าเพิ่งรีบลุก อย่าดึงตัวขึ้น ถามก่อนว่าเจ็บตรงไหน', 'ถ้าขยับแล้วปวดมาก แขนขาผิดรูป หัวกระแทก หรือเจ็บคอเจ็บหลัง ให้นอนนิ่ง ๆ แล้วโทร 1669', 'ถ้ามีเลือดออก ใช้ผ้าสะอาดกดแผลไว้จนเลือดหยุด', 'ถ้าไม่เจ็บมาก ค่อย ๆ ตะแคงตัว ยันขึ้นมาคุกเข่า จับเก้าอี้ที่มั่นคง แล้วค่อยลุกนั่ง', 'หลังล้ม ถ้าปวดหัวมากขึ้น อาเจียน ง่วงซึม หรือกินยาละลายลิ่มเลือดอยู่ ต้องไปโรงพยาบาลทันที'], no: ['ดึงแขนให้ลุก', 'ขยับตัวคนที่เจ็บคอหรือหลัง'] },
+  { ic: 'fa-lungs', t: 'สำลัก ติดคอ', s: ['ถ้ายังไอหรือพูดได้ ให้ไอแรง ๆ ต่อไป คอยอยู่ข้าง ๆ', 'ถ้าพูดไม่ออก หายใจไม่ได้ หน้าเริ่มเขียว ให้คนอื่นโทร 1669 ทันที ถ้าอยู่คนเดียวให้กดปุ่ม SOS', 'ยืนเยื้องด้านหลัง ให้ก้มตัวไปข้างหน้า ใช้สันมือตบกลางหลังระหว่างสะบัก 5 ครั้ง', 'ถ้ายังไม่ออก โอบจากด้านหลัง กำมือวางเหนือสะดือใต้ลิ้นปี่ กระตุกเข้าหาตัวและขึ้นบน 5 ครั้ง', 'ทำสลับกัน ตบหลัง 5 ครั้ง กระตุกท้อง 5 ครั้ง จนของหลุดออกมา', 'ถ้าหมดสติ ให้วางนอนราบบนพื้นแข็ง แล้วเริ่มกดหน้าอก ทำตามที่เจ้าหน้าที่ 1669 บอก'], no: ['ล้วงคอในจุดที่มองไม่เห็นของ', 'ให้ดื่มน้ำตอนหายใจไม่ออก'] },
+  { ic: 'fa-face-frown', t: 'หน้าเบี้ยว แขนขาอ่อนแรง', s: ['โทร 1669 ทันที อาจเป็นโรคหลอดเลือดสมอง ทุกนาทีมีค่า', 'ดู 3 อย่าง: ยิ้มแล้วปากเบี้ยวไหม ยกแขนสองข้างแล้วตกข้างหนึ่งไหม พูดไม่ชัดหรือพูดไม่ออกไหม มีแค่ข้อเดียวก็ต้องไปโรงพยาบาล', 'จดเวลาที่เริ่มมีอาการ หรือเวลาสุดท้ายที่ยังปกติ หมอต้องใช้', 'ให้นอนพัก ถ้าซึมหรืออาเจียนให้นอนตะแคง'], no: ['รอดูอาการหรือนอนพักให้หายเอง', 'ให้กินข้าว น้ำ หรือยาใด ๆ'] },
+  { ic: 'fa-heart-crack', t: 'เจ็บหน้าอก', s: ['ให้นั่งพักในท่าที่สบาย คลายเสื้อผ้าให้หลวม หยุดออกแรงทุกอย่าง', 'โทร 1669 ทันที ถ้าเจ็บแน่นเหมือนมีของหนักทับ ร้าวไปแขน กราม หรือหลัง เหงื่อแตก หรือหายใจไม่ทัน', 'ถ้าหมอเคยสั่งยาอมใต้ลิ้นไว้ ให้ใช้ตามที่หมอสั่ง', 'อยู่เป็นเพื่อนตลอด ถ้าหมดสติและไม่หายใจ ให้เริ่มกดหน้าอก'], no: ['ขับรถไปโรงพยาบาลเอง', 'ใช้ยาอมใต้ลิ้นของคนอื่น'] },
+  { ic: 'fa-bed-pulse', t: 'หมดสติ เรียกไม่ตื่น', s: ['ตบไหล่แรงพอควรและเรียกเสียงดัง ถ้าไม่ตอบ ตะโกนให้คนช่วยและโทร 1669 เปิดลำโพงไว้', 'ดูว่าหน้าอกขยับหายใจปกติไหม ไม่เกิน 10 วินาที', 'ถ้าไม่หายใจ หรือหายใจเฮือก ให้นอนหงายบนพื้นแข็ง วางสันมือกลางหน้าอก แขนตึง กดลึกอย่างน้อย 5 เซนติเมตร เร็ว 100 ถึง 120 ครั้งต่อนาที', 'กดต่อเนื่อง ไม่หยุดจนกว่าเจ้าหน้าที่จะมา ถ้ามีคนช่วยให้สลับกันทุก 2 นาที ถ้ามีเครื่อง AED ให้เปิดและทำตามเสียงบอก', 'ถ้ายังหายใจปกติ ให้นอนตะแคง เงยหน้าเล็กน้อย และคอยดูการหายใจ'], no: ['ป้อนน้ำ อาหาร หรือยา', 'เสียเวลาปฐมพยาบาลอย่างอื่นก่อนโทร 1669'] },
+  { ic: 'fa-droplet', t: 'น้ำตาลต่ำ มือสั่น เหงื่อแตก', s: ['ถ้ายังรู้ตัวและกลืนได้ ให้ดื่มน้ำหวานหรือน้ำผลไม้ 1 แก้ว', 'รอ 15 นาที ถ้ามีเครื่องให้ตรวจน้ำตาลซ้ำ ถ้ายังไม่ดีขึ้นให้ดื่มอีก 1 แก้ว', 'ถ้ายังไม่ดีขึ้นหลังจากนั้น ให้ไปโรงพยาบาล', 'ถ้าซึม สับสน กลืนไม่ได้ หรือหมดสติ ให้โทร 1669 ทันที'], no: ['ป้อนของกินหรือน้ำหวานให้คนที่หมดสติ เพราะจะสำลัก'] },
+  { ic: 'fa-bolt', t: 'ชัก', s: ['เอาของแข็งและของมีคมออกห่าง หาของนุ่มรองหัว คลายเสื้อผ้าที่คอ', 'ดูนาฬิกาจับเวลา ถ้าชักนานเกิน 5 นาที ชักซ้ำ หรือชักเป็นครั้งแรก ให้โทร 1669', 'พอหยุดชัก ให้นอนตะแคง คอยดูการหายใจ อยู่ด้วยจนรู้ตัวดี'], no: ['งัดปากหรือเอาช้อนใส่ปาก', 'กดหรือจับตัวไว้แน่นขณะชัก'] }
+];
+const Guide = {
+  i: -1, n: 0,
+  open() { this.i = -1; this.draw(); UI.open('guide'); },
+  pick(i) { this.i = i; this.n = 0; this.draw(true); },
+  step(d) { const g = GUIDE[this.i]; this.n += d; if (this.n < 0) { this.i = -1; return this.draw(); } if (this.n > g.s.length) { this.i = -1; return this.draw(); } this.draw(true); },
+  draw(say) {
+    const g = GUIDE[this.i]; $('#gd-nav').hidden = !g; $('#gd-t').textContent = g ? g.t : 'เกิดอะไรขึ้น?';
+    if (!g) { $('#gd-b').innerHTML = '<div class="gd-list">' + GUIDE.map((x, i) => '<button onclick="Guide.pick(' + i + ')"><i class="fa-solid ' + x.ic + '"></i>' + x.t + '</button>').join('') + '</div><p class="xs muted mt">เรียบเรียงจากคู่มือภาวะฉุกเฉินในผู้สูงอายุ คณะพยาบาลศาสตร์ จุฬาฯ และ MedlinePlus ใช้ระหว่างรอความช่วยเหลือเท่านั้น ถ้าไม่แน่ใจให้โทร 1669</p>'; return; }
+    const last = this.n === g.s.length; $('#gd-next').innerHTML = last ? 'กลับหน้าแรก' : 'ถัดไป <i class="fa-solid fa-chevron-right"></i>';
+    $('#gd-b').innerHTML = last ? '<div class="gd-step no"><small>ห้ามทำ</small><ul>' + g.no.map(x => '<li>' + x + '</li>').join('') + '</ul></div>' : '<div class="gd-step"><small>ขั้นที่ ' + (this.n + 1) + ' จาก ' + g.s.length + '</small>' + g.s[this.n] + '</div>';
+    if (say) Voice.say(last ? 'ห้าม ' + g.no.join(' และห้าม ') : g.s[this.n].replace(/1669/g, 'หนึ่ง หก หก เก้า'));
+  }
+};
+UI.onClose.guide = () => { try { speechSynthesis.cancel(); } catch (e) {} };
+
+/* ---------- สายกลุ่ม: ทุกเครื่องต่อหากันตรง ไม่เกิน 4 คน แยกจากสายปกติเพื่อไม่ให้กระทบสายฉุกเฉิน ---------- */
+const Room = {
+  me: 'r' + randId(), on: false, peers: {}, stream: null, name: 'ลูกหลาน', MAX: 4,
+  T() { return Bus.t(API.uid, 'room', 'x'); },
+  send(m) { m.f = this.me; m.n = this.name; return Bus.pub(this.T(), m, { qos: 1 }); },
+  init(name) { this.name = name; Bus.sub(this.T()); },
+  async invite() { if (!(await this.join())) return; this._last = Date.now(); this.send({ k: 'inv' }); API.call({ action: 'event', type: 'group_call', aid: newAid(), text: this.name }); this.status('ชวนทุกคนแล้ว รอสักครู่'); },
+  ring(m, late) { if (this.on || Call.pc || UI.isOpen('room-inv') || (late && Date.now() - (this._last || 0) < 600000)) return; this._last = Date.now(); const e = document.body.dataset.app === 'elder'; $('#room-inv-t').textContent = (m.n || 'ลูกหลาน') + ' ชวนคุยสายกลุ่ม'; if (e) { Elder.wake(); Voice.say((m.n || 'ลูกหลาน') + ' ชวนคุยสายกลุ่มค่ะ กดปุ่มสีเขียวเพื่อเข้าร่วม'); } UI.open('room-inv'); Beep.loop('ring'); clearTimeout(this.rt); this.rt = setTimeout(() => this.decline(), 45000); },
+  decline() { clearTimeout(this.rt); Beep.stop(); UI.close('room-inv'); },
+  accept() { this.decline(); this.join(); },
+  async join() {
+    if (this.on) return true; if (Call.pc) { UI.toast('กำลังคุยสายอื่นอยู่', 'warn'); return false; } if (!Bus.up()) { UI.toast('ยังเชื่อมต่อไม่ได้ รอสักครู่แล้วลองใหม่', 'warn'); return false; }
+    const au = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
+    try { this.stream = await navigator.mediaDevices.getUserMedia({ audio: au, video: { facingMode: 'user', width: { ideal: 480 }, height: { ideal: 360 }, frameRate: { ideal: 15, max: 20 } } }); }
+    catch (e) { try { this.stream = await navigator.mediaDevices.getUserMedia({ audio: au }); } catch (x) { UI.toast('เปิดไมโครโฟนไม่ได้ กรุณาอนุญาตสิทธิ์', 'bad'); return false; } }
+    this.on = true; this.peers = {}; $('#room-g').innerHTML = ''; this.tile('me', 'ฉัน', this.stream, true); UI.open('room'); this.status('กำลังเข้าสาย'); await this.send({ k: 'hi' }); return true;
+  },
+  status(t) { $('#room-s').textContent = t || ''; },
+  tile(id, name, st, mine) { let el = $('#rv-' + id); if (!el) { el = document.createElement('div'); el.className = 'room-v'; el.id = 'rv-' + id; el.innerHTML = '<i class="fa-solid fa-user"></i><video autoplay playsinline' + (mine ? ' muted' : '') + '></video><span></span>'; $('#room-g').appendChild(el); } $('span', el).textContent = name; const v = $('video', el); if (mine) { v.muted = true; v.classList.add('mirror'); } if (st && v.srcObject !== st) { v.srcObject = st; const p = v.play(); if (p && p.catch) p.catch(() => {}); } $('#room-g').dataset.n = $('#room-g').children.length; },
+  peer(f, n) {
+    const pc = new RTCPeerConnection({ iceServers: CFG.ICE.concat(Call.ice || []) }), P = this.peers[f] = { pc: pc, n: n, q: [], offered: false };
+    this.stream.getTracks().forEach(t => pc.addTrack(t, this.stream)); this.tile(f, n || 'ลูกหลาน');
+    pc.onicecandidate = e => { if (e.candidate) this.send({ k: 'ice', to: f, c: e.candidate.toJSON ? e.candidate.toJSON() : e.candidate }); };
+    pc.ontrack = e => { if (this.peers[f] === P) this.tile(f, n || 'ลูกหลาน', e.streams[0]); };
+    pc.onconnectionstatechange = () => { if (this.peers[f] !== P) return; if (pc.connectionState === 'connected') this.status(''); if (pc.connectionState === 'failed' || pc.connectionState === 'closed') this.drop(f); }; return P;
+  },
+  drop(f) { const P = this.peers[f]; if (!P) return; delete this.peers[f]; try { P.pc.close(); } catch (e) {} const el = $('#rv-' + f); if (el) el.remove(); $('#room-g').dataset.n = $('#room-g').children.length; if (!Object.keys(this.peers).length) this.status('ยังไม่มีคนอื่นในสาย'); },
+  async onMsg(p) {
+    const m = parseJSON(p, null); if (!m || !m.f || !/^r[0-9a-z]+$/.test(m.f) || (m.to && m.to !== this.me)) return; const f = m.f;
+    if (m.k === 'inv') return this.ring(m); if (!this.on) return;
+    if (m.k === 'full') { UI.toast('สายกลุ่มเต็มแล้ว (ไม่เกิน ' + this.MAX + ' คน)', 'warn', 5000); return this.leave(); }
+    if (m.k === 'bye') return this.drop(f);
+    let P = this.peers[f];
+    if (m.k === 'hi') { if (P) this.drop(f); if (Object.keys(this.peers).length >= this.MAX - 1) return this.send({ k: 'full', to: f }); P = this.peer(f, m.n); P.offered = true; await P.pc.setLocalDescription(await P.pc.createOffer()); return this.send({ k: 'offer', to: f, sdp: P.pc.localDescription.sdp }); }
+    if (m.k === 'offer') { if (P && P.offered && this.me < f) return; if (P) this.drop(f); P = this.peer(f, m.n); await P.pc.setRemoteDescription({ type: 'offer', sdp: m.sdp }); await P.pc.setLocalDescription(await P.pc.createAnswer()); await this.flush(P); return this.send({ k: 'answer', to: f, sdp: P.pc.localDescription.sdp }); }
+    if (!P) return;
+    if (m.k === 'answer' && P.pc.signalingState === 'have-local-offer') { await P.pc.setRemoteDescription({ type: 'answer', sdp: m.sdp }); return this.flush(P); }
+    if (m.k === 'ice') { if (P.pc.remoteDescription) await P.pc.addIceCandidate(m.c).catch(() => {}); else P.q.push(m.c); }
+  },
+  async flush(P) { while (P.q.length) await P.pc.addIceCandidate(P.q.shift()).catch(() => {}); },
+  tog(kind, id, ic) { const t = this.stream && this.stream.getTracks().filter(x => x.kind === kind); if (!t || !t.length) return; t.forEach(x => { x.enabled = !x.enabled; }); const b = $(id); b.classList.toggle('on', !t[0].enabled); b.innerHTML = '<i class="fa-solid ' + ic + (t[0].enabled ? '' : '-slash') + '"></i>'; },
+  mic() { this.tog('audio', '#room-mic', 'fa-microphone'); }, cam() { this.tog('video', '#room-cam', 'fa-video'); },
+  leave() { if (!this.on) return; this.send({ k: 'bye' }); this.on = false; Object.keys(this.peers).forEach(f => this.drop(f)); if (this.stream) this.stream.getTracks().forEach(t => t.stop()); this.stream = null; UI.close('room'); $('#room-g').innerHTML = ''; ['#room-mic', '#room-cam'].forEach(x => $(x).classList.remove('on')); $('#room-mic').innerHTML = '<i class="fa-solid fa-microphone"></i>'; $('#room-cam').innerHTML = '<i class="fa-solid fa-video"></i>'; }
+};
+window.addEventListener('pagehide', () => { if (Room.on) Room.send({ k: 'bye' }); });
+
+/* ---------- หน้าที่กู้ภัยเปิดจากลิงก์ชั่วคราว ---------- */
+const Emg = {
+  async show(key) {
+    document.body.dataset.app = 'emg'; document.body.dataset.theme = 'light'; const b = $('#emg-b'); b.innerHTML = '<div class="emg-h"><h1>ข้อมูลฉุกเฉิน</h1><p>กำลังเปิด…</p></div>';
+    const r = await API.call({ action: 'emergency', key: key }, { raw: true });
+    if (r.status !== 'success') { b.innerHTML = '<div class="emg-h"><h1>' + (r.offline ? 'เปิดไม่ได้ อินเทอร์เน็ตขัดข้อง' : 'ลิงก์นี้หมดอายุแล้ว') + '</h1><p>' + (r.offline ? 'ลองเปิดใหม่อีกครั้ง' : 'ขอลิงก์ใหม่จากญาติ') + ' ถ้าฉุกเฉินโทร 1669</p></div><a class="btn btn-danger btn-block btn-lg" href="tel:1669"><i class="fa-solid fa-phone"></i> โทร 1669</a>'; return; }
+    const w = r.who, l = r.loc, kv = (k, v) => '<div class="kv"><span class="muted">' + k + '</span><b>' + esc(v || 'ไม่ได้ระบุ') + '</b></div>';
+    b.innerHTML = '<div class="emg-h"><h1>' + esc(w.name || 'ผู้สูงอายุ') + '</h1><p>ข้อมูลฉุกเฉิน ดูได้ถึง ' + thTime(r.exp) + ' น.</p></div><div class="al"><i class="fa-solid fa-triangle-exclamation"></i> แพ้: ' + esc(w.allergy || 'ไม่ได้ระบุไว้ ให้ถามญาติ') + '</div>'
+      + (l ? '<a class="btn btn-primary btn-block btn-lg mb" target="_blank" rel="noopener" href="https://www.google.com/maps?q=' + (+l.lat) + ',' + (+l.lng) + '"><i class="fa-solid fa-location-dot"></i> นำทางไปหา</a>' + (l.ts ? '<p class="small muted center mb">ตำแหน่งเมื่อ ' + thTime(l.ts) + ' น.' + (l.acc ? ' คลาดเคลื่อนราว ' + Math.round(+l.acc) + ' เมตร' : '') + '</p>' : '') : '')
+      + (telOf(w.phone) ? '<a class="btn btn-soft btn-block btn-lg mb" href="tel:' + telOf(w.phone) + '"><i class="fa-solid fa-phone"></i> โทรหาญาติ ' + esc(w.phone) + '</a>' : '')
+      + '<section class="card">' + kv('อายุ', w.age ? w.age + ' ปี' : '') + kv('กรุ๊ปเลือด', w.blood) + kv('โรคประจำตัว', w.disease) + '</section><section class="card"><h2 class="card-t mb"><i class="fa-solid fa-pills"></i> ยาที่ทานอยู่</h2><div class="list">' + (w.pills.length ? w.pills.map(p => '<div class="item"><div><b>' + esc(p.name) + '</b><div class="small muted">' + esc(p.note) + '</div></div></div>').join('') : '<p class="muted">ไม่มีข้อมูลยา</p>') + '</div></section><p class="xs muted center">ครอบครัวเป็นคนกรอกข้อมูลนี้เอง โปรดตรวจสอบกับญาติอีกครั้ง</p>';
+    setTimeout(() => this.show(key), Math.max(5000, r.exp - r.now + 1000));
+  }
+};
+
+/* =====================================================================
+   v3.2 หน้าจอผู้สูงอายุ
+   ===================================================================== */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+Object.assign(Elder, {
+  x: { care: {}, clips: [], days: [] }, air: null,
+  xStart() {
+    this.x = store.get(this.K('x'), this.x); this.ck = store.get(this.K('ck'), null); Room.init(fullName(this.profile) || 'ผู้สูงอายุ');
+    ['afterTake', 'drinkWater', 'setMood'].forEach(k => { const f = this[k]; this[k] = function () { const r = f.apply(this, arguments); this.dayPush(); return r; }; });
+    this.xRender(); setInterval(() => this.loadAir(), 3 * 3600e3); setTimeout(() => this.loadAir(), 4000);
+    setInterval(() => this.xBattery(), 60000); setTimeout(() => this.xBattery(), 8000); setTimeout(() => Shout.sync(), 3000);
+  },
+  xSet(x) { if (!x) return; const old = this.x.clips || []; this.x = x; store.set(this.K('x'), { care: x.care, clips: x.clips, days: (x.days || []).slice(-8) }); this.xRender(); Shout.sync(); if (this.xReady && (x.clips || []).some(c => !c.heard && !old.some(o => o.id === c.id))) this.clipNew(); this.xReady = true; },
+  checked() { const d = today(); return (this.ck && this.ck.d === d) || (this.x.days || []).some(x => x.d === d && x.in); },
+  xRender() {
+    const care = this.x.care || {}, h = new Date().getHours(), ev = dayEvents(today(), care.cal), tm = dayEvents(addDays(today(), 1), care.cal).filter(e => e.holy);
+    $('#e-checkin').hidden = this.checked() || h < 4 || h >= 15;
+    $('#e-day').innerHTML = ev.map(e => '<span><i class="fa-solid ' + (e.holy ? 'fa-dharmachakra' : 'fa-cake-candles') + '"></i>วันนี้' + (/^วัน/.test(e.t) ? '' : ' ') + esc(e.t) + '</span>').join('') + (!ev.some(e => e.holy) && tm.length ? '<span><i class="fa-solid fa-dharmachakra"></i>พรุ่งนี้' + esc(tm[0].t) + '</span>' : '') + airChips(this.air);
+    const n = (this.x.clips || []).filter(c => !c.heard).length, b = $('#e-clip-n'); b.hidden = !n; b.textContent = n;
+    $('#e-voice-tile').hidden = !(SR && !InApp && care.voice && care.voice.cmd);
+  },
+  async loadAir() { const a = (this.x.care || {}).area; if (!a || !a.lat) return; const r = await API.call({ action: 'air' }); if (r.status === 'success') { this.air = r.air; this.xRender(); } },
+  /* เช็กอินตอนเช้า */
+  checkIn() {
+    const t = hhmm(); this.ck = { d: today(), t: t }; store.set(this.K('ck'), this.ck); this.xRender(); Bus.pub(Bus.t(this.id, 'status', 'checkin'), { t: t, ts: API.now() }, { qos: 1 }); this.dayPush(true);
+    const ev = dayEvents(today(), (this.x.care || {}).cal); UI.toast('บอกลูกหลานแล้วว่าสบายดี', 'ok'); Voice.say('อรุณสวัสดิ์ค่ะ บอกลูกหลานแล้วว่าสบายดี' + (ev.length ? ' วันนี้' + ev.map(e => e.t).join(' และ ') + 'ค่ะ' : '') + (this.air && this.air.heat >= 42 ? ' วันนี้ร้อนมาก อยู่ในร่มและดื่มน้ำบ่อย ๆ นะคะ' : '') + (this.air && this.air.pm > 37.5 ? ' ฝุ่นเยอะ ปิดหน้าต่างไว้นะคะ' : ''));
+  },
+  dayPush(now) { clearTimeout(this._dp); this._dp = setTimeout(() => { const s = pillStats(this.pills), p = { action: 'day', date: today(), done: s.done, total: s.total, water: this.water.count }; if (this.mood) p.mood = this.mood.k; if (this.ck && this.ck.d === p.date) p.in = this.ck.t; API.write(p); }, now ? 0 : 5000); },
+  xBattery() { const b = this.batt; if (!b) return; if (b.charging || b.level > .3) { this._low = false; return; } if (b.level <= .15 && !this._low) { this._low = true; const n = Math.round(b.level * 100); this.event('battery_low', 'เหลือ ' + n + '%'); Voice.say('แบตเตอรี่ใกล้หมดค่ะ ช่วยเสียบสายชาร์จด้วยนะคะ'); UI.toast('แบตเตอรี่เหลือ ' + n + '% เสียบสายชาร์จด้วยนะคะ', 'warn', 8000); } },
+  /* ทุกนาที: เปิดเพลงหรือบทสวดตามเวลา และสลับโหมดกลางคืน */
+  xMinute(ts) {
+    this.xRender(); const night = document.body.classList.contains('night'), want = night ? 'dark' : store.get('fc:theme:elder', 'light'); if (document.body.dataset.theme !== want) Theme.set(want, true);
+    if (this.sos || this.sosTimer || Call.pc || Room.on || UI.isOpen('e-reminder')) return; const m = ((this.x.care || {}).media || []).find(x => x.time === ts); if (m) this.mediaPlay(m);
+  },
+  mediaPlay(m) {
+    if (this.radioOn) this.toggleRadio(); this.wake(); if (ytId(m.url)) { this.playYouTube(m.url); return; } if (!/^https:\/\//.test(m.url)) return;
+    const a = this._au = this._au || new Audio(); a.src = m.url; a.play().then(() => { $('#e-alert-msg').textContent = 'กำลังเปิด ' + (m.title || 'เพลง'); UI.open('e-alert'); UI.onClose['e-alert'] = () => { a.pause(); delete UI.onClose['e-alert']; }; }).catch(() => UI.toast('เปิดเสียงไม่สำเร็จ', 'warn'));
+  },
+  /* กันมิจฉาชีพ */
+  openScam() { const b = $('#e-scam-go'); b.disabled = false; b.innerHTML = '<i class="fa-solid fa-bell"></i> บอกลูกหลานเดี๋ยวนี้'; UI.open('e-scam'); Voice.say('วางสายก่อนนะคะ อย่าโอนเงิน อย่าบอกรหัสกับใคร แล้วกดปุ่มบอกลูกหลานค่ะ'); },
+  async scamAlert() { const b = $('#e-scam-go'); UI.busy(b, true, 'กำลังบอก'); const r = await this.event('scam', 'มีคนโทรมาน่าสงสัย'), ok = r.status === 'success' || Bus.up(); UI.busy(b, false); if (ok) { b.disabled = true; b.innerHTML = '<i class="fa-solid fa-check"></i> บอกลูกหลานแล้ว'; } else UI.toast('ยังส่งไม่ได้ อินเทอร์เน็ตขัดข้อง', 'bad', 5000); Voice.say(ok ? 'บอกลูกหลานแล้วค่ะ รอลูกหลานโทรมาก่อน อย่าเพิ่งโอนเงินนะคะ' : 'ตอนนี้ส่งไม่ได้ค่ะ กรุณาโทรหาลูกหลานเอง'); },
+  /* ข้อความเสียง */
+  clipNew() { this.wake(); Beep.tone(988, .3, .3); Voice.say('ลูกหลานส่งข้อความเสียงมาค่ะ แตะเพื่อฟัง'); this.openClips(); },
+  openClips() { this.clipDraw(); UI.open('e-clips'); },
+  clipDraw() { const l = (this.x.clips || []).slice().reverse(); $('#e-clips-l').innerHTML = l.length ? l.map(c => '<button class="clip ' + (c.heard ? '' : 'new') + '" onclick="Elder.clipPlay(' + jattr(c.id) + ',this)"><span class="play"><i class="fa-solid fa-play"></i></span><span class="grow"><b>' + esc(c.by || 'ลูกหลาน') + '</b><br><span class="small muted">' + relDay(today(new Date(c.ts))) + ' ' + thTime(c.ts) + ' น. ยาว ' + Math.round(c.sec) + ' วินาที</span></span>' + (c.heard ? '' : '<span class="badge b-warn">ใหม่</span>') + '</button>').join('') : '<div class="empty"><i class="fa-solid fa-microphone-lines"></i>ยังไม่มีข้อความเสียง</div>'; },
+  async clipPlay(id, btn) {
+    try { speechSynthesis.cancel(); } catch (e) {} const ic = $('i', btn), a = this._ca = this._ca || new Audio(); if (this._cid === id && !a.paused) { a.pause(); ic.className = 'fa-solid fa-play'; return; } a.pause(); this._cid = id; ic.className = 'fa-solid fa-circle-notch fa-spin'; if (this.radioOn) this.toggleRadio();
+    this._cc = this._cc || {}; if (!this._cc[id]) { const r = await API.call({ action: 'clipGet', cid: id }, { timeout: 40000 }); if (r.status !== 'success') { ic.className = 'fa-solid fa-play'; return UI.toast(r.message, 'bad'); } this._cc[id] = r.audio; }
+    a.src = this._cc[id]; a.onended = () => { ic.className = 'fa-solid fa-play'; }; try { await a.play(); ic.className = 'fa-solid fa-pause'; } catch (e) { ic.className = 'fa-solid fa-play'; return UI.toast('เครื่องนี้เล่นไฟล์เสียงนี้ไม่ได้', 'bad'); }
+    const c = (this.x.clips || []).find(x => x.id === id); if (c && !c.heard) { c.heard = Date.now(); btn.classList.remove('new'); this.xRender(); API.write({ action: 'clipHeard', cid: id }); Bus.pub(Bus.t(this.id, 'status', 'clip_heard'), { id: id, by: c.by }, { qos: 1 }); }
+  },
+  openCal() { const l = nextEvents((this.x.care || {}).cal, 60, 8); $('#e-cal-l').innerHTML = l.length ? l.map(e => evRow(e)).join('') : '<div class="empty"><i class="fa-regular fa-calendar"></i>ยังไม่มีวันสำคัญเร็ว ๆ นี้</div>'; UI.open('e-cal'); },
+  xCmd(act, p) { if (act === 'care') { clearTimeout(this._xs); this._xs = setTimeout(() => this.sync(), 800); } else if (act === 'ask_loc') getLocation().then(l => Bus.pub(Bus.t(this.id, 'status', 'loc'), Object.assign({ ts: API.now() }, l), { qos: 1 })); }
+});
+UI.onClose['e-clips'] = () => { if (Elder._ca) Elder._ca.pause(); };
+
+/* ---------- ท่าบริหารบนเก้าอี้ ---------- */
+const MOVES = [
+  { m: 'arm', t: 'ยกแขนขึ้นช้า ๆ', s: 'ยกขึ้นหายใจเข้า ลดลงหายใจออก', n: 8 }, { m: 'neck', t: 'ก้มหน้าช้า ๆ แล้วกลับตรง', s: 'ก้มเท่าที่สบาย ไม่ต้องเงยไปข้างหลัง', n: 6 }, { m: 'fist', t: 'กำมือ แล้วแบมือ', s: 'กางนิ้วให้สุด', n: 10 },
+  { m: 'knee', t: 'เหยียดเข่าไปข้างหน้า', s: 'ทำทีละข้าง สลับซ้ายขวา', n: 10 }, { m: 'foot', t: 'กระดกปลายเท้าขึ้นลง', s: 'ส้นเท้าติดพื้น', n: 12 }, { m: 'march', t: 'ยกเข่าสลับเหมือนเดินอยู่กับที่', s: 'มือจับเก้าอี้ไว้', n: 12 }
+];
+const Move = {
+  i: 0, n: 0, tm: null,
+  open() { this.end(); $('#e-mv-list').innerHTML = MOVES.map((m, i) => '<div class="item"><b class="txt-brand">' + (i + 1) + '</b><div class="grow">' + m.t + '</div><span class="muted small">' + m.n + ' ครั้ง</span></div>').join(''); UI.open('e-move'); },
+  start() { $('#e-mv-intro').hidden = true; $('#e-mv-run').hidden = false; this.i = -1; this.next(); },
+  next() {
+    clearInterval(this.tm); this.i++; const m = MOVES[this.i]; if (!m) return this.done(); this.n = 0; $('#e-mv-fig').dataset.m = ''; $('#e-mv-t').textContent = 'ท่าที่ ' + (this.i + 1) + ' จาก ' + MOVES.length; $('#e-mv-d').textContent = m.t; $('#e-mv-s').textContent = m.s; $('#e-mv-n').textContent = m.n; Voice.say(m.t + ' ' + m.s + ' ' + m.n + ' ครั้งค่ะ');
+    clearTimeout(this.w); this.w = setTimeout(() => { $('#e-mv-fig').dataset.m = m.m; const beat = () => { if (!UI.isOpen('e-move')) return this.end(); this.n++; if (this.n > m.n) return this.next(); $('#e-mv-n').textContent = this.n; Voice.say(String(this.n)); Elder.touched(); }; beat(); this.tm = setInterval(beat, 4000); }, 6000);
+  },
+  done() { this.end(); UI.close('e-move'); UI.toast('เก่งมากค่ะ ทำครบทุกท่าแล้ว', 'ok', 5000); Voice.say('เก่งมากค่ะ ทำครบทุกท่าแล้ว พักสักครู่ แล้วดื่มน้ำสักแก้วนะคะ'); Bus.pub(Bus.t(Elder.id, 'status', 'exercise'), { ts: API.now() }, { qos: 1 }); },
+  end() { clearInterval(this.tm); clearTimeout(this.w); $('#e-mv-intro').hidden = false; $('#e-mv-run').hidden = true; $('#e-mv-t').textContent = 'บริหารร่างกายบนเก้าอี้'; },
+  stop() { this.end(); UI.close('e-move'); Voice.say('หยุดแล้วค่ะ พักก่อนนะคะ'); }
+};
+
+/* ---------- สั่งด้วยเสียง (มีเฉพาะ Chrome) ---------- */
+const Listen = {
+  r: null,
+  open() {
+    if (!SR || Call.pc || Room.on) return; Shout.pause(); try { speechSynthesis.cancel(); } catch (e) {} $('#e-ls-t').textContent = 'พูดได้เลยค่ะ'; UI.open('e-listen');
+    const r = this.r = new SR(); r.lang = 'th-TH'; r.interimResults = true; r.maxAlternatives = 1; let got = '';
+    r.onresult = e => { const x = e.results[e.results.length - 1]; got = x[0].transcript; $('#e-ls-t').textContent = got; if (x.isFinal) { const t = got; got = ''; this.close(); this.run(t); } };
+    r.onerror = e => { if (e.error === 'not-allowed') UI.toast('ยังไม่ได้อนุญาตไมโครโฟน', 'bad'); }; r.onend = () => { if (this.r === r) { this.close(); if (got) this.run(got); } }; try { r.start(); } catch (e) { this.close(); }
+  },
+  close() { const r = this.r; this.r = null; if (r) try { r.stop(); } catch (e) {} if (UI.isOpen('e-listen')) UI.close('e-listen'); setTimeout(() => Shout.sync(), 1500); },
+  run(t) {
+    const E = Elder, q = String(t).replace(/\s/g, '');
+    if (/ช่วยด้วย|ช่วยที|ฉุกเฉิน|ล้ม|เจ็บหน้าอก|หายใจไม่ออก/.test(q)) return E.sosStart();
+    if (/มิจฉาชีพ|โอนเงิน|หลอก/.test(q)) return E.openScam();
+    if (/นัด|หมอ/.test(q)) { const a = E.appoints.filter(x => x && x.date >= today()).sort((x, y) => (x.date + x.time).localeCompare(y.date + y.time))[0]; return Voice.say(a ? 'นัดหมอครั้งต่อไป ' + relDay(a.date) + ' ' + thDate(a.date + 'T12:00:00') + ' เวลา ' + (a.time || '') + ' ' + a.text + ' ค่ะ' : 'ยังไม่มีนัดหมอค่ะ'); }
+    if (/โทร|ลูก|หลาน|คุย/.test(q)) return E.requestCall();
+    if (/ยา(?!ย|ก|ว)/.test(q)) { const l = E.pills.filter(p => p.slots[0] !== 'x'); return Voice.say(l.length ? 'วันนี้มียา ' + l.map(p => p.name + ' ' + p.slots.map(s => 'มื้อ' + slotLabel(s) + (p.done.indexOf(s) !== -1 ? ' ทานแล้ว' : '')).join(' ')).join(' และ ') + ' ค่ะ' : 'วันนี้ไม่มียาที่ต้องทานค่ะ'); }
+    if (/น้ำ/.test(q)) return E.drinkWater(); if (/วิทยุ|เพลง/.test(q)) return E.toggleRadio(); if (/รูป/.test(q)) return E.openGallery();
+    if (/กี่โมง|เวลา|วันที่|วันอะไร/.test(q)) return Voice.say('วันนี้' + thDate(new Date()) + ' เวลา ' + new Date().getHours() + ' นาฬิกา ' + new Date().getMinutes() + ' นาทีค่ะ');
+    Voice.say('ขอโทษค่ะ ยังไม่เข้าใจ ลองพูดว่า โทรหาลูก หรือ วันนี้กินยาอะไร'); UI.toast('ได้ยินว่า “' + t + '”', 'info', 5000);
+  }
+};
+UI.onClose['e-listen'] = () => { if (Listen.r) Listen.close(); };
+/* ตะโกนขอความช่วยเหลือ: ปิดไว้เป็นค่าเริ่มต้น เป็นตัวช่วยเสริม ไม่แทนปุ่ม SOS ยังนับถอยหลัง 5 วินาทีให้ยกเลิกได้ */
+const Shout = {
+  r: null, hold: false,
+  want() { const v = (Elder.x.care || {}).voice; return !!(SR && !InApp && v && v.shout) && !this.hold && !Call.pc && !Room.on && !Listen.r && !Elder.sos && !document.hidden; },
+  pause() { const r = this.r; this.r = null; if (r) try { r.abort(); } catch (e) {} },
+  sync() { if (document.body.dataset.app !== 'elder') return; if (!this.want()) return this.pause(); if (this.r) return; const r = this.r = new SR(); r.lang = 'th-TH'; r.continuous = true; r.interimResults = true;
+    r.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) if (/ช่วยด้วย|ช่วยที|ช่วยฉันด้วย/.test(e.results[i][0].transcript.replace(/\s/g, ''))) { this.pause(); Elder.wake(); Elder.sosStart(); return; } };
+    r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') this.hold = true; }; r.onend = () => { if (this.r === r) { this.r = null; setTimeout(() => this.sync(), 1200); } }; try { r.start(); } catch (e) { this.r = null; } }
+};
+setInterval(() => Shout.sync(), 20000);
+
+/* =====================================================================
+   v3.2 แอปครอบครัว
+   ===================================================================== */
+/* ดูแลหลายคนในมือถือเครื่องเดียว: เก็บบัตรผ่านของแต่ละคนไว้ในเครื่อง แล้วสลับได้ */
+const Accts = {
+  all() { return store.get('fc:accts', []) || []; }, save(l) { store.set('fc:accts', l); }, others() { return this.all().filter(a => a.id !== API.uid); },
+  note(name) { const l = this.all().filter(a => a.id !== API.uid), old = this.all().find(a => a.id === API.uid); l.push({ id: API.uid, token: API.token, name: name || (old && old.name) || API.uid }); l.sort((a, b) => a.id < b.id ? -1 : 1); this.save(l); this.draw(); },
+  drop(id) { this.save(this.all().filter(a => a.id !== id)); },
+  async as(a, p, ms) { const b = new URLSearchParams(), c = new AbortController(), t = setTimeout(() => c.abort(), ms || 20000); b.append('data', JSON.stringify(Object.assign({}, p, { token: a.token, forId: a.id }))); try { const r = await (await fetch(CFG.GAS_URL, { method: 'POST', body: b, signal: c.signal })).json(); if (r.code === 'AUTH' || r.code === 'GONE') { this.drop(a.id); this.draw(); } return r; } catch (e) { return { status: 'error', offline: true }; } finally { clearTimeout(t); } },
+  draw() { const n = this.all().length; $('#f-swap-i').className = 'fa-solid ' + (n > 1 ? 'fa-right-left' : 'fa-chevron-down'); if (!UI.isOpen('f-accts')) return; $('#f-ac-l').innerHTML = this.all().map(a => '<div class="item"><div class="avatar" style="width:44px;height:44px;font-size:18px"><i class="fa-solid fa-user"></i></div><div class="grow"><b>' + esc(a.name) + '</b><div class="xs muted">' + esc(a.id) + '</div></div>' + (a.id === API.uid ? '<span class="badge b-ok">กำลังดูอยู่</span>' : '<button class="btn btn-primary btn-sm" onclick="Accts.go(' + jattr(a.id) + ')">สลับไปดู</button><button class="btn btn-ghost btn-icon sm" aria-label="เอาออกจากเครื่องนี้" onclick="Accts.remove(' + jattr(a.id) + ')"><i class="fa-solid fa-xmark"></i></button>') + '</div>').join(''); },
+  open() { UI.open('f-accts'); this.draw(); },
+  go(id) { const a = this.all().find(x => x.id === id); if (!a) return; Session.set({ mode: 'family', id: a.id, token: a.token, rt: null, at: Date.now() }); store.set('fc:lastid', a.id); location.replace(location.pathname + '?mode=family'); },
+  async add() {
+    const id = $('#f-ac-id').value.trim().toUpperCase(), pw = $('#f-ac-pw').value, b = $('#f-ac-add'); if (!id || !pw) return UI.toast('กรอกรหัสเครื่องและรหัสผ่าน', 'warn'); if (this.all().some(a => a.id === id)) return UI.toast('มีคนนี้อยู่แล้ว', 'warn'); if (this.all().length >= 6) return UI.toast('เพิ่มได้ไม่เกิน 6 คน', 'warn');
+    UI.busy(b, true, 'กำลังตรวจสอบ'); let r; try { const q = new URLSearchParams(); q.append('data', JSON.stringify({ action: 'login', id: id, pass: pw })); r = await (await fetch(CFG.GAS_URL, { method: 'POST', body: q })).json(); } catch (e) { r = { message: 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้' }; } UI.busy(b, false); $('#f-ac-pw').value = '';
+    if (r.status !== 'success') return UI.toast(r.message || 'รหัสไม่ถูกต้อง', 'bad'); const nm = r.profile ? fullName(r.profile) : id; this.save(this.all().concat({ id: id, token: r.token, name: nm || id })); $('#f-ac-id').value = ''; if (r.profile) store.set('fc:f:' + id + ':profile', r.profile); this.draw(); await this.pushAll(); UI.toast('เพิ่ม ' + (nm || id) + ' แล้ว', 'ok');
+  },
+  async remove(id) { const a = this.all().find(x => x.id === id); if (!a || !(await UI.confirm('เอา ' + a.name + ' ออกจากมือถือเครื่องนี้? จะไม่ได้รับ SOS ของคนนี้ที่เครื่องนี้อีก', { danger: true, ok: 'เอาออก' }))) return; const ep = await this.endpoint(); if (ep) this.as(a, { action: 'pushUnsub', endpoint: ep }); this.drop(id); this.draw(); Push.save && DB.get('push').then(c => c && Push.save(c.vapid)); },
+  async endpoint() { try { if (InApp) { const i = await AppPush.info(); return i && i.id && i.on ? 'os:' + i.id : ''; } if (!Push.supported()) return ''; const r = await navigator.serviceWorker.getRegistration(), s = r && await r.pushManager.getSubscription(); return s ? s.endpoint : ''; } catch (e) { return ''; } },
+  /* เปิดรับแจ้งเตือนของทุกคนบนเครื่องนี้ */
+  async pushAll() { const ep = await this.endpoint(); if (!ep || !this.others().length) return; const c = await DB.get('push'); if (c) await Push.save(c.vapid); for (const a of this.others()) await this.as(a, { action: 'pushSub', endpoint: ep, device: InApp ? 'แอป FamilyCare' : 'เครื่องที่ดูแลหลายคน' }); },
+  async pushOff() { const ep = await this.endpoint(); if (ep) await Promise.all(this.others().map(a => this.as(a, { action: 'pushUnsub', endpoint: ep }, 2200))); },
+  /* ระหว่างดูคนหนึ่ง ถ้าอีกคนกด SOS ต้องเห็นทันที */
+  async watch() {
+    if (this._w || document.hidden) return; this._w = true; const hit = [];
+    try { for (const a of this.others()) { const r = await this.as(a, { action: 'alerts' }); const s = (r.alerts || []).find(x => (x.type === 'SOS' || x.type === 'INACTIVITY') && !x.ackBy && (r.now || Date.now()) - x.ts < 3600e3); if (s) hit.push({ a: a, s: s }); } } finally { this._w = false; }
+    const box = $('#f-other'); box.hidden = !hit.length; if (!hit.length) { this._hit = ''; return; } const key = hit.map(h => h.s.aid).join();
+    box.innerHTML = '<i class="fa-solid fa-triangle-exclamation alert-ic"></i><div class="grow"><div class="t">' + esc(hit[0].a.name) + (hit[0].s.type === 'SOS' ? ' กดขอความช่วยเหลือ' : ' ไม่ได้ใช้หน้าจอนานผิดปกติ') + '</div><div>' + thTime(hit[0].s.ts) + ' น. ตอนนี้คุณกำลังดูหน้าของ ' + esc(Family.displayName()) + '</div></div><button class="btn solid" onclick="Accts.go(' + jattr(hit[0].a.id) + ')"><i class="fa-solid fa-right-left"></i> สลับไปดู</button>';
+    if (this._hit !== key) { this._hit = key; Beep.loop('alarm'); setTimeout(() => { if (!Family.sosData) Beep.stop(); }, 12000); vibrate([400, 150, 400]); }
+  }
+};
+
+const Care = {
+  d: { care: {}, notes: [], docs: [], clips: [], days: [], scan: false }, air: null, doc: null, emg: null,
+  start() { this.d = store.get(Family.K('x'), this.d); Room.init(Family.me()); this.draw(); Accts.note(Family.displayName()); setInterval(() => Accts.watch(), 60000); setTimeout(() => Accts.watch(), 2500); setTimeout(() => this.loadAir(), 3000); },
+  set(x) { if (!x) return; this.d = x; store.set(Family.K('x'), x); this.draw(); },
+  sec(k, v) { const c = this.d.care || {}; return c[k] === undefined ? v : c[k]; },
+  ping(k) { Bus.pub(Bus.t(Family.id, 'command', 'care'), { k: k }, { qos: 1 }); },
+  async put(section, value) { const r = await API.call({ action: 'carePut', section: section, value: value }); if (r.status !== 'success') { UI.toast(r.message, 'bad'); return false; } this.d.care = r.care; this.set(this.d); this.ping(section); return true; },
+  duty() { return txtOf(this.sec('roster', {})[new Date().getDay()]); },
+  tog(b, v) { const on = v === undefined ? b.getAttribute('aria-pressed') !== 'true' : v; b.setAttribute('aria-pressed', on); b.textContent = on ? 'เปิดอยู่' : 'ปิดอยู่'; },
+  draw() {
+    const t = healthTrend(Family.health), e = $('#f-trend'), day = (this.d.days || []).find(x => x.d === today()), du = this.duty(), ev = dayEvents(today(), this.sec('cal', []));
+    e.hidden = !t; if (t) $('#f-trend-t').textContent = t + ' ใน 7 วันที่ผ่านมา ควรวัดซ้ำตอนนั่งพักแล้ว 5 นาที และปรึกษาแพทย์';
+    const o = []; if (day && day.in) o.push('<span class="badge b-ok"><i class="fa-solid fa-sun"></i>เช้านี้สบายดี ' + esc(day.in) + ' น.</span>'); if (du) o.push('<span class="badge b-brand"><i class="fa-solid fa-user-clock"></i>เวรวันนี้ ' + esc(du) + '</span>'); ev.forEach(x => o.push('<span class="badge">' + esc(x.t) + '</span>'));
+    const a = this.air; if (a && a.heat >= 33) o.push('<span class="badge ' + (a.heat >= 42 ? 'b-warn' : '') + '"><i class="fa-solid fa-temperature-high"></i>รู้สึกร้อนราว ' + Math.floor(a.heat) + '° ' + heatLabel(a.heat) + '</span>'); if (a && a.pm != null) o.push('<span class="badge ' + (a.pm > 37.5 ? 'b-warn' : '') + '"><i class="fa-solid fa-smog"></i>PM2.5 ' + Math.round(a.pm) + (a.pm > 37.5 ? ' เกินมาตรฐาน' : '') + '</span>');
+    $('#f-day').innerHTML = o.join(''); $('#f-day').hidden = !o.length;
+    if (UI.isOpen('f-notes')) this.notesDraw(); if (UI.isOpen('f-docs')) this.docsDraw(); if (UI.isOpen('f-clip')) Clip.list();
+  },
+  async loadAir() { const a = this.sec('area', null); if (!a || !a.lat) return; const r = await API.call({ action: 'air' }); if (r.status === 'success') { this.air = r.air; this.draw(); } return r; },
+
+  /* ---------- สมุดดูแล ---------- */
+  openNotes() { UI.open('f-notes'); this.notesDraw(); },
+  notesDraw() { const l = (this.d.notes || []).slice().reverse(); $('#f-nb-l').innerHTML = l.length ? l.map(n => '<div class="nb"><div class="row"><div class="grow"><b>' + esc(n.by || 'ครอบครัว') + '</b> <span class="xs muted">' + relDay(today(new Date(n.ts))) + ' ' + thTime(n.ts) + ' น.</span></div><button class="btn btn-ghost btn-icon sm" aria-label="ลบข้อความนี้" onclick="Care.noteDel(' + jattr(n.id) + ')"><i class="fa-solid fa-xmark"></i></button></div><p>' + esc(n.text) + '</p></div>').join('') : '<div class="empty"><i class="fa-solid fa-book-open"></i>ยังไม่มีใครจด</div>'; },
+  async noteAdd() { const t = $('#f-nb-t').value.trim(), b = $('#f-nb-add'); if (!t) return UI.toast('พิมพ์ข้อความก่อน', 'warn'); UI.busy(b, true, 'กำลังบันทึก'); const r = await API.call({ action: 'noteAdd', text: t, by: Family.me(), nid: newAid() }); UI.busy(b, false); if (r.status !== 'success') return UI.toast(r.message, 'bad'); $('#f-nb-t').value = ''; this.d.notes = r.notes; this.set(this.d); this.ping('notes'); },
+  async noteDel(id) { if (!(await UI.confirm('ลบข้อความนี้ออกจากสมุด?', { danger: true, ok: 'ลบ' }))) return; const r = await API.call({ action: 'noteDel', nid: id }); if (r.status !== 'success') return UI.toast(r.message, 'bad'); this.d.notes = r.notes; this.set(this.d); this.ping('notes'); },
+
+  /* ---------- เอกสารหมอ ---------- */
+  openDocs() { UI.open('f-docs'); this.docsDraw(); },
+  docsDraw() { const l = (this.d.docs || []).slice().reverse(); $('#f-dc-l').innerHTML = l.length ? l.map(x => '<button class="item" style="width:100%;text-align:left" onclick="Care.docOpen(' + jattr(x.id) + ')"><i class="fa-regular fa-file-image txt-brand" style="font-size:1.4rem"></i><div class="grow"><b>' + esc(x.title) + '</b><div class="xs muted">' + esc(x.kind) + ' · ' + thDate(x.ts, { day: 'numeric', month: 'short', year: 'numeric' }) + (x.by ? ' · ' + esc(x.by) : '') + '</div></div><i class="fa-solid fa-chevron-right muted"></i></button>').join('') : '<div class="empty"><i class="fa-regular fa-folder-open"></i>ยังไม่มีเอกสาร</div>'; },
+  async docAdd(e) {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return; const lb = $('#f-dc-up'), sp = $('span', lb), old = sp.textContent; sp.textContent = 'กำลังเก็บ…'; lb.style.pointerEvents = 'none';
+    try { const img = await resizeImage(f, 1800, .8), r = await API.call({ action: 'docAdd', img: img, title: $('#f-dc-t').value.trim() || $('#f-dc-k').value, kind: $('#f-dc-k').value, by: Family.me() }, { timeout: 60000 }); if (r.status !== 'success') throw new Error(r.message); $('#f-dc-t').value = ''; this.d.docs = r.docs; this.set(this.d); this.ping('docs'); UI.toast('เก็บเอกสารแล้ว', 'ok'); }
+    catch (x) { UI.toast(x.message || 'อ่านไฟล์รูปไม่สำเร็จ', 'bad', 5000); } sp.textContent = old; lb.style.pointerEvents = '';
+  },
+  async docOpen(id) { const x = (this.d.docs || []).find(y => y.id === id); if (!x) return; this.doc = id; $('#f-dv-t').textContent = x.title; $('#f-dv-b').innerHTML = '<div class="empty"><i class="fa-solid fa-circle-notch fa-spin"></i>กำลังเปิด</div>'; UI.open('f-docv'); const r = await API.call({ action: 'docGet', did: id }, { timeout: 60000 }); if (this.doc !== id) return; if (r.status !== 'success') { $('#f-dv-b').innerHTML = '<div class="empty">' + esc(r.message) + '</div>'; return; } const i = new Image(); i.src = r.img; i.alt = x.title; i.style.cssText = 'width:100%;border-radius:16px'; $('#f-dv-b').innerHTML = ''; $('#f-dv-b').appendChild(i); },
+  async docDel() { if (!this.doc || !(await UI.confirm('ลบเอกสารนี้ถาวร?', { danger: true, ok: 'ลบ' }))) return; const r = await API.call({ action: 'docDel', did: this.doc }); if (r.status !== 'success') return UI.toast(r.message, 'bad'); UI.close('f-docv'); this.d.docs = r.docs; this.set(this.d); this.ping('docs'); },
+
+  /* ---------- เวร ปฏิทิน เพลง ---------- */
+  openRoster() { const r = this.sec('roster', {}), n = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'], t = new Date().getDay(); $('#f-ro-l').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(i => '<label class="ro"><b class="' + (i === t ? 'now' : '') + '">' + n[i] + '</b><input class="input" maxlength="40" data-d="' + i + '" value="' + esc(r[i] || '') + '" placeholder="ยังไม่มีเวร"></label>').join(''); UI.open('f-roster'); },
+  async rosterSave() { const o = {}; $$('#f-ro-l input').forEach(i => { const v = i.value.trim(); if (v) o[i.dataset.d] = v; }); if (await this.put('roster', o)) { UI.close('f-roster'); UI.toast('บันทึกเวรแล้ว', 'ok'); } },
+  openCal() { UI.open('f-cal'); this.calDraw(); },
+  calDraw() { const l = nextEvents(this.sec('cal', []), 365, 200), mine = {}, out = []; let holy = 0; l.forEach(e => { if (e.id) { if (!mine[e.id]) { mine[e.id] = 1; out.push(e); } } else if (holy < 6) { holy++; out.push(e); } }); $('#f-cl-l').innerHTML = out.map(e => evRow(e, e.id ? '<button class="btn btn-ghost btn-icon sm" aria-label="ลบ ' + esc(e.t) + '" onclick="Care.calDel(' + jattr(e.id) + ')"><i class="fa-solid fa-trash"></i></button>' : '')).join(''); },
+  async calAdd() { const n = $('#f-cl-n').value.trim(), d = $('#f-cl-d').value; if (!n || !d) return UI.toast('ใส่ชื่อและวันที่', 'warn'); const l = this.sec('cal', []).concat({ id: randId(), name: n, date: d, yearly: $('#f-cl-y').getAttribute('aria-pressed') === 'true' }); if (l.length > 60) return UI.toast('ใส่ได้ไม่เกิน 60 วัน', 'warn'); if (await this.put('cal', l)) { $('#f-cl-n').value = ''; this.calDraw(); } },
+  async calDel(id) { if (await this.put('cal', this.sec('cal', []).filter(x => x.id !== id))) this.calDraw(); },
+  openMedia() { UI.open('f-media'); this.mediaDraw(); },
+  mediaDraw() { const l = this.sec('media', []).slice().sort((a, b) => a.time < b.time ? -1 : 1); $('#f-md-l').innerHTML = l.length ? l.map(x => '<div class="item"><b class="mono" style="font-size:1.2rem">' + esc(x.time) + '</b><div class="grow"><b>' + esc(x.title) + '</b><div class="xs muted ellipsis">' + (ytId(x.url) ? 'YouTube' : 'ไฟล์เสียง') + '</div></div><button class="btn btn-ghost btn-icon sm" aria-label="ลบ" onclick="Care.mediaDel(' + jattr(x.id) + ')"><i class="fa-solid fa-trash"></i></button></div>').join('') : '<div class="empty"><i class="fa-solid fa-music"></i>ยังไม่ได้ตั้งเวลา</div>'; },
+  async mediaAdd() { const t = $('#f-md-t').value, u = $('#f-md-u').value.trim(), n = $('#f-md-n').value.trim(); if (!/^\d\d:\d\d$/.test(t)) return UI.toast('เลือกเวลา', 'warn'); if (!ytId(u) && !/^https:\/\/\S+$/.test(u)) return UI.toast('ใส่ลิงก์ YouTube หรือลิงก์ไฟล์เสียงที่ขึ้นต้นด้วย https', 'warn', 4500); const l = this.sec('media', []); if (l.some(x => x.time === t)) return UI.toast('เวลานี้ตั้งไว้แล้ว', 'warn'); if (l.length >= 12) return UI.toast('ตั้งได้ไม่เกิน 12 เวลา', 'warn'); if (await this.put('media', l.concat({ id: randId(), time: t, title: n || 'เพลง', url: u.slice(0, 400) }))) { $('#f-md-u').value = $('#f-md-n').value = ''; this.mediaDraw(); UI.toast('ตั้งเวลาแล้ว', 'ok'); } },
+  async mediaDel(id) { if (await this.put('media', this.sec('media', []).filter(x => x.id !== id))) this.mediaDraw(); },
+
+  /* ---------- ตั้งค่า ---------- */
+  openCare() { const c = this.sec('checkin', {}), v = this.sec('voice', {}), a = this.sec('area', null); this.tog($('#f-cr-ck'), !!c.on); $('#f-cr-by').value = c.by || '09:00'; this.tog($('#f-cr-vc'), !!v.cmd); this.tog($('#f-cr-vs'), !!v.shout); $('#f-cr-area').textContent = a && a.lat ? 'ตั้งที่อยู่แล้ว เตือนเมื่อความร้อนถึงระดับอันตราย หรือฝุ่นเกินมาตรฐาน ข้อมูลจาก MET Norway และกรมควบคุมมลพิษ' : 'ยังไม่ได้ตั้งที่อยู่ กดปุ่มใดปุ่มหนึ่งด้านล่าง'; UI.open('f-care'); },
+  async careSave() { const on = x => $(x).getAttribute('aria-pressed') === 'true', b = $('#f-cr-go'); UI.busy(b, true, 'กำลังบันทึก'); const ok = await this.put('checkin', { on: on('#f-cr-ck'), by: $('#f-cr-by').value || '09:00' }) && await this.put('voice', { cmd: on('#f-cr-vc'), shout: on('#f-cr-vs') }); UI.busy(b, false); if (ok) { UI.close('f-care'); UI.toast('บันทึกแล้ว', 'ok'); } },
+  askLoc() { return new Promise(res => { if (!Bus.up()) return res(null); this._loc = res; Bus.pub(Bus.t(Family.id, 'command', 'ask_loc'), '1', { qos: 1 }); setTimeout(() => { if (this._loc === res) { this._loc = null; res(null); } }, 11000); }); },
+  gotLoc(l) { const f = this._loc; this._loc = null; if (f) f(l && l.lat ? l : null); },
+  async areaSet(screen) { const b = $(screen ? '#f-cr-a1' : '#f-cr-a2'); UI.busy(b, true, 'กำลังหา'); const l = screen ? await this.askLoc() : await getLocation(); UI.busy(b, false); if (!l || !l.lat) return UI.toast(screen ? 'หน้าจอยังไม่ตอบ ต้องเปิดอยู่และอนุญาตตำแหน่งไว้' : 'หาตำแหน่งไม่ได้ เปิด GPS และอนุญาตตำแหน่งก่อน', 'warn', 5000); if (await this.put('area', { lat: +l.lat.toFixed(2), lng: +l.lng.toFixed(2) })) { this.openCare(); UI.toast('ตั้งที่อยู่แล้ว', 'ok'); this.loadAir(); } },
+
+  /* ---------- สรุปสัปดาห์ ---------- */
+  openWeek() {
+    const D = Array.from({ length: 7 }, (_, i) => { const ds = addDays(today(), i - 6); return Object.assign({ ds: ds }, (this.d.days || []).find(x => x.d === ds)); }), from = D[0].ds, H = Family.health.filter(r => r.date >= from), bp = H.map(r => String(r.bp || '').split('/').map(Number)).filter(x => x[0] && x[1]), avg = l => Math.round(l.reduce((a, b) => a + b, 0) / l.length), has = D.filter(x => x.total || x.water), dn = D.reduce((a, x) => a + (x.done || 0), 0), tt = D.reduce((a, x) => a + (x.total || 0), 0), md = D.filter(x => x.mood), kv = (k, v) => '<div class="kv"><span class="muted">' + k + '</span><b>' + v + '</b></div>', tr = healthTrend(Family.health);
+    $('#f-wk').innerHTML = '<p class="small muted mb">ทานยาครบแค่ไหนในแต่ละวัน</p><div class="wk">' + D.map(x => { const p = x.total ? Math.round(x.done * 100 / x.total) : null; return '<div class="' + (p == null ? 'none' : '') + '"><b>' + (p == null ? '–' : p + '%') + '</b><i style="height:' + (p == null ? 4 : Math.max(4, p * .9)) + 'px"></i>' + new Date(x.ds + 'T12:00:00').toLocaleDateString('th-TH', { weekday: 'short' }) + '</div>'; }).join('') + '</div>' + kv('ทานยา', tt ? Math.round(dn * 100 / tt) + '%' : 'ยังไม่มีข้อมูล') + kv('ความดันเฉลี่ย', bp.length ? avg(bp.map(x => x[0])) + '/' + avg(bp.map(x => x[1])) + ' (' + bp.length + ' ครั้ง)' : 'ไม่ได้วัด') + kv('ดื่มน้ำเฉลี่ย', has.length ? avg(has.map(x => x.water || 0)) + ' แก้วต่อวัน' : 'ยังไม่มีข้อมูล') + kv('วันที่อารมณ์ดี', md.length ? md.filter(x => x.mood >= 4).length + ' จาก ' + md.length + ' วัน' : 'ยังไม่ได้บอก') + kv('เช็กอินตอนเช้า', D.filter(x => x.in).length + ' จาก 7 วัน') + (tr ? '<div class="note warn mt"><i class="fa-solid fa-triangle-exclamation"></i><span>' + tr + ' ควรปรึกษาแพทย์</span></div>' : ''); UI.open('f-week');
+  },
+
+  /* ---------- ลิงก์ฉุกเฉิน ---------- */
+  openEmg() { this.emgDraw(); UI.open('f-emg'); },
+  emgDraw() { const e = this.emg, on = e && e.exp > API.now(); $('#f-em-r').hidden = !on; $('#f-em-go').innerHTML = on ? 'สร้างลิงก์ใหม่ (ลิงก์เก่าจะใช้ไม่ได้)' : 'สร้างลิงก์'; $('#f-em-go').className = 'btn btn-block btn-lg mt ' + (on ? 'btn-soft' : 'btn-danger'); if (on) { $('#f-em-u').value = e.url; $('#f-em-x').textContent = 'ใช้ได้ถึง ' + thTime(e.exp) + ' น. ' + (e.loc ? 'แนบตำแหน่งแล้ว' : 'ไม่มีตำแหน่ง เพราะหน้าจอไม่ได้ส่งมา'); } },
+  async emgMake() { const b = $('#f-em-go'); UI.busy(b, true, 'กำลังหาตำแหน่งและสร้างลิงก์'); const s = Family.sosData, l = s && s.lat ? { lat: s.lat, lng: s.lng, acc: s.acc, ts: s.ts } : await this.askLoc(), r = await API.call(Object.assign({ action: 'emgLink' }, l ? { lat: l.lat, lng: l.lng, acc: l.acc, lts: l.ts || API.now() } : {})); UI.busy(b, false); if (r.status !== 'success') return UI.toast(r.message, 'bad'); this.emg = { url: CFG.HOME + '#e=' + r.key, exp: r.exp, loc: !!l }; this.emgDraw(); },
+  async emgShare(h) { const e = this.emg; if (!e) return; const t = 'ข้อมูลฉุกเฉินของ ' + Family.displayName() + ' (เปิดได้ถึง ' + thTime(e.exp) + ' น.)\n' + e.url; if (h === 'line') { window.open('https://line.me/R/share?text=' + encodeURIComponent(t), '_blank'); return; } try { if (navigator.share) return await navigator.share({ text: t }); await navigator.clipboard.writeText(t); UI.toast('คัดลอกแล้ว', 'ok'); } catch (x) { if (x && x.name === 'AbortError') return; $('#f-em-u').select(); UI.toast('กดค้างที่ลิงก์เพื่อคัดลอก', 'info'); } },
+  async emgOff() { const r = await API.call({ action: 'emgOff' }); if (r.status !== 'success') return UI.toast(r.message, 'bad'); this.emg = null; this.emgDraw(); UI.toast('ปิดลิงก์แล้ว เปิดดูไม่ได้อีก', 'ok'); }
+};
+const txtOf = v => String(v == null ? '' : v);
+
+/* ---------- ข้อความเสียง ---------- */
+const Clip = {
+  mr: null, url: null, sec: 0,
+  open() { this.reset(); UI.open('f-clip'); this.list(); },
+  list() { const l = (Care.d.clips || []).slice().reverse(); $('#f-rc-l').innerHTML = l.map(c => '<div class="item"><i class="fa-solid fa-microphone-lines txt-brand"></i><div class="grow"><b>' + esc(c.by || 'ลูกหลาน') + '</b><div class="xs muted">' + relDay(today(new Date(c.ts))) + ' ' + thTime(c.ts) + ' น. · ' + Math.round(c.sec) + ' วินาที</div></div><span class="badge ' + (c.heard ? 'b-ok' : '') + '">' + (c.heard ? 'ฟังแล้ว' : 'ยังไม่ฟัง') + '</span><button class="btn btn-ghost btn-icon sm" aria-label="ลบ" onclick="Clip.del(' + jattr(c.id) + ')"><i class="fa-solid fa-trash"></i></button></div>').join(''); },
+  reset() { this.kill(); this.url = null; $('#f-rc').hidden = false; $('#f-rc').classList.remove('on'); $('#f-rc-p').hidden = true; $('#f-rc-t').textContent = 'แตะเพื่ออัดเสียง'; $('#f-rc-a').removeAttribute('src'); },
+  kill() { clearInterval(this.tm); const m = this.mr; this.mr = null; if (m) { m.onstop = null; try { m.stop(); } catch (e) {} m.stream.getTracks().forEach(t => t.stop()); } },
+  async toggle() {
+    if (this.mr) return this.mr.stop(); if (!window.MediaRecorder) return UI.toast('เครื่องนี้อัดเสียงไม่ได้', 'bad'); if (Call.pc || Room.on) return UI.toast('วางสายก่อน', 'warn');
+    let st; try { st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); } catch (e) { return UI.toast('เปิดไมโครโฟนไม่ได้ กรุณาอนุญาตสิทธิ์', 'bad'); }
+    const ty = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => MediaRecorder.isTypeSupported(t)), m = this.mr = new MediaRecorder(st, Object.assign({ audioBitsPerSecond: 32000 }, ty ? { mimeType: ty } : {})), ch = [], t0 = Date.now();
+    m.ondataavailable = e => { if (e.data.size) ch.push(e.data); }; m.onstop = async () => { clearInterval(this.tm); st.getTracks().forEach(t => t.stop()); this.mr = null; this.sec = Math.max(1, Math.round((Date.now() - t0) / 1000)); this.url = await blobUrl(new Blob(ch, { type: m.mimeType || ty })); $('#f-rc').classList.remove('on'); $('#f-rc').hidden = true; $('#f-rc-p').hidden = false; $('#f-rc-a').src = this.url; };
+    m.start(); $('#f-rc').classList.add('on'); this.tm = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('#f-rc-t').textContent = 'กำลังอัด ' + s + ' วินาที แตะเพื่อหยุด'; if (s >= 60 && this.mr) this.mr.stop(); }, 250);
+  },
+  async send() { const b = $('#f-rc-go'); if (!this.url) return; UI.busy(b, true, 'กำลังส่ง'); const r = await API.call({ action: 'clipAdd', audio: this.url, sec: this.sec, by: Family.me() }, { timeout: 60000 }); UI.busy(b, false); if (r.status !== 'success') return UI.toast(r.message, 'bad'); Care.d.clips = r.clips; Care.set(Care.d); Care.ping('clips'); this.reset(); this.list(); UI.toast('ส่งขึ้นจอแล้ว', 'ok'); },
+  async del(id) { if (!(await UI.confirm('ลบข้อความเสียงนี้?', { danger: true, ok: 'ลบ' }))) return; const r = await API.call({ action: 'clipDel', cid: id }); if (r.status !== 'success') return UI.toast(r.message, 'bad'); Care.d.clips = r.clips; Care.set(Care.d); Care.ping('clips'); this.list(); }
+};
+UI.onClose['f-clip'] = () => { Clip.kill(); $('#f-rc-a').pause(); };
+
+/* ---------- ถ่ายฉลากยา: เครื่องช่วยพิมพ์ คนเป็นคนยืนยัน ---------- */
+const Scan = {
+  img: null, items: [],
+  open() { if (!Care.d.scan) return UI.toast('ยังไม่ได้เปิดใช้การอ่านฉลาก ผู้ดูแลระบบต้องใส่รหัส Gemini ก่อน ตอนนี้พิมพ์เพิ่มเองได้', 'warn', 5500); this.reset(); UI.open('f-scan'); },
+  reset() { this.img = null; this.items = []; [1, 2, 3].forEach(i => { $('#sc-' + i).hidden = i !== 1; }); },
+  async pick(e) { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { this.img = await loadImg(await resizeImage(f, 1600, .88)); } catch (x) { return UI.toast('อ่านไฟล์รูปไม่สำเร็จ', 'bad'); } $('#sc-1').hidden = true; $('#sc-2').hidden = false; this.undo(); this.bind(); },
+  undo() { const c = $('#sc-cv'); c.width = this.img.width; c.height = this.img.height; c.getContext('2d').drawImage(this.img, 0, 0); },
+  bind() {
+    const c = $('#sc-cv'); if (c._b) return; c._b = 1; let last = null;
+    const at = e => { const r = c.getBoundingClientRect(), k = Math.min(r.width / c.width, r.height / c.height), ox = (r.width - c.width * k) / 2, oy = (r.height - c.height * k) / 2; return [(e.clientX - r.left - ox) / k, (e.clientY - r.top - oy) / k]; };
+    const ink = p => { const x = c.getContext('2d'); x.strokeStyle = '#000'; x.lineCap = 'round'; x.lineWidth = Math.max(c.width, c.height) * .035; x.beginPath(); x.moveTo(last[0], last[1]); x.lineTo(p[0] + .1, p[1]); x.stroke(); last = p; };
+    c.onpointerdown = e => { c.setPointerCapture(e.pointerId); last = at(e); ink(last); }; c.onpointermove = e => { if (last) ink(at(e)); }; c.onpointerup = c.onpointercancel = () => { last = null; };
+  },
+  async read() {
+    const b = $('#sc-go'), img = $('#sc-cv').toDataURL('image/jpeg', .85); UI.busy(b, true, 'กำลังอ่าน'); const r = await API.call({ action: 'scanLabel', img: img }, { timeout: 70000 }); UI.busy(b, false);
+    if (r.status !== 'success') return UI.toast(r.message, 'bad', 6000); this.items = r.items; $('#sc-img').src = img; $('#sc-2').hidden = true; $('#sc-3').hidden = false; this.draw();
+  },
+  draw() {
+    $('#sc-items').innerHTML = this.items.map((x, i) => { const u = k => x.unsure.some(y => y.toLowerCase() === k) ? ' unsure' : '', none = !x.prn && !SLOT_KEYS.some(k => x[k]); return '<div class="sc-it" data-i="' + i + '"><label class="field"><span>ชื่อยา</span><input class="input sc-n' + (x.name ? u('name') : ' unsure') + '" maxlength="120" value="' + esc(x.name) + '" placeholder="อ่านไม่ชัด ดูจากฉลากแล้วพิมพ์"></label><label class="field"><span>จำนวนเม็ดที่มีตอนนี้</span><input class="input sc-q' + (x.qty ? u('qty') : ' unsure') + '" type="number" min="0" value="' + (x.qty || '') + '" placeholder="นับจากซองยา"></label><label class="field"><span>วิธีใช้ตามฉลาก</span><input class="input sc-o' + (x.note ? u('note') : ' unsure') + '" maxlength="200" value="' + esc(x.note) + '"></label><div class="field"><span>เตือนตอน</span><div class="row-wrap">' + SLOT_KEYS.map(k => '<button type="button" class="toggle" data-k="' + k + '" aria-pressed="' + (!x.prn && !!x[k]) + '" onclick="this.setAttribute(\'aria-pressed\',this.getAttribute(\'aria-pressed\')!==\'true\')">' + CFG.SLOTS[k].label + '</button>').join('') + '</div></div>' + (x.prn ? '<p class="small muted">ฉลากบอกให้ทานเมื่อมีอาการ จึงไม่ตั้งเตือน</p>' : none ? '<p class="small txt-warn"><i class="fa-solid fa-triangle-exclamation"></i> ฉลากไม่ได้บอกเวลาที่แน่ชัด เลือกเองตามที่หมอสั่ง</p>' : '') + (x.warn ? '<div class="note bad mt"><i class="fa-solid fa-triangle-exclamation"></i><span>คำเตือนบนฉลาก: ' + esc(x.warn) + '</span></div>' : '') + '<label class="chk"><input type="checkbox" class="sc-k" onchange="$(\'.sc-a\',this.closest(\'.sc-it\')).disabled=!this.checked"><span>เทียบกับฉลากจริงครบทุกช่องแล้ว</span></label><button class="btn btn-ok btn-block sc-a" disabled onclick="Scan.add(' + i + ')"><i class="fa-solid fa-plus"></i> เพิ่มยานี้</button></div>'; }).join('');
+  },
+  async add(i) {
+    const el = $('.sc-it[data-i="' + i + '"]'), name = $('.sc-n', el).value.trim(), q = parseInt($('.sc-q', el).value, 10), note = $('.sc-o', el).value.trim(); if (!name) return UI.toast('ใส่ชื่อยาตามฉลาก', 'warn'); if (isNaN(q) || q < 0) return UI.toast('ใส่จำนวนเม็ดที่มี', 'warn'); if (Family.pills.some(p => p.name === name)) return UI.toast('มียานี้ในรายการแล้ว', 'warn');
+    const al = txtOf(Family.profile.allergy).split(/[,/\s]+/).filter(x => x.length > 3), hit = al.find(a => (name + ' ' + note).toLowerCase().indexOf(a.toLowerCase()) !== -1); if (hit && !(await UI.confirm('ในประวัติเขียนว่าแพ้ "' + hit + '" ซึ่งตรงกับชื่อยานี้ ควรถามหมอหรือเภสัชกรก่อนให้ทาน', { title: 'อาจเป็นยาที่แพ้', danger: true, ok: 'เพิ่มต่อไป', cancel: 'ยังไม่เพิ่ม' }))) return;
+    const p = { name: name, qty: q, note: note, taken: false, done: [], day: today() }; $$('.toggle', el).forEach(b => { p[b.dataset.k] = b.getAttribute('aria-pressed') === 'true'; }); Family.pills = normPills(Family.pills.concat(p)); Family.pillsChanged(); el.innerHTML = '<div class="note"><i class="fa-solid fa-circle-check"></i><span>เพิ่ม <b>' + esc(name) + '</b> แล้ว</span></div>'; Family.log('pill', 'เพิ่มยาจากฉลาก: ' + name + ' (ตรวจโดย ' + Family.me() + ')');
+  }
+};
+
+/* ---------- ต่ออายุด้วยพร้อมเพย์ ---------- */
+function promptPay(id, amt) {
+  const f = (t, v) => t + pad(v.length) + v, n = String(id).replace(/\D/g, ''), acc = n.length === 13 ? f('02', n) : f('01', '0066' + n.replace(/^0/, '')), s = f('00', '01') + f('01', '12') + f('29', f('00', 'A000000677010111') + acc) + f('53', '764') + f('54', (+amt).toFixed(2)) + f('58', 'TH') + '6304';
+  let c = 0xFFFF; for (let i = 0; i < s.length; i++) { c ^= s.charCodeAt(i) << 8; for (let j = 0; j < 8; j++) c = c & 0x8000 ? (c << 1 ^ 0x1021) & 0xFFFF : c << 1 & 0xFFFF; } return s + c.toString(16).toUpperCase().padStart(4, '0');
+}
+const Pay = {
+  cfg: null, plan: 'Basic', mo: 1,
+  async open() { const x = Family.profile.expiry, n = x ? daysBetween(x, today()) : null; $('#f-py-x').innerHTML = x ? 'ใช้ได้ถึง <b>' + thDate(x + 'T12:00:00', { day: 'numeric', month: 'long', year: 'numeric' }) + '</b> ' + (n < 0 ? '<span class="badge b-bad">หมดอายุแล้ว</span>' : '<span class="badge ' + (n <= 7 ? 'b-warn' : 'b-ok') + '">เหลือ ' + n + ' วัน</span>') : ''; $('#f-py-b').innerHTML = '<div class="empty"><i class="fa-solid fa-circle-notch fa-spin"></i>กำลังโหลด</div>'; $('#f-py-l').innerHTML = ''; UI.open('f-pay'); const r = await API.call({ action: 'payInfo' }); if (r.status !== 'success') { $('#f-py-b').innerHTML = '<div class="empty">' + esc(r.message) + '</div>'; return; } this.cfg = r.pay; this.mine(r.mine); if (!this.cfg || !(this.cfg.Basic || this.cfg.VIP)) { $('#f-py-b').innerHTML = '<div class="note"><i class="fa-solid fa-circle-info"></i><span>ผู้ให้บริการยังไม่ได้เปิดรับชำระในแอป กด “แจ้งปัญหา” เพื่อติดต่อได้เลย</span></div>'; return; } this.plan = Family.profile.tier === 'VIP' && this.cfg.VIP ? 'VIP' : this.cfg.Basic ? 'Basic' : 'VIP'; this.draw(); },
+  mine(l) { const S = { Pending: ['b-warn', 'รอตรวจ'], Approved: ['b-ok', 'อนุมัติแล้ว'], Rejected: ['b-bad', 'ไม่ผ่าน'] }; $('#f-py-l').innerHTML = (l || []).map(x => '<div class="item"><div class="grow"><b>' + esc(x.plan === 'VIP' ? 'VIP' : 'มาตรฐาน') + ' ' + (+x.months) + ' เดือน</b><div class="xs muted">' + thDate(x.ts, { day: 'numeric', month: 'short' }) + ' · ' + (+x.amount).toLocaleString() + ' บาท</div></div><span class="badge ' + (S[x.status] || S.Pending)[0] + '">' + (S[x.status] || S.Pending)[1] + '</span></div>').join(''); },
+  async draw() {
+    const c = this.cfg, amt = c[this.plan] * this.mo, tg = (on, js, t) => '<button type="button" class="toggle" aria-pressed="' + on + '" onclick="' + js + ';Pay.draw()">' + t + '</button>';
+    $('#f-py-b').innerHTML = '<div class="row-wrap mb">' + ['Basic', 'VIP'].filter(k => c[k]).map(k => tg(this.plan === k, 'Pay.plan=\'' + k + '\'', (k === 'VIP' ? 'VIP' : 'มาตรฐาน') + ' ' + c[k].toLocaleString() + ' บาท/เดือน')).join('') + '</div><div class="row-wrap">' + [1, 3, 6, 12].map(m => tg(this.mo === m, 'Pay.mo=' + m, m + ' เดือน')).join('') + '</div><div class="pay-qr"><div id="f-py-q"></div></div><p class="center"><b style="font-size:1.5rem">' + amt.toLocaleString() + ' บาท</b><br><span class="muted">พร้อมเพย์ ' + esc(c.id) + (c.name ? ' · ' + esc(c.name) : '') + '</span></p><p class="small muted center mt">สแกนด้วยแอปธนาคาร ตรวจชื่อผู้รับให้ตรงก่อนโอน แล้วส่งสลิป</p><label class="upload btn btn-primary btn-block btn-lg mt" id="f-py-up"><i class="fa-solid fa-receipt"></i> <span>โอนแล้ว ส่งสลิป</span><input type="file" accept="image/*" onchange="Pay.slip(event)"></label>';
+    try { await loadScript(LIBS.qrGen); $('#f-py-q').innerHTML = ''; new QRCode($('#f-py-q'), { text: promptPay(c.id, amt), width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M }); } catch (e) { $('#f-py-q').textContent = 'โหลด QR ไม่ได้ โอนตามเลขด้านล่างแทนได้'; }
+  },
+  async slip(e) { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const lb = $('#f-py-up'), sp = $('span', lb); sp.textContent = 'กำลังส่งสลิป…'; lb.style.pointerEvents = 'none'; try { const r = await API.call({ action: 'paySlip', plan: this.plan, months: this.mo, img: await resizeImage(f, 1400, .8) }, { timeout: 60000 }); if (r.status !== 'success') throw new Error(r.message); UI.toast('ส่งสลิปแล้ว รอผู้ให้บริการตรวจ', 'ok', 5000); const i = await API.call({ action: 'payInfo' }); this.mine(i.mine); } catch (x) { UI.toast(x.message || 'ส่งไม่สำเร็จ', 'bad', 5000); } sp.textContent = 'โอนแล้ว ส่งสลิป'; lb.style.pointerEvents = ''; }
+};
+/* แจ้งเตือนแบบใหม่ในรายการกิจกรรม */
+const X_ALERT = {
+  appoint: d => ['warn', d.text], pill_low: d => ['warn', 'ยาใกล้หมด: ' + d.text], no_checkin: d => ['warn', d.text], battery_low: d => ['warn', 'แบตหน้าจอใกล้หมด ' + (d.text || '')], sos_ack: d => ['ok', (d.text || 'ครอบครัว') + ' รับเรื่อง SOS แล้ว'],
+  health_trend: d => ['warn', d.text], calendar: d => ['ok', d.text], air: d => ['warn', d.text], weekly: d => ['ok', 'สรุปสัปดาห์: ' + d.text], pay_ok: d => ['ok', 'ต่ออายุแล้ว ' + (d.text || '')], pay_no: () => ['warn', 'สลิปยังไม่ผ่านการตรวจ ติดต่อผู้ให้บริการ'], test: () => null
+};
+Family.showScam = function (d) {
+  if (!this.fresh(d.aid)) return; const box = $('#f-callreq'), hide = "$('#f-callreq').hidden=true"; box.className = 'alert-bar amber'; box.hidden = false;
+  box.innerHTML = '<i class="fa-solid fa-user-shield alert-ic"></i><div class="grow"><div class="t">มีคนโทรมาน่าสงสัย</div><div>' + esc(this.displayName() || 'ผู้สูงอายุ') + ' กดแจ้งเมื่อ ' + thTime(d.ts || Date.now()) + ' น. โทรหาเดี๋ยวนี้ก่อนมีการโอนเงิน</div></div><div class="row-wrap"><button class="btn" onclick="' + hide + ';Call.start(false)"><i class="fa-solid fa-phone"></i> โทรหา</button><a class="btn" href="tel:1441">โทร 1441</a><button class="btn" onclick="' + hide + '">ปิด</button></div>';
+  this.log('sos', 'แจ้งว่ามีคนโทรมาน่าสงสัย', d.aid, d.ts); Beep.tone(880, .3, .35); vibrate([300, 100, 300]); notify('มีคนโทรมาน่าสงสัย', this.displayName() + ' กดแจ้งไว้', d.aid); window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+/* ---------- แอดมิน: สลิปและพร้อมเพย์ ---------- */
+Object.assign(Admin, {
+  async loadPay() {
+    const r = await API.call({ action: 'payList' }); if (r.status !== 'success') return UI.toast(r.message, 'bad'); const c = r.pay || {}; $('#ap-id').value = c.id || ''; $('#ap-name').value = c.name || ''; $('#ap-basic').value = c.Basic || CFG.PRICES.Basic; $('#ap-vip').value = c.VIP || CFG.PRICES.VIP; const S = { Pending: ['b-warn', 'รอตรวจ'], Approved: ['b-ok', 'อนุมัติแล้ว'], Rejected: ['b-bad', 'ไม่ผ่าน'] };
+    $('#ap-list').innerHTML = r.rows.length ? r.rows.map(x => { const u = this.users.find(y => y.id === x.id) || {}; return '<div class="item" style="flex-wrap:wrap"><div class="grow" style="min-width:200px"><b>' + esc(fullName(u) || x.id) + '</b> <span class="xs muted">' + esc(x.id) + '</span><div class="small muted">' + esc(x.payId) + ' · ' + (x.plan === 'VIP' ? 'VIP' : 'มาตรฐาน') + ' ' + (+x.months) + ' เดือน · ' + thDate(x.ts, { day: 'numeric', month: 'short' }) + ' ' + thTime(x.ts) + '</div></div><b>' + (+x.amount).toLocaleString() + ' บาท</b><span class="badge ' + (S[x.status] || S.Pending)[0] + '">' + (S[x.status] || S.Pending)[1] + '</span>' + (x.status === 'Pending' && this.can('edit') ? '<button class="btn btn-primary btn-sm" onclick="Admin.viewSlip(' + jattr(x.payId) + ',' + (+x.amount) + ')">ตรวจสลิป</button>' : '') + '</div>'; }).join('') : '<div class="empty"><i class="fa-solid fa-receipt"></i>ยังไม่มีสลิป</div>';
+  },
+  async savePay() { const r = await API.call({ action: 'payCfgSet', ppid: $('#ap-id').value, name: $('#ap-name').value, basic: $('#ap-basic').value, vip: $('#ap-vip').value }); UI.toast(r.status === 'success' ? 'บันทึกแล้ว' : r.message, r.status === 'success' ? 'ok' : 'bad'); },
+  async viewSlip(id, amt) { const r = await API.call({ action: 'paySlipGet', payId: id }, { timeout: 60000 }); if (r.status !== 'success') return UI.toast(r.message, 'bad'); this._pay = id; $('#ap-slip').src = r.img; $('#ap-amt').textContent = 'ต้องมียอดเข้า ' + amt.toLocaleString() + ' บาท เช็กในแอปธนาคารก่อน'; UI.open('a-slip'); },
+  async decide(ok) { if (!(await UI.confirm(ok ? 'เห็นยอดเงินเข้าในแอปธนาคารแล้วใช่ไหม?' : 'ไม่อนุมัติสลิปนี้?', { danger: !ok, ok: ok ? 'เห็นแล้ว อนุมัติ' : 'ไม่อนุมัติ' }))) return; const r = await API.call({ action: 'payDecide', payId: this._pay, ok: ok }); if (r.status !== 'success') return UI.toast(r.message, 'bad'); UI.close('a-slip'); UI.toast(ok ? 'อนุมัติแล้ว ใช้ได้ถึง ' + r.expiry : 'แจ้งลูกค้าแล้ว', 'ok'); this.loadPay(); this.loadUsers(); }
+});
+
+/* =====================================================================
    APP BOOT
    ===================================================================== */
 const App = {
   start() {
     Voice.init(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-    const s = Session.get();
+    const em = /^#e=([0-9a-f]{64})$/.exec(location.hash); if (em) { Emg.show(em[1]); this.ready(); return; }
+    const s = Session.get(), eid = new URLSearchParams(location.search).get('eid');
+    if (eid && s && s.mode === 'family' && eid !== s.id && Accts.all().some(a => a.id === eid)) return Accts.go(eid);
     // ย้ายบ้านใหม่: เครื่องที่ยังไม่ได้ล็อกอินพาไป dulae.vercel.app ส่วนเครื่องที่ล็อกอินค้างอยู่ให้ใช้ที่เดิมต่อ จอผู้สูงอายุจะได้ไม่หลุดเอง
     if ((!s || !s.mode) && location.hostname === 'pannapat2011.github.io') { location.replace(CFG.HOME + location.search); return; }
     if (!s || !s.mode) { document.body.dataset.app = 'gate'; Theme.init(); Gate.init(); Push.init(); this.ready(); return; }
@@ -2692,9 +3439,11 @@ const App = {
   },
   ready() { setTimeout(() => $('#boot').classList.add('hide'), 250); },
   /* หน้าจอผู้สูงอายุไม่เด้งออกเอง: แสดงแถบให้เข้าระบบใหม่ นาฬิกา เตือนยา และปุ่มโทรยังใช้ได้ */
-  authLost() { if (document.body.dataset.app === 'elder') { $('#e-relogin').hidden = false; store.del('fc:rt:' + API.uid); Bus.drop(); connBadge($('#e-conn'), false); return; } if (this._al) return; this._al = true; UI.toast('กรุณาเข้าสู่ระบบใหม่', 'warn'); setTimeout(() => this.logout(), 1500); },
-  async wipe(msg) { if (this._w) return; this._w = true; UI.toast(msg, 'bad', 6000); await Push.off(); await DB.clear(); store.clear(); setTimeout(() => location.reload(), 1800); },
-  async logout() { const s = Session.get(); if (s && s.mode === 'family') await Promise.race([Push.off(), new Promise(r => setTimeout(r, 2500))]); Session.clear(); if (Bus.client) try { Bus.client.end(true); } catch (e) {} location.replace(location.pathname + location.search); }
+  authLost() { if (document.body.dataset.app === 'elder') { $('#e-relogin').hidden = false; store.del('fc:rt:' + API.uid); Bus.drop(); connBadge($('#e-conn'), false); return; } if (this._al) return; this._al = true; if (this.nextAcct()) return; UI.toast('กรุณาเข้าสู่ระบบใหม่', 'warn'); setTimeout(() => this.logout(), 1500); },
+  /* บัญชีหนึ่งใช้ไม่ได้แล้ว แต่ยังดูแลคนอื่นอยู่: เอาเฉพาะคนนั้นออก แล้วสลับไปคนถัดไป */
+  nextAcct() { if (document.body.dataset.app !== 'family') return false; Accts.drop(API.uid); const n = Accts.all()[0]; if (!n) return false; UI.toast('บัญชีนี้ใช้ไม่ได้แล้ว กำลังสลับไป ' + n.name, 'warn', 5000); setTimeout(() => Accts.go(n.id), 1500); return true; },
+  async wipe(msg) { if (this._w) return; this._w = true; if (this.nextAcct()) return; UI.toast(msg, 'bad', 6000); await Push.off(); await DB.clear(); store.clear(); setTimeout(() => location.reload(), 1800); },
+  async logout() { const s = Session.get(); if (s && s.mode === 'family') { await Promise.race([Accts.pushOff().then(() => Push.off()), new Promise(r => setTimeout(r, 3500))]); store.del('fc:accts'); } Session.clear(); if (Bus.client) try { Bus.client.end(true); } catch (e) {} location.replace(location.pathname + location.search); }
 };
 window.addEventListener('error', e => { console.error(e.error || e.message); });
 window.addEventListener('unhandledrejection', e => { console.error(e.reason); });

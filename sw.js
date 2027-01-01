@@ -1,5 +1,5 @@
 /* FamilyCare service worker: เปิดได้แม้เน็ตหลุด + รับแจ้งเตือนฉุกเฉินแม้ปิดแอป */
-const V = 'fc-v3.0.3', SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/badge.png'];
+const V = 'fc-v3.2.0', SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/badge.png'];
 const CDN = ['https://cdn.jsdelivr.net/npm/mqtt@5.18.1/dist/mqtt.min.js', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css',
   'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/webfonts/fa-solid-900.woff2', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/webfonts/fa-regular-400.woff2'];
 const CACHE_HOSTS = ['cdn.jsdelivr.net', 'unpkg.com', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'images.unsplash.com'];
@@ -33,19 +33,27 @@ const TEXT = {
   SOS: n => ['ฉุกเฉิน: ' + n + ' กดขอความช่วยเหลือ', 'แตะเพื่อดูตำแหน่งและวิดีโอคอล'], INACTIVITY: n => [n + ' ไม่ได้ใช้หน้าจอนานผิดปกติ', 'ลองโทรหรือวิดีโอคอลไปดู'],
   offline: n => ['หน้าจอของ' + n + ' ขาดการติดต่อ', 'ตรวจสอบไฟและอินเทอร์เน็ตที่บ้าน'], call_request: n => [n + ' อยากให้โทรกลับ', 'แตะเพื่อโทรหา'],
   pill_missed: (n, d) => [n + ' ยังไม่ได้ทานยา', d.text || ''], health_flag: (n, d) => ['ค่าสุขภาพของ' + n + ' ต้องระวัง', d.text || ''], mood_low: (n, d) => [n + ' รู้สึก' + (d.text || 'ไม่ค่อยดี'), 'โทรไปคุยสักหน่อยไหม'],
+  appoint: (n, d) => ['นัดหมอของ' + n, d.text || ''], pill_low: (n, d) => ['ยาของ' + n + ' ใกล้หมด', d.text || ''], no_checkin: (n, d) => [n + ' ยังไม่ได้กดว่าสบายดี', 'ลองโทรไปถามดู'], battery_low: (n, d) => ['แบตหน้าจอของ' + n + ' ใกล้หมด', (d.text || '') + ' บอกให้เสียบสายชาร์จ'],
+  scam: n => ['มีคนโทรหา' + n + ' น่าสงสัย', 'โทรหาเดี๋ยวนี้ ก่อนมีการโอนเงิน'], sos_ack: (n, d) => [(d.text || 'ครอบครัว') + ' รับเรื่อง SOS แล้ว', 'SOS ของ' + n], health_trend: (n, d) => ['ค่าสุขภาพของ' + n + ' ผิดปกติหลายวัน', d.text || ''], calendar: (n, d) => [d.text || 'วันนี้มีวันสำคัญ', n],
+  air: (n, d) => ['อากาศที่บ้าน' + n + ' วันนี้ต้องระวัง', d.text || ''], weekly: (n, d) => ['สรุปสัปดาห์นี้ของ' + n, d.text || ''], group_call: (n, d) => [(d.text || 'ครอบครัว') + ' ชวนคุยสายกลุ่ม', 'แตะเพื่อเข้าร่วม'], pay_ok: (n, d) => ['ต่ออายุเรียบร้อยแล้ว', d.text || ''], pay_no: () => ['สลิปยังไม่ผ่านการตรวจ', 'แตะเพื่อดูรายละเอียด'],
   test: () => ['แจ้งเตือนใช้งานได้แล้ว', 'ถ้ามี SOS จะเด้งขึ้นมาแบบนี้']
 };
 self.addEventListener('push', e => e.waitUntil((async () => {
   const c = await conf(), base = { icon: 'icons/icon-192.png', badge: 'icons/badge.png', renotify: true, lang: 'th' }; let shown = 0;
   try {
     if (!c) throw 0;
-    const r = await api(c, { action: 'alerts' }), last = (await kv('readonly', s => s.get('pushLast')).catch(() => 0)) || 0, now = r.now || Date.now();
-    const list = (r.alerts || []).filter(a => now - a.ts < 864e5 && (a.ts > last || (a.type === 'SOS' && !a.ackBy && now - a.ts < 3600e3))).slice(0, 4);
-    for (const a of list.reverse()) {
-      if (a.ackBy) continue; const t = (TEXT[a.type] || TEXT.test)(c.name || 'ผู้สูงอายุ', a.data || {}), hot = a.type === 'SOS' || a.type === 'INACTIVITY';
-      await self.registration.showNotification(t[0], Object.assign({}, base, { body: t[1], tag: 'fc-' + a.aid, timestamp: a.ts, requireInteraction: hot, vibrate: hot ? [500, 200, 500, 200, 500, 200, 900] : [200], data: { aid: a.aid, type: a.type }, actions: hot ? [{ action: 'ack', title: 'รับทราบ กำลังไป' }, { action: 'open', title: 'เปิดดู' }] : [] })); shown++;
-    }
-    if ((r.alerts || []).length) await kv('readwrite', s => s.put(Math.max(last, ...r.alerts.map(a => a.ts)), 'pushLast'));
+    let last = (await kv('readonly', s => s.get('pushLast')).catch(() => 0)) || 0; if (typeof last !== 'object') last = { [c.id]: last };
+    const accts = c.accts && c.accts.length ? c.accts : [{ id: c.id, token: c.token, name: c.name }];          // ดูแลหลายคนในเครื่องเดียว
+    for (const k of accts) try {
+      const r = await api({ url: c.url, token: k.token }, { action: 'alerts' }), since = last[k.id] || 0, now = r.now || Date.now(), al = r.alerts || [];
+      const list = al.filter(a => now - a.ts < 864e5 && (a.ts > since || (a.type === 'SOS' && !a.ackBy && now - a.ts < 3600e3))).slice(0, 4);
+      for (const a of list.reverse()) {
+        if (a.ackBy) continue; const t = (TEXT[a.type] || TEXT.test)(k.name || 'ผู้สูงอายุ', a.data || {}), hot = a.type === 'SOS' || a.type === 'INACTIVITY', body = t[1] + (hot && r.duty ? ' เวรวันนี้: ' + r.duty : '');
+        await self.registration.showNotification(t[0], Object.assign({}, base, { body: body, tag: 'fc-' + a.aid, timestamp: a.ts, requireInteraction: hot, vibrate: hot ? [500, 200, 500, 200, 500, 200, 900] : [200], data: { aid: a.aid, type: a.type, id: k.id }, actions: hot ? [{ action: 'ack', title: 'รับทราบ กำลังไป' }, { action: 'open', title: 'เปิดดู' }] : [] })); shown++;
+      }
+      if (al.length) last[k.id] = Math.max(since, ...al.map(a => a.ts));
+    } catch (e) { console.warn('alerts', k.id, e); }
+    await kv('readwrite', s => s.put(last, 'pushLast'));
   } catch (err) { /* เน็ตไม่ดี: แจ้งแบบทั่วไปแทน อย่าเงียบ */ }
   if (!shown) await self.registration.showNotification('มีการแจ้งเตือนจาก FamilyCare', Object.assign({}, base, { body: 'แตะเพื่อเปิดดู', tag: 'fc-generic', data: {} }));
   for (const w of await self.clients.matchAll({ type: 'window' })) w.postMessage('alert');
@@ -53,12 +61,12 @@ self.addEventListener('push', e => e.waitUntil((async () => {
 self.addEventListener('notificationclick', e => {
   const d = e.notification.data || {}; e.notification.close();
   e.waitUntil((async () => {
-    if (e.action === 'ack' && d.aid) { const c = await conf(); try { const r = await api(c, { action: 'ackAlert', aid: d.aid, by: 'ลูกหลาน' }); if (r.status === 'success') { for (const w of await self.clients.matchAll({ type: 'window' })) w.postMessage('alert'); return; } } catch (err) {} }
+    if (e.action === 'ack' && d.aid) { const c = await conf(), k = (c.accts || []).find(x => x.id === d.id) || c; try { const r = await api({ url: c.url, token: k.token }, { action: 'ackAlert', aid: d.aid, by: 'ลูกหลาน' }); if (r.status === 'success') { for (const w of await self.clients.matchAll({ type: 'window' })) w.postMessage('alert'); return; } } catch (err) {} }
     const ws = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }), w = ws.find(x => x.url.startsWith(self.registration.scope));
-    if (w) { await w.focus(); w.postMessage('alert'); } else await self.clients.openWindow('./?mode=family');
+    if (w) { await w.focus(); w.postMessage('alert'); if (d.id) w.postMessage({ go: d.id }); } else await self.clients.openWindow('./?mode=family' + (d.id ? '&eid=' + encodeURIComponent(d.id) : ''));
   })());
 });
 self.addEventListener('pushsubscriptionchange', e => e.waitUntil((async () => {
   const c = await conf(); if (!c) return; const k = Uint8Array.from(atob(c.vapid.replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0));
-  const s = await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: k }); await api(c, { action: 'pushSub', endpoint: s.endpoint, device: 'ต่ออายุอัตโนมัติ' });
+  const s = await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: k }); for (const k of c.accts && c.accts.length ? c.accts : [c]) await api({ url: c.url, token: k.token }, { action: 'pushSub', endpoint: s.endpoint, device: 'ต่ออายุอัตโนมัติ' });
 })()));
