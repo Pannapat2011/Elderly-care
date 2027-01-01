@@ -1360,19 +1360,38 @@ const newAid = () => 'a-' + Date.now().toString(36) + '-' + randId();
    ===================================================================== */
 const InApp = /median/i.test(navigator.userAgent);
 function askAppLocation() { try { if (/MedianAndroid/i.test(navigator.userAgent)) window.median.android.geoLocation.promptLocationServices(); } catch (e) {} }
+/* แจ้งเตือนในแอปมือถือ: เครื่องได้รหัสจาก OneSignal แล้วหลังบ้านส่งตรงมาที่รหัสนั้น */
+const AppPush = {
+  os() { return window.median && window.median.onesignal; },
+  async info() {
+    const o = this.os(), f = o && (o.info || o.onesignalInfo); if (!f) return null;
+    try { const d = await Promise.race([Promise.resolve(f.call(o)), new Promise(r => setTimeout(() => r(null), 3000))]), s = d && d.subscription; return s ? { id: s.id || '', on: !!s.optedIn } : null; } catch (e) { return null; }
+  },
+  mark(id) { return API.uid + '|' + id; },
+  async state() { const i = await this.info(); if (!i) return 'app'; return i.id && i.on && store.get('fc:os') === this.mark(i.id) ? 'on' : 'off'; },
+  async subscribe() {
+    const o = this.os(); try { await Promise.race([Promise.resolve(o.register()), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
+    let i = null; for (let n = 0; n < 25; n++) { i = await this.info(); if (i && i.id && i.on) break; await new Promise(r => setTimeout(r, 1000)); }
+    if (!i || !i.id || !i.on) throw new Error('ยังไม่ได้อนุญาตแจ้งเตือน เปิดได้ที่ ตั้งค่ามือถือ > แอป > FamilyCare > การแจ้งเตือน');
+    const r = await API.call({ action: 'pushSub', endpoint: 'os:' + i.id, device: 'แอป FamilyCare' }); if (r.status !== 'success') throw new Error(r.message);
+    store.set('fc:os', this.mark(i.id)); return r.devices;
+  },
+  async off() { const m = store.get('fc:os'); if (!m) return; store.del('fc:os'); await API.call({ action: 'pushUnsub', endpoint: 'os:' + String(m).split('|')[1] }, { raw: true }); }
+};
 const Push = {
   reg: null,
   async init() { if (!('serviceWorker' in navigator)) return; try { this.reg = await navigator.serviceWorker.register('sw.js'); } catch (e) { console.warn('sw', e); } },
   supported() { return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; },
   iosNeedsInstall() { return /iphone|ipad|ipod/i.test(navigator.userAgent) && !(navigator.standalone || matchMedia('(display-mode: standalone)').matches); },
   async state() {
-    if (InApp) return 'app'; if (this.iosNeedsInstall()) return 'install'; if (!this.supported()) return 'none';
+    if (InApp) return AppPush.state(); if (this.iosNeedsInstall()) return 'install'; if (!this.supported()) return 'none';
     if (Notification.permission === 'denied') return 'denied'; if (Notification.permission !== 'granted') return 'off';
     const r = await navigator.serviceWorker.ready; return (await r.pushManager.getSubscription()) ? 'on' : 'off';
   },
   key(b) { return Uint8Array.from(atob(b.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)); },
   async save(vapid) { await DB.set('push', { url: CFG.GAS_URL, token: API.token, id: API.uid, vapid: vapid, name: Family.displayName() }); },
   async subscribe(vapid) {
+    if (InApp) return AppPush.subscribe();
     if (!vapid) throw new Error('ต้องอัปเดต Code.gs เป็นเวอร์ชัน 3 ก่อน');
     const r = await navigator.serviceWorker.ready; let s = await r.pushManager.getSubscription();
     if (s && s.options && s.options.applicationServerKey) { const cur = new Uint8Array(s.options.applicationServerKey), want = this.key(vapid); if (cur.length !== want.length || cur.some((x, i) => x !== want[i])) { await s.unsubscribe(); s = null; } }
@@ -1382,7 +1401,7 @@ const Push = {
     const res = await API.call({ action: 'pushSub', endpoint: s.endpoint, device: dev }); if (res.status !== 'success') throw new Error(res.message);
     return res.devices;
   },
-  async off() { try { await DB.del('push'); if (!this.supported()) return; const r = await navigator.serviceWorker.getRegistration(), s = r && await r.pushManager.getSubscription(); if (s) { API.call({ action: 'pushUnsub', endpoint: s.endpoint }, { raw: true }); await s.unsubscribe(); } } catch (e) {} }
+  async off() { try { if (InApp) return await AppPush.off(); await DB.del('push'); if (!this.supported()) return; const r = await navigator.serviceWorker.getRegistration(), s = r && await r.pushManager.getSubscription(); if (s) { API.call({ action: 'pushUnsub', endpoint: s.endpoint }, { raw: true }); await s.unsubscribe(); } } catch (e) {} }
 };
 function notify(title, body, tag) {
   try { if (!('Notification' in window) || Notification.permission !== 'granted' || !document.hidden) return; const o = { body: body, tag: 'fc-' + (tag || title), renotify: true, icon: 'icons/icon-192.png', badge: 'icons/badge.png' }; if (Push.reg) Push.reg.showNotification(title, o); else new Notification(title, o); } catch (e) {}
@@ -2172,7 +2191,7 @@ const Family = {
     const d = r.data; this.synced = Date.now();
     if (r.rt) { store.set('fc:rt:' + this.id, r.rt); Call.ice = r.rt.ice || null; await Bus.setKey(this.id, r.rt); } else Bus.legacy = true;
     Bus.connect(); this.vapid = r.vapid || null; (r.alerts || []).slice().reverse().forEach(a => this.onAlert(a));
-    if (this.vapid && !this.pushChecked) { this.pushChecked = true; Push.state().then(st => { if (st === 'on') Push.subscribe(this.vapid).catch(() => {}); }); } this.updateBell();
+    if (this.vapid && !this.pushChecked) { this.pushChecked = true; (InApp ? AppPush.info().then(i => i && i.id && i.on ? 'on' : '') : Push.state()).then(st => { if (st === 'on') Push.subscribe(this.vapid).then(() => this.updateBell()).catch(() => {}); }); } this.updateBell();
     this.profile = Object.assign({}, this.profile, d); store.set(this.K('profile'), this.profile);
     const cp = parseJSON(d.pills, null); if (Array.isArray(cp) && !this.syncTO) { this.pills = normPills(cp); store.set(this.K('pills'), this.pills); }
     const ca = parseJSON(d.appoint, []); if (Array.isArray(ca)) { this.appoints = ca; store.set(this.K('appoints'), ca); }
@@ -2258,13 +2277,13 @@ const Family = {
       on: ['', 'fa-circle-check', 'เครื่องนี้เปิดรับแล้ว', 'SOS จะเด้งเข้ามาแม้ปิดแอปอยู่'], off: ['warn', 'fa-bell-slash', 'เครื่องนี้ยังไม่ได้เปิด', 'ถ้าปิดแอปอยู่ จะไม่รู้ว่ามี SOS'],
       denied: ['bad', 'fa-ban', 'เบราว์เซอร์บล็อกการแจ้งเตือนไว้', 'เปิดการตั้งค่าของเบราว์เซอร์ แล้วอนุญาตการแจ้งเตือนให้เว็บนี้'],
       install: ['warn', 'fa-mobile-screen', 'iPhone / iPad ต้องเพิ่มลงหน้าจอโฮมก่อน', 'เปิดเว็บนี้ใน Safari กดปุ่มแชร์ เลือก "เพิ่มไปยังหน้าจอโฮม" แล้วเปิดจากไอคอนใหม่'],
-      app: ['bad', 'fa-bell-slash', 'แอปนี้ยังรับ SOS ตอนปิดแอปไม่ได้', 'ตอนนี้ให้เปิดแอปค้างไว้ หรือเปิด dulae.vercel.app ใน Chrome แล้วกดเปิดแจ้งเตือนที่นั่นด้วย'], none: ['bad', 'fa-circle-xmark', 'เบราว์เซอร์นี้ไม่รองรับ', 'ลองใช้ Chrome บน Android หรือ Safari บน iPhone'] }[st];
+      app: ['bad', 'fa-bell-slash', 'แอปรุ่นนี้ยังรับ SOS ตอนปิดแอปไม่ได้', 'ลงแอป FamilyCare เวอร์ชันล่าสุดก่อน ระหว่างนี้ให้เปิดแอปค้างไว้'], none: ['bad', 'fa-circle-xmark', 'เบราว์เซอร์นี้ไม่รองรับ', 'ลองใช้ Chrome บน Android หรือ Safari บน iPhone'] }[st];
     $('#f-bell').className = 'fa-solid ' + (on ? 'fa-bell txt-ok' : 'fa-bell-slash txt-warn'); $('#f-nopush').hidden = on || !this.synced || !this.vapid;
     $('#f-nt-state').innerHTML = '<div class="note ' + M[0] + '"><i class="fa-solid ' + M[1] + '"></i><div><b>' + M[2] + '</b><div>' + M[3] + '</div></div></div>'; $('#f-nt-on').hidden = st !== 'off'; $('#f-nt-test').hidden = !on;
   },
   async enableNotify() {
     const btn = $('#f-nt-on'); UI.busy(btn, true, 'กำลังเปิด');
-    try { if (await Notification.requestPermission() !== 'granted') throw new Error('ยังไม่ได้กดอนุญาตการแจ้งเตือน'); await Push.subscribe(this.vapid); UI.toast('เปิดแจ้งเตือนแล้ว ลองกดส่งทดสอบดู', 'ok', 4500); }
+    try { if (InApp) await AppPush.subscribe(); else { if (await Notification.requestPermission() !== 'granted') throw new Error('ยังไม่ได้กดอนุญาตการแจ้งเตือน'); await Push.subscribe(this.vapid); } UI.toast('เปิดแจ้งเตือนแล้ว ลองกดส่งทดสอบดู', 'ok', 4500); }
     catch (e) { UI.toast(e.message || 'เปิดไม่สำเร็จ', 'bad', 5000); }
     UI.busy(btn, false); this.updateBell();
   },
