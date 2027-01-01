@@ -1038,6 +1038,7 @@ body[data-role=staff] .need-super,body[data-role=viewer] .need-super,body[data-r
    CONFIG — แก้ค่าตรงนี้ที่เดียว
    ===================================================================== */
 const CFG = {
+  HOME: 'https://dulae.vercel.app/',
   // URL ของ Web App (Apps Script) ที่ deploy จากไฟล์ Code.gs เวอร์ชัน 3
   GAS_URL: 'https://script.google.com/macros/s/AKfycbwznyhlsJtLhKm7IzPagImHvrMSJJKh3kKBO-7HtFtZR6GE5bm0P2vc7z2PqLdzAt--Gw/exec',
   MQTT_URL: 'wss://broker.emqx.io:8084/mqtt',
@@ -2657,6 +2658,8 @@ const App = {
   start() {
     Voice.init(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     const s = Session.get();
+    // ย้ายบ้านใหม่: เครื่องที่ยังไม่ได้ล็อกอินพาไป dulae.vercel.app ส่วนเครื่องที่ล็อกอินค้างอยู่ให้ใช้ที่เดิมต่อ จอผู้สูงอายุจะได้ไม่หลุดเอง
+    if ((!s || !s.mode) && location.hostname === 'pannapat2011.github.io') { location.replace(CFG.HOME + location.search); return; }
     if (!s || !s.mode) { document.body.dataset.app = 'gate'; Theme.init(); Gate.init(); Push.init(); this.ready(); return; }
     API.token = s.token; API.uid = s.mode === 'admin' ? '' : s.id; API.sid = s.mode + ':' + (s.id || s.role); store.del('fc:outbox'); document.body.dataset.app = s.mode; Theme.init(); Push.init();
     try { ({ elder: Elder, family: Family, admin: Admin })[s.mode].start(s); } catch (e) { console.error(e); UI.toast('เริ่มระบบไม่สำเร็จ: ' + e.message, 'bad'); }
