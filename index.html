@@ -1811,6 +1811,32 @@ function healthFlags(r) {
 /* =====================================================================
    WEBRTC VOICE & VIDEO CALL (shared)
    ===================================================================== */
+const CAM = { width: { ideal: 960 }, height: { ideal: 540 }, frameRate: { ideal: 24, max: 24 } };
+/* ปกติ WebRTC เริ่มที่ราว 300 kbps ภาพจึงเริ่มแค่ 320x180 และใช้เวลานานกว่าจะชัด บอกให้เริ่มสูงขึ้น ถ้าเน็ตไม่ไหวมันจะลดเองตามปกติ */
+function fastStart(sdp, kbps) {
+  const ps = (String(sdp).match(/a=rtpmap:\d+ (?:VP8|VP9|H264|AV1)\/90000/g) || []).map(x => /:(\d+)/.exec(x)[1]);
+  return ps.reduce((s, p) => { const f = new RegExp('(a=fmtp:' + p + ' [^\\r\\n]*)'), k = 'x-google-start-bitrate=' + kbps; return f.test(s) ? s.replace(f, '$1;' + k) : s.replace(new RegExp('(a=rtpmap:' + p + ' [^\\r\\n]*)'), '$1\r\na=fmtp:' + p + ' ' + k); }, String(sdp));
+}
+/* ภาพแนวตั้งบนจอแนวนอน (หรือกลับกัน) ถ้าครอบเต็มจอจะเหลือเศษภาพที่ถูกขยายจนแตก จึงแสดงทั้งภาพแทน */
+function fitVideo(v) { const f = () => { if (!v.videoWidth || !v.clientWidth) return; const a = v.videoWidth / v.videoHeight, b = v.clientWidth / v.clientHeight; v.style.objectFit = Math.max(a / b, b / a) > 1.5 ? 'contain' : 'cover'; }; if (!v._fit) { v._fit = 1; v.addEventListener('resize', f); v.addEventListener('loadedmetadata', f); window.addEventListener('resize', f); } f(); }
+/* วัดคุณภาพจากสายจริงทุก 3 วินาที */
+const CallQ = {
+  async read(pc, prev) {
+    const o = { t: Date.now(), rb: 0, lost: 0, got: 0 }; (await pc.getStats()).forEach(s => {
+      if (s.type === 'inbound-rtp' && s.kind === 'video') { o.w = s.frameWidth; o.h = s.frameHeight; o.fps = s.framesPerSecond; o.rb = s.bytesReceived; o.lost = s.packetsLost; o.got = s.packetsReceived; }
+      if (s.type === 'outbound-rtp' && s.kind === 'video') { o.sw = s.frameWidth; o.sh = s.frameHeight; o.lim = s.qualityLimitationReason; }
+      if (s.type === 'remote-inbound-rtp' && s.kind === 'video') o.out = s.fractionLost || 0;
+      if (s.type === 'candidate-pair' && s.nominated && s.currentRoundTripTime != null) o.rtt = Math.round(s.currentRoundTripTime * 1000);
+    });
+    if (prev) { const d = o.got - prev.got, l = Math.max(0, o.lost - prev.lost); o.loss = d + l > 0 ? l / (d + l) : 0; o.kbps = Math.round((o.rb - prev.rb) * 8 / Math.max(1, o.t - prev.t)); } return o;
+  },
+  async tick(C) {
+    if (!C.pc || !C.started) return; let q; try { q = await this.read(C.pc, C.q); } catch (e) { return; } if (!C.q) { C.q = q; return; } C.q = q; if (!C.pc || !q.w) return;
+    const mine = q.out > .05 || (q.lim === 'bandwidth' && Math.max(q.sw || 0, q.sh || 0) < 500), theirs = q.loss > .05 || Math.max(q.w, q.h) < 500; C.weak = mine || theirs ? (C.weak || 0) + 1 : 0;
+    $('#call-status').textContent = C.weak >= 2 ? (mine ? 'เน็ตฝั่งเราอ่อน ภาพอาจไม่ชัด' : 'เน็ตอีกฝั่งอ่อน ภาพอาจไม่ชัด') : 'เชื่อมต่อแล้ว';
+    C.sum = 'ภาพที่เห็น ' + q.w + '×' + q.h + ' ภาพที่ส่ง ' + (q.sw || 0) + '×' + (q.sh || 0) + ' ข้อมูลหาย ' + Math.round((q.loss || 0) * 100) + '%' + (q.rtt != null ? ' หน่วง ' + q.rtt + ' ms' : '');
+  }
+};
 const Call = {
   role: null, id: null, pc: null, stream: null, remote: null, queue: [], offer: null, started: 0, tick: null, ringTO: null,
   muted: false, video: false, camOn: false, facing: 'user', loud: false, remoteCam: false, boostNodes: null,
@@ -1820,7 +1846,7 @@ const Call = {
   async media(video) {
     const audio = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
     if (video) {
-      try { return await navigator.mediaDevices.getUserMedia({ audio: audio, video: { facingMode: this.facing, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 24, max: 30 } } }); }
+      try { return await navigator.mediaDevices.getUserMedia({ audio: audio, video: Object.assign({ facingMode: this.facing }, CAM) }); }
       catch (e) { UI.toast('เปิดกล้องไม่ได้ จะคุยด้วยเสียงอย่างเดียว', 'warn'); this.video = false; }
     }
     return navigator.mediaDevices.getUserMedia({ audio: audio, video: false });
@@ -1834,7 +1860,7 @@ const Call = {
       const v = $('#call-remote'), st = e.streams[0] || this.remote || new MediaStream();
       if (!e.streams[0]) st.addTrack(e.track);
       if (v.srcObject !== st) { v.srcObject = st; this.remote = st; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
-      if (e.track.kind === 'video') this.remoteCam = true;
+      fitVideo(v); if (e.track.kind === 'video') this.remoteCam = true;
       this.applyAudio(); this.layout(); this.live();
     };
     const mine = this.role === 'elder' ? 'candidate_elderly' : 'candidate_family';
@@ -1896,7 +1922,7 @@ const Call = {
     if (!this.pc || !this.camEnabled()) return;
     const want = this.facing === 'user' ? 'environment' : 'user';
     try {
-      const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { exact: want }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+      const s = await navigator.mediaDevices.getUserMedia({ video: Object.assign({ facingMode: { exact: want } }, CAM) });
       const nt = s.getVideoTracks()[0], old = this.stream.getVideoTracks()[0];
       const sender = this.pc.getSenders().find(x => x.track && x.track.kind === 'video');
       if (sender) await sender.replaceTrack(nt);
@@ -1937,7 +1963,7 @@ const Call = {
     this.remoteCam = false; this.muted = false; UI.open('call-screen'); this.ui('connecting'); this.layout();
     try {
       this.stream = await this.media(this.video); this.build(); this.ui('connecting');
-      await this.pc.setRemoteDescription(new RTCSessionDescription({ type: this.offer.type, sdp: this.offer.sdp }));
+      await this.pc.setRemoteDescription(new RTCSessionDescription({ type: this.offer.type, sdp: fastStart(this.offer.sdp, 1000) }));
       await this.flush();
       const ans = await this.pc.createAnswer(); await this.pc.setLocalDescription(ans);
       Bus.pub(this.T('answer'), { type: ans.type, sdp: ans.sdp });
@@ -1948,7 +1974,7 @@ const Call = {
   async signal(type, payload) {
     const remote = this.role === 'elder' ? 'candidate_family' : 'candidate_elderly';
     if (type === 'offer' && this.role === 'elder') this.incoming(parseJSON(payload, null));
-    else if (type === 'answer' && this.role === 'family' && this.pc && !this.pc.remoteDescription) { const a = parseJSON(payload, null); if (!a) return; await this.pc.setRemoteDescription(new RTCSessionDescription({ type: a.type, sdp: a.sdp })); await this.flush(); }
+    else if (type === 'answer' && this.role === 'family' && this.pc && !this.pc.remoteDescription) { const a = parseJSON(payload, null); if (!a) return; await this.pc.setRemoteDescription(new RTCSessionDescription({ type: a.type, sdp: fastStart(a.sdp, 1000) })); await this.flush(); }
     else if (type === remote) { const c = parseJSON(payload, null); if (!c) return; if (this.pc && this.pc.remoteDescription) await this.pc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {}); else this.queue.push(c); }
     else if (type === this.camTopic(false)) { if (this.pc) { this.remoteCam = payload === '1'; this.layout(); } }
     else if (type === 'hangup') { if (this.pc || UI.isOpen('call-incoming')) { this.end(); UI.toast('อีกฝ่ายวางสายแล้ว'); } }
@@ -1956,20 +1982,21 @@ const Call = {
   },
   live() {
     if (this.started) return; this.started = Date.now(); clearTimeout(this.ringTO); this.ui('live');
+    this.q = null; this.weak = 0; this.sum = ''; this.qt = setInterval(() => CallQ.tick(this), 3000);
     this.tick = setInterval(() => { const s = Math.floor((Date.now() - this.started) / 1000); $('#call-timer').textContent = pad(Math.floor(s / 60)) + ':' + pad(s % 60); }, 1000);
   },
   reject() { Bus.pub(this.T('hangup'), 'reject'); this.end(); },
   hangup() { Bus.pub(this.T('hangup'), '1'); this.end(); },
   end() {
     const wasLive = !!this.started;
-    Beep.stop(); clearTimeout(this.ringTO); clearInterval(this.tick); this.unboost();
+    Beep.stop(); clearTimeout(this.ringTO); clearInterval(this.tick); clearInterval(this.qt); this.unboost();
     UI.close('call-incoming'); UI.close('call-screen');
     if (this.pc) { try { this.pc.close(); } catch (e) {} this.pc = null; }
     if (this.stream) { this.stream.getTracks().forEach(t => t.stop()); this.stream = null; }
     $('#call-remote').srcObject = null; $('#call-local').srcObject = null; this.remote = null;
     $('#call-screen').classList.remove('remote-on', 'local-on', 'live');
     this.queue = []; this.started = 0; this.muted = false; this.camOn = false; this.remoteCam = false; this.facing = 'user';
-    if (this.role === 'family' && Family.started && wasLive) Family.log('call', 'สิ้นสุดการโทร');
+    if (this.role === 'family' && Family.started && wasLive) Family.log('call', 'สิ้นสุดการโทร' + (this.sum ? ' (' + this.sum + ')' : ''));
   }
 };
 
@@ -3076,20 +3103,22 @@ const Room = {
   async join() {
     if (this.on) return true; if (Call.pc) { UI.toast('กำลังคุยสายอื่นอยู่', 'warn'); return false; } if (!Bus.up()) { UI.toast('ยังเชื่อมต่อไม่ได้ รอสักครู่แล้วลองใหม่', 'warn'); return false; }
     const au = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
-    try { this.stream = await navigator.mediaDevices.getUserMedia({ audio: au, video: { facingMode: 'user', width: { ideal: 480 }, height: { ideal: 360 }, frameRate: { ideal: 15, max: 20 } } }); }
+    try { this.stream = await navigator.mediaDevices.getUserMedia({ audio: au, video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 20, max: 20 } } }); }
     catch (e) { try { this.stream = await navigator.mediaDevices.getUserMedia({ audio: au }); } catch (x) { UI.toast('เปิดไมโครโฟนไม่ได้ กรุณาอนุญาตสิทธิ์', 'bad'); return false; } }
     this.on = true; this.peers = {}; $('#room-g').innerHTML = ''; this.tile('me', 'ฉัน', this.stream, true); UI.open('room'); this.status('กำลังเข้าสาย'); await this.send({ k: 'hi' }); return true;
   },
   status(t) { $('#room-s').textContent = t || ''; },
-  tile(id, name, st, mine) { let el = $('#rv-' + id); if (!el) { el = document.createElement('div'); el.className = 'room-v'; el.id = 'rv-' + id; el.innerHTML = '<i class="fa-solid fa-user"></i><video autoplay playsinline' + (mine ? ' muted' : '') + '></video><span></span>'; $('#room-g').appendChild(el); } $('span', el).textContent = name; const v = $('video', el); if (mine) { v.muted = true; v.classList.add('mirror'); } if (st && v.srcObject !== st) { v.srcObject = st; const p = v.play(); if (p && p.catch) p.catch(() => {}); } $('#room-g').dataset.n = $('#room-g').children.length; },
+  tile(id, name, st, mine) { let el = $('#rv-' + id); if (!el) { el = document.createElement('div'); el.className = 'room-v'; el.id = 'rv-' + id; el.innerHTML = '<i class="fa-solid fa-user"></i><video autoplay playsinline' + (mine ? ' muted' : '') + '></video><span></span>'; $('#room-g').appendChild(el); } $('span', el).textContent = name; const v = $('video', el); fitVideo(v); if (mine) { v.muted = true; v.classList.add('mirror'); } if (st && v.srcObject !== st) { v.srcObject = st; const p = v.play(); if (p && p.catch) p.catch(() => {}); } $('#room-g').dataset.n = $('#room-g').children.length; $$('#room-g video').forEach(fitVideo); },
+  /* ยิ่งคนเยอะ ต้องส่งหลายชุด จึงแบ่งความเร็วให้มือถือไหว */
+  share() { const L = Object.values(this.peers), max = [0, 1500, 800, 500][L.length] || 500; L.forEach(P => P.pc.getSenders().forEach(s => { if (!s.track || s.track.kind !== 'video') return; const p = s.getParameters(); if (!p.encodings || !p.encodings.length) return; p.encodings[0].maxBitrate = max * 1000; s.setParameters(p).catch(() => {}); })); },
   peer(f, n) {
     const pc = new RTCPeerConnection({ iceServers: CFG.ICE.concat(Call.ice || []) }), P = this.peers[f] = { pc: pc, n: n, q: [], offered: false };
     this.stream.getTracks().forEach(t => pc.addTrack(t, this.stream)); this.tile(f, n || 'ลูกหลาน');
     pc.onicecandidate = e => { if (e.candidate) this.send({ k: 'ice', to: f, c: e.candidate.toJSON ? e.candidate.toJSON() : e.candidate }); };
     pc.ontrack = e => { if (this.peers[f] === P) this.tile(f, n || 'ลูกหลาน', e.streams[0]); };
-    pc.onconnectionstatechange = () => { if (this.peers[f] !== P) return; if (pc.connectionState === 'connected') this.status(''); if (pc.connectionState === 'failed' || pc.connectionState === 'closed') this.drop(f); }; return P;
+    pc.onconnectionstatechange = () => { if (this.peers[f] !== P) return; if (pc.connectionState === 'connected') { this.status(''); this.share(); } if (pc.connectionState === 'failed' || pc.connectionState === 'closed') this.drop(f); }; return P;
   },
-  drop(f) { const P = this.peers[f]; if (!P) return; delete this.peers[f]; try { P.pc.close(); } catch (e) {} const el = $('#rv-' + f); if (el) el.remove(); $('#room-g').dataset.n = $('#room-g').children.length; if (!Object.keys(this.peers).length) this.status('ยังไม่มีคนอื่นในสาย'); },
+  drop(f) { const P = this.peers[f]; if (!P) return; delete this.peers[f]; try { P.pc.close(); } catch (e) {} const el = $('#rv-' + f); if (el) el.remove(); $('#room-g').dataset.n = $('#room-g').children.length; $$('#room-g video').forEach(fitVideo); this.share(); if (!Object.keys(this.peers).length) this.status('ยังไม่มีคนอื่นในสาย'); },
   async onMsg(p) {
     const m = parseJSON(p, null); if (!m || !m.f || !/^r[0-9a-z]+$/.test(m.f) || (m.to && m.to !== this.me)) return; const f = m.f;
     if (m.k === 'inv') return this.ring(m); if (!this.on) return;
@@ -3097,9 +3126,9 @@ const Room = {
     if (m.k === 'bye') return this.drop(f);
     let P = this.peers[f];
     if (m.k === 'hi') { if (P) this.drop(f); if (Object.keys(this.peers).length >= this.MAX - 1) return this.send({ k: 'full', to: f }); P = this.peer(f, m.n); P.offered = true; await P.pc.setLocalDescription(await P.pc.createOffer()); return this.send({ k: 'offer', to: f, sdp: P.pc.localDescription.sdp }); }
-    if (m.k === 'offer') { if (P && P.offered && this.me < f) return; if (P) this.drop(f); P = this.peer(f, m.n); await P.pc.setRemoteDescription({ type: 'offer', sdp: m.sdp }); await P.pc.setLocalDescription(await P.pc.createAnswer()); await this.flush(P); return this.send({ k: 'answer', to: f, sdp: P.pc.localDescription.sdp }); }
+    if (m.k === 'offer') { if (P && P.offered && this.me < f) return; if (P) this.drop(f); P = this.peer(f, m.n); await P.pc.setRemoteDescription({ type: 'offer', sdp: fastStart(m.sdp, 700) }); await P.pc.setLocalDescription(await P.pc.createAnswer()); await this.flush(P); return this.send({ k: 'answer', to: f, sdp: P.pc.localDescription.sdp }); }
     if (!P) return;
-    if (m.k === 'answer' && P.pc.signalingState === 'have-local-offer') { await P.pc.setRemoteDescription({ type: 'answer', sdp: m.sdp }); return this.flush(P); }
+    if (m.k === 'answer' && P.pc.signalingState === 'have-local-offer') { await P.pc.setRemoteDescription({ type: 'answer', sdp: fastStart(m.sdp, 700) }); return this.flush(P); }
     if (m.k === 'ice') { if (P.pc.remoteDescription) await P.pc.addIceCandidate(m.c).catch(() => {}); else P.q.push(m.c); }
   },
   async flush(P) { while (P.q.length) await P.pc.addIceCandidate(P.q.shift()).catch(() => {}); },
