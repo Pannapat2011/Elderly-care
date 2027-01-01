@@ -541,6 +541,7 @@ body.night .ss-sos{display:flex;position:relative;width:auto;margin:0 6vw calc(5
 .emg-h{background:var(--sos);color:#fff;border-radius:var(--r-xl);padding:20px;margin-bottom:14px}.emg-h h1{font-size:1.7rem}
 .emg .card{margin-bottom:14px}.emg .al{background:var(--bad-soft);color:var(--bad);font-size:1.3rem;font-weight:700;padding:16px 18px;border-radius:var(--r-lg);margin-bottom:14px;line-height:1.45}
 @media(prefers-reduced-motion:reduce){.mic-pulse,.rec.on .rec-b{animation:none}}
+.upd{position:fixed;top:calc(12px + var(--safe-t));left:50%;transform:translateX(-50%);z-index:890;background:#F7B267;color:#3A1B02;font-weight:700;padding:13px 22px;border-radius:99px;box-shadow:var(--shadow-2);white-space:nowrap}body[data-app=elder] .upd{font-size:1.2rem;padding:16px 26px}
 </style>
 <style id="dynamic-css"></style>
 </head>
@@ -3450,6 +3451,14 @@ Object.assign(Admin, {
 /* =====================================================================
    APP BOOT
    ===================================================================== */
+const Update = {
+  V: 'fc-v3.2.2', busy() { return !!(Call.pc || Room.on || Elder.sos || Elder.sosTimer || Family.sosData || UI.anyOpen()); },
+  async check() {
+    if (!navigator.onLine || this.found) return; let m; try { m = /const V = '([^']+)'/.exec(await (await fetch('sw.js', { cache: 'no-store' })).text()); } catch (e) { return; } if (!m || m[1] === this.V) return; this.found = true;
+    const b = document.createElement('button'); b.className = 'upd'; b.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i> มีรุ่นใหม่ แตะเพื่ออัปเดต'; b.onclick = () => { if (this.busy()) return UI.toast('รอจบสายหรือเหตุฉุกเฉินก่อน', 'warn'); location.reload(); }; document.body.appendChild(b);
+  },
+  init() { setTimeout(() => this.check(), 20000); setInterval(() => this.check(), 5 * 60e3); document.addEventListener('visibilitychange', () => { if (!document.hidden) this.check(); }); }
+};
 const App = {
   start() {
     Voice.init(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
@@ -3461,7 +3470,7 @@ const App = {
     if (!s || !s.mode) { document.body.dataset.app = 'gate'; Theme.init(); Gate.init(); Push.init(); this.ready(); return; }
     API.token = s.token; API.uid = s.mode === 'admin' ? '' : s.id; API.sid = s.mode + ':' + (s.id || s.role); store.del('fc:outbox'); document.body.dataset.app = s.mode; Theme.init(); Push.init();
     try { ({ elder: Elder, family: Family, admin: Admin })[s.mode].start(s); } catch (e) { console.error(e); UI.toast('เริ่มระบบไม่สำเร็จ: ' + e.message, 'bad'); }
-    window.addEventListener('online', () => Outbox.flush());
+    Update.init(); window.addEventListener('online', () => Outbox.flush());
     setInterval(() => Outbox.flush(), 60000);
     document.addEventListener('pointerdown', () => Beep.unlock(), { once: true });
     this.ready();
