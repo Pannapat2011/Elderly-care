@@ -544,6 +544,10 @@ body.night .ss-sos{display:flex;position:relative;width:auto;margin:0 6vw calc(5
 .upd{position:fixed;top:calc(12px + var(--safe-t));left:50%;transform:translateX(-50%);z-index:890;background:#F7B267;color:#3A1B02;font-weight:700;padding:13px 22px;border-radius:99px;box-shadow:var(--shadow-2);white-space:nowrap}body[data-app=elder] .upd{font-size:1.2rem;padding:16px 26px}
 .e-shout{display:inline-flex;align-items:center;gap:10px;margin-top:10px;padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.12);color:inherit;font-weight:600;font-size:1.02rem;text-align:left}.e-shout.hot{background:#F7B267;color:#3A1B02}
 .sh-dots{display:flex;justify-content:center;gap:16px;font-size:2rem}
+.wt-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.wt-hr{font-size:3rem;font-weight:700;line-height:1.1}.wt-hr small{font-size:1rem;font-weight:500;color:var(--muted);margin-left:8px}
+.wt-g{display:block;width:100%;margin-top:14px}.wt-g path{fill:none;stroke:var(--brand);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.wt-x{display:flex;justify-content:space-between;font-size:.84rem;color:var(--muted)}
+.wt-r{display:flex;gap:10px;margin-top:14px}.wt-r span{flex:1;background:var(--surface-2);border-radius:14px;padding:12px 14px;font-size:.94rem}.wt-r b{display:block;font-size:1.2rem}
+.wt-c{font-size:2.9rem;font-weight:700;letter-spacing:.06em;text-align:center;padding:18px 0 6px;font-variant-numeric:tabular-nums}
 </style>
 <style id="dynamic-css"></style>
 </head>
@@ -940,6 +944,7 @@ body.night .ss-sos{display:flex;position:relative;width:auto;margin:0 6vw calc(5
       <button onclick="Guide.open()"><i class="fa-solid fa-kit-medical"></i>คู่มือฉุกเฉิน</button>
       <button onclick="Care.openEmg()"><i class="fa-solid fa-link"></i>ลิงก์ฉุกเฉิน</button>
       <button onclick="Care.openCare()"><i class="fa-solid fa-sliders"></i>ตั้งค่าดูแล</button>
+      <button onclick="Watch.open()"><i class="fa-solid fa-stopwatch"></i>นาฬิกา</button>
       <button onclick="Pay.open()"><i class="fa-solid fa-qrcode"></i>ต่ออายุ</button>
     </div></section>
 
@@ -1196,6 +1201,12 @@ body.night .ss-sos{display:flex;position:relative;width:auto;margin:0 6vw calc(5
 <!-- หน้าข้อมูลฉุกเฉินจากลิงก์ชั่วคราว -->
 <section id="app-emg" class="app"><main class="emg" id="emg-b"></main></section>
 
+
+<div class="sheet" id="f-watch"><div class="sheet-panel"><div class="grab"></div>
+  <div class="sheet-title"><i class="fa-solid fa-stopwatch txt-brand"></i> นาฬิกา</div>
+  <div id="f-wt-b"></div>
+  <button class="btn btn-ghost btn-block" data-close>ปิด</button>
+</div></div>
 <!-- ===================================================================
      ADMIN CONSOLE
      =================================================================== -->
@@ -2635,9 +2646,9 @@ const Family = {
     const map = d.lat ? '<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps?q=' + (+d.lat) + ',' + (+d.lng) + '"><i class="fa-solid fa-location-dot"></i> ดูตำแหน่ง</a>' : '';
     const tel = this.profile.rescue_phone ? '<a class="btn" href="tel:' + telOf(this.profile.rescue_phone) + '"><i class="fa-solid fa-truck-medical"></i> โทรกู้ภัย</a>' : '';
     box.className = 'alert-bar red'; box.hidden = false;
-    box.innerHTML = '<i class="fa-solid fa-triangle-exclamation alert-ic"></i><div class="grow"><div class="t">' + (inact ? 'ไม่ได้ใช้หน้าจอนานกว่า ' + (+d.hours || CFG.INACTIVITY_HOURS) + ' ชั่วโมง' : esc(this.displayName() || 'ผู้สูงอายุ') + ' กดขอความช่วยเหลือ') + '</div><div>' + (today(new Date(d.ts || Date.now())) === today() ? '' : thDate(d.ts, { day: 'numeric', month: 'short' }) + ' ') + thTime(d.ts || Date.now()) + ' น.' + (+d.acc ? ' ตำแหน่งคลาดเคลื่อนราว ' + Math.round(+d.acc) + ' เมตร' : '') + (d.b != null ? ' แบตเตอรี่ ' + (+d.b) + '%' : '') + (Care.duty() ? '<br>เวรวันนี้: <b>' + esc(Care.duty()) + '</b>' : '') + '</div></div><div class="row-wrap"><button class="btn solid" onclick="Family.ackSOS()"><i class="fa-solid fa-check"></i> รับทราบ กำลังไป</button><button class="btn" onclick="Call.start(true)"><i class="fa-solid fa-video"></i> วิดีโอคอล</button>' + tel + map + '</div>';
+    box.innerHTML = '<i class="fa-solid fa-triangle-exclamation alert-ic"></i><div class="grow"><div class="t">' + (inact ? 'ไม่ได้ใช้หน้าจอนานกว่า ' + (+d.hours || CFG.INACTIVITY_HOURS) + ' ชั่วโมง' : esc(this.displayName() || 'ผู้สูงอายุ') + ' กดขอความช่วยเหลือ' + (d.src === 'watch' ? 'จากนาฬิกา' : '')) + '</div><div>' + (today(new Date(d.ts || Date.now())) === today() ? '' : thDate(d.ts, { day: 'numeric', month: 'short' }) + ' ') + thTime(d.ts || Date.now()) + ' น.' + (+d.acc ? ' ตำแหน่งคลาดเคลื่อนราว ' + Math.round(+d.acc) + ' เมตร' : '') + (d.b != null ? (d.src === 'watch' ? ' แบตนาฬิกา ' : ' แบตเตอรี่ ') + (+d.b) + '%' : '') + (+d.hr ? ' ชีพจร ' + (+d.hr) : '') + (Care.duty() ? '<br>เวรวันนี้: <b>' + esc(Care.duty()) + '</b>' : '') + '</div></div><div class="row-wrap"><button class="btn solid" onclick="Family.ackSOS()"><i class="fa-solid fa-check"></i> รับทราบ กำลังไป</button><button class="btn" onclick="Call.start(true)"><i class="fa-solid fa-video"></i> วิดีโอคอล</button>' + tel + map + '</div>';
     if (again) return;
-    if (this.fresh(d.aid)) this.log('sos', inact ? 'ไม่ได้ใช้หน้าจอนานผิดปกติ' : 'กดปุ่ม SOS ขอความช่วยเหลือ', d.aid, d.ts);
+    if (this.fresh(d.aid)) this.log('sos', inact ? 'ไม่ได้ใช้หน้าจอนานผิดปกติ' : 'กดปุ่ม SOS ขอความช่วยเหลือ' + (d.src === 'watch' ? 'จากนาฬิกา' : ''), d.aid, d.ts);
     Beep.loop('alarm'); vibrate([400, 150, 400, 150, 400]); notify('แจ้งเตือนฉุกเฉิน', inact ? 'ไม่ได้ใช้หน้าจอนานผิดปกติ' : this.displayName() + ' กดขอความช่วยเหลือ', d.aid);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   },
@@ -3386,7 +3397,7 @@ const Accts = {
 
 const Care = {
   d: { care: {}, notes: [], docs: [], clips: [], days: [], scan: false }, air: null, doc: null, emg: null,
-  start() { this.d = store.get(Family.K('x'), this.d); Room.init(Family.me()); this.draw(); Accts.note(Family.displayName()); setInterval(() => Accts.watch(), 60000); setTimeout(() => Accts.watch(), 2500); setTimeout(() => this.loadAir(), 3000); },
+  start() { this.d = store.get(Family.K('x'), this.d); Room.init(Family.me()); Watch.start(); this.draw(); Accts.note(Family.displayName()); setInterval(() => Accts.watch(), 60000); setTimeout(() => Accts.watch(), 2500); setTimeout(() => this.loadAir(), 3000); },
   set(x) { if (!x) return; this.d = x; store.set(Family.K('x'), x); this.draw(); },
   sec(k, v) { const c = this.d.care || {}; return c[k] === undefined ? v : c[k]; },
   ping(k) { Bus.pub(Bus.t(Family.id, 'command', 'care'), { k: k }, { qos: 1 }); },
@@ -3520,6 +3531,7 @@ const Pay = {
 };
 /* แจ้งเตือนแบบใหม่ในรายการกิจกรรม */
 const X_ALERT = {
+  sos_ok: () => ['warn', 'กดจากนาฬิกาว่าไม่เป็นไรแล้ว โทรถามอีกครั้งเพื่อความแน่ใจ'],
   appoint: d => ['warn', d.text], pill_low: d => ['warn', 'ยาใกล้หมด: ' + d.text], no_checkin: d => ['warn', d.text], battery_low: d => ['warn', 'แบตหน้าจอใกล้หมด ' + (d.text || '')], sos_ack: d => ['ok', (d.text || 'ครอบครัว') + ' รับเรื่อง SOS แล้ว'],
   health_trend: d => ['warn', d.text], calendar: d => ['ok', d.text], air: d => ['warn', d.text], weekly: d => ['ok', 'สรุปสัปดาห์: ' + d.text], pay_ok: d => ['ok', 'ต่ออายุแล้ว ' + (d.text || '')], pay_no: () => ['warn', 'สลิปยังไม่ผ่านการตรวจ ติดต่อผู้ให้บริการ'], test: () => null
 };
@@ -3540,11 +3552,32 @@ Object.assign(Admin, {
   async decide(ok) { if (!(await UI.confirm(ok ? 'เห็นยอดเงินเข้าในแอปธนาคารแล้วใช่ไหม?' : 'ไม่อนุมัติสลิปนี้?', { danger: !ok, ok: ok ? 'เห็นแล้ว อนุมัติ' : 'ไม่อนุมัติ' }))) return; const r = await API.call({ action: 'payDecide', payId: this._pay, ok: ok }); if (r.status !== 'success') return UI.toast(r.message, 'bad'); UI.close('a-slip'); UI.toast(ok ? 'อนุมัติแล้ว ใช้ได้ถึง ' + r.expiry : 'แจ้งลูกค้าแล้ว', 'ok'); this.loadPay(); this.loadUsers(); }
 });
 
+
+/* ---------- นาฬิกา: จับคู่ด้วยรหัส ดูชีพจร และคอยรับ SOS ที่มาจากข้อมือ ---------- */
+const Watch = {
+  code: null,
+  start() { setInterval(() => this.poll(), 20000); setInterval(() => { if (UI.isOpen('f-watch')) this.draw(); }, 1000); },
+  open() { UI.open('f-watch'); this._h = ''; this.draw(); Family.sync(); },
+  /* SOS จากนาฬิกาไม่ผ่านช่องสัญญาณสดของหน้าจอ จึงต้องถามระบบเองตอนเปิดแอปอยู่ */
+  async poll() { const open = UI.isOpen('f-watch') && !Care.d.watch && this.code; if (document.hidden || this.busy || !(Care.d.watch || open)) return; this.busy = true; try { if (open) return await Family.sync(); const r = await API.call({ action: 'alerts' }); if (r.status === 'success') (r.alerts || []).filter(a => a.type === 'SOS' || a.type === 'sos_ok').reverse().forEach(a => Family.onAlert(a)); } finally { this.busy = false; } },
+  ago(ts) { const m = Math.max(0, Math.round((API.now() - ts) / 60000)); return m < 1 ? 'เมื่อกี้' : m < 60 ? m + ' นาทีก่อน' : m < 1440 ? Math.floor(m / 60) + ' ชั่วโมงก่อน' : thDate(ts, { day: 'numeric', month: 'short' }); },
+  state(w) { if (!w.ts) return ['b-warn', 'รอข้อมูลครั้งแรก']; if (API.now() - w.ts > 30 * 60e3) return ['b-bad', 'ขาดการติดต่อ']; if (w.wear === 0) return ['b-warn', 'ไม่ได้ใส่อยู่']; return ['b-ok', 'เชื่อมต่ออยู่']; },
+  line(l) { const now = API.now(), P = l.filter(x => now - x[0] < 864e5); if (P.length < 2) return ''; const v = P.map(x => x[1]), lo = Math.min(...v) - 5, hi = Math.max(...v) + 5, X = t => (4 + 312 * (1 - (now - t) / 864e5)).toFixed(1), Y = h => (84 - 76 * (h - lo) / (hi - lo)).toFixed(1); let d = '', prev = 0; P.forEach(x => { d += (prev && x[0] - prev < 50 * 60e3 ? 'L' : 'M') + X(x[0]) + ' ' + Y(x[1]); prev = x[0]; }); return '<svg class="wt-g" viewBox="0 0 320 90" role="img" aria-label="ชีพจร 24 ชั่วโมง ต่ำสุด ' + Math.min(...v) + ' สูงสุด ' + Math.max(...v) + '"><path d="' + d + '"/></svg><div class="wt-x"><span>24 ชม. ก่อน</span><span>ต่ำสุด ' + Math.min(...v) + ' สูงสุด ' + Math.max(...v) + '</span><span>ตอนนี้</span></div>'; },
+  draw() {
+    const w = Care.d.watch, c = this.code, live = c && c.exp > API.now(); let h;
+    if (w) { this.code = null; const s = this.state(w); h = '<div class="wt-top"><div><div class="wt-hr">' + (w.hr ? w.hr : '–') + '<small>ครั้ง/นาที</small></div><div class="small muted">' + (w.hr ? 'วัด' + this.ago(w.hrTs).replace(/^(?=\d)/, 'เมื่อ ') : 'ยังไม่มีค่าชีพจร') + '</div></div><span class="badge ' + s[0] + '">' + s[1] + '</span></div>' + this.line(w.hrs || []) + '<div class="wt-r"><span>ก้าววันนี้ <b>' + (w.steps || 0).toLocaleString() + '</b></span><span>แบตนาฬิกา <b>' + (w.b ? w.b + '%' : '–') + '</b></span></div>' + (s[0] === 'b-bad' ? '<div class="note bad mt"><i class="fa-solid fa-triangle-exclamation"></i><span>ตอนนี้กด SOS จากนาฬิกาอาจส่งไม่ออก ให้มือถืออยู่ใกล้นาฬิกา เปิดแอป Zepp และต่ออินเทอร์เน็ต</span></div>' : '') + '<p class="small muted mt">ค่าจากนาฬิกาใช้ดูแนวโน้มเท่านั้น ไม่ใช่เครื่องมือแพทย์</p><button class="btn btn-outline-bad btn-block mt" onclick="Watch.off()">ยกเลิกการจับคู่</button>'; }
+    else if (live) { const m = Math.max(0, Math.round((c.exp - API.now()) / 1000)); h = '<p>ในมือถือที่ต่อกับนาฬิกา เปิดแอป Zepp ไปที่แอป FamilyCare ของนาฬิกา แล้วใส่รหัสนี้</p><div class="wt-c">' + c.code.slice(0, 4) + ' ' + c.code.slice(4) + '</div><p class="small muted center">ใช้ได้ครั้งเดียว เหลือเวลา ' + Math.floor(m / 60) + ':' + pad(m % 60) + '</p>'; }
+    else h = '<p>กด SOS จากข้อมือได้ และเห็นชีพจรในแอปนี้ ใช้กับนาฬิกา Amazfit ที่ลงแอป FamilyCare แล้ว</p><div class="note warn mt"><i class="fa-solid fa-mobile-screen"></i><span>ต้องมีมือถือที่ลงแอป Zepp อยู่ใกล้นาฬิกาและต่ออินเทอร์เน็ต ไม่อย่างนั้น SOS จะส่งไม่ออก</span></div><button class="btn btn-primary btn-block btn-lg mt" id="f-wt-go" onclick="Watch.make()">สร้างรหัส</button>';
+    if (h !== this._h && !this.mk) { this._h = h; $('#f-wt-b').innerHTML = h; }
+  },
+  async make() { this.mk = true; UI.busy($('#f-wt-go'), true, 'กำลังสร้างรหัส'); const r = await API.call({ action: 'watchCode' }); this.mk = false; this._h = ''; if (r.status === 'success') this.code = { code: r.code, exp: r.exp }; else UI.toast(r.message || 'สร้างรหัสไม่สำเร็จ', 'bad'); this.draw(); },
+  async off() { if (!await UI.confirm('นาฬิกาเรือนนี้จะส่ง SOS และชีพจรไม่ได้อีก จนกว่าจะจับคู่ใหม่', { title: 'ยกเลิกการจับคู่นาฬิกา', ok: 'ยกเลิกการจับคู่', danger: true })) return; const r = await API.call({ action: 'watchOff' }); if (r.status !== 'success') return UI.toast(r.message, 'bad'); Care.d.watch = null; this._h = ''; this.draw(); UI.toast('ยกเลิกแล้ว', 'ok'); }
+};
 /* =====================================================================
    APP BOOT
    ===================================================================== */
 const Update = {
-  V: 'fc-v3.3.0', busy() { return !!(Call.pc || Room.on || Elder.sos || Elder.sosTimer || Family.sosData || UI.anyOpen()); },
+  V: 'fc-v3.4.0', busy() { return !!(Call.pc || Room.on || Elder.sos || Elder.sosTimer || Family.sosData || UI.anyOpen()); },
   async check() {
     if (!navigator.onLine || this.found) return; let m; try { m = /const V = '([^']+)'/.exec(await (await fetch('sw.js', { cache: 'no-store' })).text()); } catch (e) { return; } if (!m || m[1] === this.V) return; this.found = true;
     const b = document.createElement('button'); b.className = 'upd'; b.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i> มีรุ่นใหม่ แตะเพื่ออัปเดต'; b.onclick = () => { if (this.busy()) return UI.toast('รอจบสายหรือเหตุฉุกเฉินก่อน', 'warn'); location.reload(); }; document.body.appendChild(b);
