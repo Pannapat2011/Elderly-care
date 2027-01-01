@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.dulae.twa",
+      "sha256_cert_fingerprints": [
+        "FE:07:FC:17:E6:A7:D2:84:29:3B:74:08:67:3C:3C:A2:0D:9E:96:4C:77:24:E8:3A:3E:1F:6C:9D:AB:5A:1A:B5"
+      ]
+    }
+  }
+]
