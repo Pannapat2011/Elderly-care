@@ -22,6 +22,9 @@ object Alarms {
   fun at(time: String, plusDays: Int = 0): Long { val x = Calendar.getInstance(); x.set(Calendar.HOUR_OF_DAY, time.substring(0, 2).toInt()); x.set(Calendar.MINUTE, time.substring(3, 5).toInt()); x.set(Calendar.SECOND, 0); x.set(Calendar.MILLISECOND, 0); x.add(Calendar.DAY_OF_YEAR, plusDays); return x.timeInMillis }
   private fun code(k: String) = 100 + "mneb".indexOf(k.ifEmpty { "x" })
   private fun pi(c: Context, k: String, round: Int): PendingIntent = PendingIntent.getBroadcast(c, code(k) + if (round == 0) 0 else 50, Intent(c, AlarmReceiver::class.java).setAction(if (round == 0) "slot" else "again").putExtra("k", k).putExtra("round", round), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+  /* นาฬิกาสำรองของแต่ละมื้อ: ช้ากว่าตัวหลัก 1 นาที ดังเฉพาะเมื่อตัวหลักไม่ได้ทำงาน */
+  private fun spare(c: Context, k: String) = PendingIntent.getBroadcast(c, code(k) + 70, Intent(c, AlarmReceiver::class.java).setAction("spare").putExtra("k", k), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+  private fun setSpare(c: Context, t: Long, k: String) { val am = c.getSystemService(AlarmManager::class.java); try { if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t + 60000L, spare(c, k)) else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t + 60000L, spare(c, k)) } catch (e: SecurityException) {} }
   private fun set(c: Context, t: Long, p: PendingIntent) {
     val am = c.getSystemService(AlarmManager::class.java); val show = PendingIntent.getActivity(c, 1, Intent(c, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
     try { if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) am.setAlarmClock(AlarmManager.AlarmClockInfo(t, show), p) else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, p) } catch (e: SecurityException) { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, p) }
@@ -32,17 +35,17 @@ object Alarms {
   fun schedule(c: Context) {
     val due = ArrayList<String>()
     val am = c.getSystemService(AlarmManager::class.java); val now = System.currentTimeMillis(); val on = slots(c).associateBy { it.k }
-    listOf("m", "n", "e", "b").forEach { k -> val s = on[k]; if (s == null) { am.cancel(pi(c, k, 0)); am.cancel(pi(c, k, 1)); return@forEach }; if (s.left.isEmpty()) am.cancel(pi(c, k, 1)); val t = at(s.time); val wait = t > now && s.left.isNotEmpty(); set(c, if (wait) t else at(s.time, 1), pi(c, k, 0))
+    listOf("m", "n", "e", "b").forEach { k -> val s = on[k]; if (s == null) { am.cancel(pi(c, k, 0)); am.cancel(pi(c, k, 1)); am.cancel(spare(c, k)); return@forEach }; if (s.left.isEmpty()) am.cancel(pi(c, k, 1)); val t = at(s.time); val wait = t > now && s.left.isNotEmpty(); val nx = if (wait) t else at(s.time, 1); set(c, nx, pi(c, k, 0)); if (wait || s.left.isEmpty() || rang(c, s) || now - t > 120000L) setSpare(c, nx, k)   // มื้อที่เพิ่งถึงเวลาและยังไม่ได้ปลุก ห้ามเลื่อนตัวสำรองหนี
       // เลยเวลามาไม่ถึง 1 ชั่วโมงแต่ยังไม่เคยปลุก เช่น เครื่องเพิ่งเปิด นาฬิกาถูกปรับ หรือจัดตารางใหม่ตรงเวลาพอดี: ปลุกเลย อย่าข้ามไปพรุ่งนี้
       if (!wait && s.left.isNotEmpty() && now - t < 60 * 60000L && !rang(c, s)) due.add(k); log("set $k ${s.time} " + if (wait) "today" else "tomorrow") }
     val mid = PendingIntent.getBroadcast(c, 90, Intent(c, AlarmReceiver::class.java).setAction("midnight"), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     if (isElder(c)) am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at("00:00", 1) + 20000, mid) else am.cancel(mid)
-    due.forEach { log("late $it"); fire(c, it, 0) }
+    due.forEach { fire(c, it, 0, "late") }
   }
-  fun fire(c: Context, k: String, round: Int) {
+  fun fire(c: Context, k: String, round: Int, by: String = "main") {
     val s = slots(c).find { it.k == k }; if (s == null) { log("fire $k: no slot, elder=${isElder(c)}"); return }
-    if (round == 0) { if (rang(c, s)) { log("fire $k: already"); return }; if (s.left.isNotEmpty() && System.currentTimeMillis() >= at(s.time)) c.fc().edit().putString("rang_$k", rangKey(s)).commit() }
-    schedule(c); log("fire $k round=$round left=${s.left.size} front=${MainActivity.front}"); if (s.left.isEmpty()) return
+    if (round == 0) { if (rang(c, s)) { log("fire $k: already ($by)"); return }; if (s.left.isNotEmpty() && System.currentTimeMillis() >= at(s.time)) c.fc().edit().putString("rang_$k", rangKey(s)).commit() }
+    schedule(c); log("fire $k by=$by round=$round left=${s.left.size} front=${MainActivity.front}"); if (s.left.isEmpty()) return
     if (round < GAP.size) set(c, System.currentTimeMillis() + GAP[round] * 60000L, pi(c, k, round + 1))
     Widgets.elder(c); if (MainActivity.front) return             // แอปเปิดอยู่และหน้าเว็บพร้อม หน้าเว็บเตือนเอง ถ้าเว็บโหลดไม่ขึ้นให้ปลุกตามปกติ
     ring(c, s)
@@ -66,7 +69,7 @@ object Alarms {
 class AlarmReceiver : BroadcastReceiver() {
   override fun onReceive(c: Context, i: Intent) {
     val k = i.getStringExtra("k") ?: ""
-    when (i.action) { "slot" -> Alarms.fire(c, k, 0); "again" -> Alarms.fire(c, k, i.getIntExtra("round", 3)); "later" -> Alarms.later(c, k); "midnight" -> { Alarms.schedule(c); Widgets.elder(c) } }
+    when (i.action) { "slot" -> Alarms.fire(c, k, 0); "spare" -> Alarms.fire(c, k, 0, "spare"); "again" -> Alarms.fire(c, k, i.getIntExtra("round", 3)); "later" -> Alarms.later(c, k); "midnight" -> { Alarms.schedule(c); Widgets.elder(c) } }
   }
 }
 class BootReceiver : BroadcastReceiver() { override fun onReceive(c: Context, i: Intent) { if (i.action in setOf(Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED)) { Alarms.schedule(c); Widgets.all(c) } } }
