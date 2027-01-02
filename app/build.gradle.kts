@@ -1,8 +1,8 @@
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
 android {
   namespace = "app.familycare.dulae"; compileSdk = 35; buildToolsVersion = "35.0.0"
-  defaultConfig { applicationId = "app.familycare.dulae"; minSdk = 26; targetSdk = 35; versionCode = 10; versionName = "5.0.0"; resourceConfigurations += listOf("th", "en") }
-  buildTypes { release { isMinifyEnabled = true; isShrinkResources = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "rules.pro") } }
+  defaultConfig { applicationId = "app.familycare.dulae"; minSdk = 26; targetSdk = 35; versionCode = 11; versionName = "5.1.0"; resourceConfigurations += listOf("th", "en") }
+  buildTypes { debug { buildConfigField("String", "GRAB_PKG", "\"app.familycare.dulae\"") }; release { buildConfigField("String", "GRAB_PKG", "\"com.grabtaxi.passenger\""); isMinifyEnabled = true; isShrinkResources = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "rules.pro") } }
   buildFeatures { buildConfig = true }
   compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
   kotlinOptions { jvmTarget = "17" }

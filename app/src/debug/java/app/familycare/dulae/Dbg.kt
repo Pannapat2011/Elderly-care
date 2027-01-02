@@ -24,3 +24,5 @@ class DbgReceiver : BroadcastReceiver() {
     "mode" -> c.fc().edit().putString("mode", i.getStringExtra("t") ?: "").commit().also { Widgets.all(c) }
   } }
 }
+/* ตัวรับแทนแอป Grab ตอนทดสอบ: แสดงลิงก์ที่ได้รับ */
+class DbgGrab : Activity() { override fun onCreate(b: Bundle?) { super.onCreate(b); android.util.Log.i("fcgrab", intent.dataString ?: ""); setContentView(TextView(this).apply { textSize = 22f; setPadding(60, 300, 60, 60); text = "ตัวทดสอบแทน Grab\n\n" + (intent.dataString ?: "").replace("&", "\n&") }) } }

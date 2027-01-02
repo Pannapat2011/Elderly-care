@@ -98,9 +98,18 @@ class MainActivity : Activity() {
       "fsi" -> { if (Build.VERSION.SDK_INT >= 34) try { startActivity(Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:$packageName"))) } catch (e: Exception) {}; ok() }
       "save" -> save(a) { u -> ok(JSONObject().put("ok", u != null)) }
       "share" -> { startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, a.optString("t")), null)); ok() }
+      "ride" -> ok(JSONObject().put("ok", ride(a.optString("q"))))
+      "store" -> ok(JSONObject().put("ok", try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=com.grabtaxi.passenger"))); true } catch (e: Exception) { false }))
       "testAlarm" -> { val s = Alarms.slots(this).firstOrNull(); if (s != null) Alarms.ring(this, s); ok(JSONObject().put("ok", s != null)) }
       else -> ok(JSONObject().put("error", "unknown"))
     }
+  }
+  /* เปิดแอป Grab พร้อมจุดรับส่ง ส่งได้เฉพาะตัวเลขพิกัด และเปิดได้เฉพาะแอป Grab */
+  private fun ride(q: String): Boolean {
+    val p = BuildConfig.GRAB_PKG; val u = Uri.parse("grab://open?$q"); val b = Uri.Builder().scheme("grab").authority("open").appendQueryParameter("screenType", "BOOKING")
+    listOf("pickUpLatitude", "pickUpLongitude", "dropOffLatitude", "dropOffLongitude").forEach { k -> u.getQueryParameter(k)?.toDoubleOrNull()?.takeIf { it in -180.0..180.0 }?.let { b.appendQueryParameter(k, String.format(Locale.US, "%.6f", it)) } }
+    try { startActivity(Intent(Intent.ACTION_VIEW, b.build()).setPackage(p).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); return true } catch (e: Exception) {}
+    return try { startActivity(packageManager.getLaunchIntentForPackage(p)!!); true } catch (e: Exception) { false }
   }
   private fun info(): JSONObject { val s = OneSignal.User.pushSubscription; val nm = getSystemService(NotificationManager::class.java); return JSONObject().put("v", BuildConfig.VERSION_CODE).put("push", s.id).put("on", s.optedIn && nm.areNotificationsEnabled()).put("fsi", Build.VERSION.SDK_INT < 34 || nm.canUseFullScreenIntent()).put("exact", Build.VERSION.SDK_INT < 31 || getSystemService(AlarmManager::class.java).canScheduleExactAlarms()).put("widget", getSystemService(AppWidgetManager::class.java).isRequestPinAppWidgetSupported) }
 
