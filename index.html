@@ -781,6 +781,55 @@ body:not([data-theme=dark]){--ok:#1A6E3C}
 .y-rt i{font-size:4rem;color:var(--brand)}.y-rt h2{margin:12px 0 6px;font-size:1.9rem;overflow-wrap:anywhere}
 .y-rs{margin:0;padding:0;list-style:none;counter-reset:a;display:grid;gap:14px;font-size:1.3rem;line-height:1.5}.y-rs li{counter-increment:a;position:relative;padding-left:52px;min-height:38px}.y-rs li::before{content:counter(a);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;display:grid;place-items:center}.y-rs small{display:block;font-size:1.05rem;color:var(--ink-2,inherit)}
 button.y-pr{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+/* ---------- ปฐมนิเทศ ---------- */
+.tour{--n:1;--r:0;position:fixed;inset:0;z-index:940;display:flex;flex-direction:column;overflow:hidden auto;background:#33432B;opacity:0;transition:opacity .5s var(--ease)}
+.tour.in{opacity:1}.tour.out{opacity:0;pointer-events:none;transition-duration:.4s}body.touring{overflow:hidden}
+.tour::before{content:'';position:absolute;inset:0;background:#CFB283;opacity:calc(1 - var(--n));transition:opacity 1.6s ease}
+.t-room{position:relative;flex:1 1 auto;min-height:38vh;overflow:hidden}
+.t-sc{position:absolute;left:50%;bottom:0;height:100%;min-width:100%;aspect-ratio:900/820;transform:translateX(-50%)}
+.tour .scene{position:absolute;left:0;right:0;bottom:0;width:100%;margin:0;overflow:visible;background:none!important}.tour .scene::after{background-image:url(img/home-p-d.webp)!important}
+.t-nt{position:absolute;inset:0;z-index:2;background:url(img/home-p-n.webp) center bottom/100% auto no-repeat;opacity:var(--n);transition:opacity 1.6s ease;pointer-events:none}
+.tour .pic{filter:brightness(calc(.34 + .66*var(--r)));transition:filter 1.6s ease}.tour .scene::after,.t-nt{-webkit-mask-image:linear-gradient(transparent,#000 15%);mask-image:linear-gradient(transparent,#000 15%)}
+/* ลำแสงหน้าต่างเลื่อนเข้ามาตามความคืบหน้า */
+.t-ray{position:absolute;inset:-20% -40%;z-index:3;pointer-events:none;background:linear-gradient(105deg,transparent 34%,rgba(255,226,160,.5) 42%,rgba(255,236,190,.16) 49%,rgba(255,226,160,.42) 55%,transparent 66%);opacity:calc(var(--r)*.75);transform:translateX(calc(-46% + 46%*var(--r)));transition:transform 2s var(--ease),opacity 1.6s ease}
+.t-ob{--s:min(76vw,38vh,360px);position:absolute;z-index:4;left:50%;bottom:20px;width:var(--s);aspect-ratio:1;margin-left:calc(var(--s)/-2);opacity:0;pointer-events:none}
+.t-ob.show{opacity:1;animation:t-set .75s cubic-bezier(.16,1,.3,1)}
+@keyframes t-set{from{opacity:0;transform:translateY(-64px) scale(.9)}40%{opacity:1}to{transform:none}}
+.t-du{position:absolute;inset:0;z-index:6;width:100%;height:100%;pointer-events:none}
+.t-skip{position:absolute;z-index:8;top:calc(12px + var(--safe-t));right:12px;min-height:48px;padding:0 20px;border-radius:99px;font-weight:700;font-size:1.1rem;color:#FFF9EC;background:rgba(20,30,20,.58)}.tour.end .t-skip{display:none}
+.t-card{position:relative;z-index:5;flex:0 0 auto;margin:-26px 0 0;padding:22px 20px calc(18px + var(--safe-b));background:var(--surface);color:var(--text);border-radius:30px 30px 0 0;box-shadow:0 -14px 34px -18px rgba(40,24,6,.55);text-align:center}
+.t-card .nb{display:inline-block}.t-in{outline:none;max-width:520px;margin:0 auto;display:flex;flex-direction:column;align-items:stretch;min-height:270px;animation:t-in .42s cubic-bezier(.16,1,.3,1)}
+@keyframes t-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.t-card h2{font-size:clamp(1.55rem,7vw,2.1rem);line-height:1.3;margin:0 0 6px;text-wrap:balance}.t-card p{font-size:1.22rem;line-height:1.5;color:var(--text-2);margin:0;text-wrap:balance}.t-card .t-f{font-size:1.02rem;margin-top:8px}.t-f i{color:var(--brand)}
+.t-no{font-weight:700;color:var(--brand);font-size:1.05rem;margin-bottom:4px}
+.t-bt{margin-top:auto;padding-top:18px;display:grid;gap:10px}
+.t-a{position:relative;min-height:84px;border-radius:24px;font-size:1.5rem;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 16px 5px;background:linear-gradient(#17806C,#0E6657);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -6px 0 rgba(3,40,33,.34),3px 10px 16px -8px rgba(40,26,8,.5);transition:transform .12s var(--ease),box-shadow .12s}
+.t-a:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(3,40,33,.34)}.t-a:disabled{opacity:1}
+.t-a.c-dose{background:linear-gradient(#B85A12,#98440A)}.t-a.c-sos{background:linear-gradient(#DB3A2C,#B92216)}.t-a.c-wat{background:linear-gradient(#2A7FB8,#16608F)}.t-a.c-cancel{background:var(--surface-2);color:var(--text);box-shadow:inset 0 -6px 0 rgba(60,40,10,.14)}
+/* ไม่กดสักพัก ปุ่มชวนกด */
+.t-a.hint::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(246,178,60,.75);animation:t-hint 1.5s ease-out infinite}@keyframes t-hint{to{box-shadow:0 0 0 20px rgba(246,178,60,0)}}
+.t-yes{width:60px;height:60px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:1.9rem;color:#fff;background:#1E7B41;animation:t-pop .5s cubic-bezier(.16,1,.3,1)}@keyframes t-pop{from{transform:scale(.3);opacity:0}}
+.t-cd{font-size:5.4rem;font-weight:700;line-height:1;color:#B92216}body[data-theme=dark] .t-cd{color:#FF9C90}.t-cd.tick{animation:t-tick .4s cubic-bezier(.16,1,.3,1)}@keyframes t-tick{from{transform:scale(1.35);opacity:.4}}
+@media(max-height:700px) and (max-width:599px){.t-room{min-height:36vh}.t-in{min-height:232px}.t-a{min-height:70px}.t-card{padding-top:16px}.t-card p{font-size:1.1rem}.t-bt{padding-top:12px}}
+@media(min-width:600px){.tour .scene{aspect-ratio:1400/720;--x:48.9%;--y:19.1%;--w:42.5%;--h:55.2%}.tour .scene::after{background-image:url(img/home-m-d.webp)!important}.t-nt{background-image:url(img/home-m-n.webp)}.t-sc{aspect-ratio:1400/720;left:auto;right:0;transform:none}.t-in{min-height:330px;max-width:620px}.t-no,.t-card .t-f{font-size:1.25rem}.t-skip{font-size:1.3rem;min-height:56px;padding:0 26px}.t-card h2{font-size:2.5rem}.t-card p{font-size:1.5rem}.t-a{min-height:96px;font-size:1.8rem}.t-ob{--s:min(54vw,42vh,520px);left:36%}}
+/* แท็บเล็ตแนวนอน: ห้องเต็มจอ การ์ดอยู่ซ้าย ของอยู่กลางโต๊ะ */
+@media(min-width:900px) and (orientation:landscape){.t-room{position:absolute;inset:0;min-height:0}.t-sc{height:auto;min-width:0;width:max(100vw,calc(100vh*1400/720))}.tour .scene::after,.t-nt{-webkit-mask-image:none;mask-image:none}.t-card{position:absolute;left:clamp(20px,4vw,64px);top:50%;transform:translateY(-50%);width:min(44vw,620px);margin:0;border-radius:34px;padding:34px 34px 30px;box-shadow:0 30px 60px -24px rgba(40,24,6,.6)}.t-in{min-height:min(360px,60vh)}.t-ob{--s:min(58vh,520px);left:70%;bottom:1%}.t-skip{top:20px;right:22px}}
+/* ---------- อนิเมชั่นในแอป ---------- */
+.fx-c{position:absolute;right:2px;top:-2px;width:88px;height:88px;pointer-events:none}@media(min-width:1024px){.t4>.fx-c{width:124px;height:124px}}
+.fx-m{position:fixed;inset:0;z-index:960;pointer-events:none;display:grid;place-items:center;opacity:0;transition:opacity .25s}.fx-m.in{opacity:1}.fx-m.out{opacity:0;transition-duration:.45s}.fx-m .d{position:absolute;inset:0;width:100%;height:100%}.fx-m .o{width:min(62vw,46vh,340px);aspect-ratio:1;transform:scale(.6);transition:transform .6s cubic-bezier(.16,1,.3,1)}.fx-m.in .o{transform:none}
+#app-elder.enter .now{animation:t-in .5s cubic-bezier(.16,1,.3,1) both}#app-elder.enter .t4>img{animation:t-set .6s cubic-bezier(.16,1,.3,1) both}#app-elder.enter .t4:nth-child(2)>img{animation-delay:60ms}#app-elder.enter .t4:nth-child(n+3)>img{animation-delay:120ms}
+.cups>*{transition:background-color .35s ease}
+.f-pane{animation:t-in .28s cubic-bezier(.16,1,.3,1)}
+.now.due>img{animation:e-ring 7s ease-in-out infinite;transform-origin:50% 85%}@keyframes e-ring{0%,88%,100%{transform:none}90%,94%{transform:rotate(-7deg)}92%,96%{transform:rotate(7deg)}}
+@media(prefers-reduced-motion:reduce){.tour,.tour *{transition-duration:.3s!important}.t-ray{transform:none}.now.due>img{animation:none}}
+/* ---------- การ์ด "ตอนนี้" ให้โล่ง: เรื่องเดียว ตัวใหญ่ ปุ่มเดียวเด่น ---------- */
+.now{padding:16px 16px 18px;gap:4px 14px}.now h2{font-size:1.5rem;line-height:1.28;text-wrap:balance}.now .e-next,.now p{font-size:1.18rem;line-height:1.45}
+.now-b button{min-height:72px;font-size:1.4rem;margin-top:10px}
+.now-b>.e-dose:not([hidden])~.e-checkin{flex-basis:100%;min-height:58px;margin-top:0;font-size:1.15rem;color:var(--brand-ink,#0B4A40);background:rgba(255,255,255,.62);box-shadow:inset 0 -4px 0 rgba(60,40,10,.12)}.now-b>.e-dose:not([hidden])~.e-checkin i{color:inherit}body[data-theme=dark] .now-b>.e-dose:not([hidden])~.e-checkin{color:#FFEACB;background:rgba(0,0,0,.25)}
+.e-wrap>.e-day{margin:0;gap:8px}.e-wrap>.e-day:empty{display:none}.e-wrap>.e-day span{background:var(--surface);color:var(--text-2);box-shadow:0 2px 8px -4px rgba(74,48,16,.35)}.e-wrap>.e-day .hot{background:#F7B267;color:#3A1B02}
+@media(max-width:599px){.now{grid-template-columns:72px 1fr}.now>img{width:80px;height:80px;margin:-2px 0 -2px -4px}}
+@media(min-width:600px){.now{padding:18px 22px}.now h2{font-size:1.95rem}.now .e-next,.now p{font-size:1.35rem}}
+@media(min-width:1024px){.now-b{flex-wrap:nowrap}.now-b button{min-height:84px;font-size:1.5rem;margin:0}.now-b>.e-dose:not([hidden])~.e-checkin{flex-basis:auto;min-height:84px}}
 </style>
 <style id="dynamic-css"></style>
 </head>
@@ -804,6 +853,7 @@ button.y-pr{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer
     <button class="tile" id="e-radio-tile" onclick="Elder.toggleRadio()"><i class="fa-solid fa-radio"></i><span id="e-radio-t">ฟังวิทยุ</span></button>
     <button class="tile" onclick="Game.open()"><i class="fa-solid fa-puzzle-piece"></i>ฝึกสมอง</button>
     <button class="tile" onclick="Elder.openMedical()"><i class="fa-regular fa-id-card"></i>ประวัติของฉัน</button>
+    <button class="tile" onclick="Tour.open('elder')"><i class="fa-solid fa-circle-play"></i>วิธีใช้</button>
     <button class="tile dr" hidden onclick="Droid.pin('elder')"><i class="fa-solid fa-mobile-screen"></i>วิดเจ็ตหน้าหลัก</button>
     <button class="tile" onclick="Elder.testSystem()"><i class="fa-solid fa-volume-high"></i>ทดสอบระบบ</button>
   </div>
@@ -931,8 +981,8 @@ button.y-pr{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer
       </div>
       <button class="e-out" id="e-out" hidden onclick="Y.go('out')"></button>
       <button class="e-shout" id="e-shout-c" hidden onclick="Shout.tap()"></button>
-      <div class="e-day" id="e-day"></div>
     </section>
+    <div class="e-day" id="e-day"></div>
   <div class="note bad e-notice" id="e-relogin" hidden><i class="fa-solid fa-key"></i><div class="grow"><b>ต้องเข้าสู่ระบบใหม่</b><div>ตอนนี้ส่งข้อมูลหาลูกหลานไม่ได้ ถ้าฉุกเฉินให้โทรตามเบอร์ด้านล่าง</div></div><button class="btn btn-primary" onclick="App.logout()">เข้าสู่ระบบ</button></div>
   <button class="note warn e-notice" id="e-npush" hidden style="width:calc(100% - 32px);text-align:left" onclick="Elder.pushOn()"><i class="fa-solid fa-bell"></i><div class="grow"><b>แตะตรงนี้ ให้เตือนยาแม้ปิดแอป</b></div></button>
   <button class="note warn e-notice" id="e-sound" hidden style="width:calc(100% - 32px);text-align:left"><i class="fa-solid fa-volume-xmark"></i><div class="grow"><b>แตะตรงนี้เพื่อเปิดเสียงเตือน</b></div></button>
@@ -1249,7 +1299,7 @@ button.y-pr{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer
 
       <section class="card tl hea" data-hub="1"><h2>ความปลอดภัย</h2><div class="tools"></div></section>
 
-      <section class="card tl mor" data-hub="5"><h2>บัญชีและแอป</h2><div class="tools"><button class="own" onclick="Pay.open()"><i class="fa-solid fa-credit-card"></i>ต่ออายุ</button><button class="nov" onclick="Family.openTicket()"><i class="fa-solid fa-headset"></i>แจ้งปัญหา</button><button class="dr" hidden onclick="Droid.pin('family')"><i class="fa-solid fa-mobile-screen"></i>วิดเจ็ตหน้าหลัก</button><button onclick="Theme.toggle()"><i class="fa-solid fa-circle-half-stroke"></i>สว่างหรือมืด</button><button onclick="App.logout()"><i class="fa-solid fa-right-from-bracket"></i>ออกจากระบบ</button></div></section>
+      <section class="card tl mor" data-hub="5"><h2>บัญชีและแอป</h2><div class="tools"><button class="own" onclick="Pay.open()"><i class="fa-solid fa-credit-card"></i>ต่ออายุ</button><button class="nov" onclick="Family.openTicket()"><i class="fa-solid fa-headset"></i>แจ้งปัญหา</button><button onclick="Tour.open('family')"><i class="fa-solid fa-circle-play"></i>วิธีใช้</button><button class="dr" hidden onclick="Droid.pin('family')"><i class="fa-solid fa-mobile-screen"></i>วิดเจ็ตหน้าหลัก</button><button onclick="Theme.toggle()"><i class="fa-solid fa-circle-half-stroke"></i>สว่างหรือมืด</button><button onclick="App.logout()"><i class="fa-solid fa-right-from-bracket"></i>ออกจากระบบ</button></div></section>
 
       <div class="f-grid" style="grid-template-columns:minmax(0,1fr)"><section class="card">
           <div class="card-h"><h2 class="card-t"><i class="fa-solid fa-user-doctor"></i> ประวัติส่วนตัว & กู้ภัย</h2></div>
@@ -4304,7 +4354,7 @@ Object.assign(Elder, {
   nowDraw() {
     const ck = !$('#e-checkin').hidden, cur = currentSlot(), due = cur ? this.pills.filter(p => p.slots.indexOf(cur) !== -1 && p.done.indexOf(cur) === -1) : [], st = pillStats(this.pills), ap = this.appoints.filter(a => a && a.date === today() && (!a.time || a.time >= hhmm()))[0], t = this.nextText(), n = $('#e-next');
     let h, im, sub = t && !t.cls ? t.html : '';
-    if (due.length) { h = 'ถึงเวลายามื้อ' + slotLabel(cur) + ' ' + due.length + ' รายการ'; im = 'pill'; sub = esc(due.map(p => p.name).join(', ')); }
+    if (due.length) { h = 'กินยา' + (cur === 'b' ? '' : 'มื้อ') + slotLabel(cur); im = 'pill'; sub = esc(due.slice(0, 2).map(p => p.name).join(', ')) + (due.length > 2 ? ' และอีก ' + (due.length - 2) + ' ตัว' : ''); }
     else if (ck) { h = 'ตื่นแล้วบอกลูกหลานหน่อยนะคะ'; im = 'sun'; }
     else if (ap) { h = 'วันนี้มีนัดหมอ ' + esc(ap.time || ''); im = 'heart'; sub = esc(ap.text) + (sub ? '<br>' + sub : ''); }
     else if (st.total && st.done >= st.total) { h = 'วันนี้กินยาครบแล้ว เก่งมากค่ะ'; im = 'ok'; }
@@ -4523,10 +4573,133 @@ VIEW.places = { t: 'เรียกรถ Grab', ic: 'fa-taxi', r: null, c: null
   async tog(b) { b.disabled = true; const c = Object.assign({}, Y.care('feat', {})); c.ride = !c.ride; if (!c.ride) delete c.ride; const ok = await Y.care1('feat', c); b.disabled = false; if (ok && Y.top() === 'places') Y.draw(); } };
 
 /* =====================================================================
+   v5.2 ปฐมนิเทศ: ห้องมืดค่อย ๆ สว่างเป็นเช้า ทีละเรื่องที่ลองทำได้
+   ทุกอย่างในนี้เป็นการซ้อม ไม่ส่งหาใคร และ SOS ยา หรือสายเรียกเข้าของจริงแทรกได้เสมอ
+   ===================================================================== */
+const Calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ภาพ 3D หลายเฟรมในไฟล์เดียว เรียงเป็นตาราง 4 คอลัมน์ */
+const Sprite = {
+  N: { water: 14, phone: 13, pill: 13, ok: 16, sos: 6, mob: 11 }, im: {},
+  load(k) { return this.im[k] || (this.im[k] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => { delete this.im[k]; r(null); }; i.src = 'img/an-' + k + '.webp'; })); },
+  draw(cv, im, n) { const s = im.naturalWidth / 4, c = cv.getContext('2d'); if (cv.width !== s) cv.width = cv.height = s; c.clearRect(0, 0, s, s); c.drawImage(im, (n % 4) * s, Math.floor(n / 4) * s, s, s, 0, 0, s, s); cv._n = n; },
+  /* เล่นเฟรม a ถึง b: จบเมื่อเล่นครบ หรือเมื่อมีคำสั่งใหม่มาแทน */
+  async play(cv, k, a, b, o) {
+    o = o || {}; const id = cv._id = (cv._id || 0) + 1, im = await this.load(k); if (!im || cv._id !== id) return false; if (Calm() && !o.keep) { this.draw(cv, im, o.loop ? a : b); return true; }
+    const d = b >= a ? 1 : -1, n = Math.abs(b - a) + 1, ms = 1000 / (o.fps || 14); return new Promise(r => { let t0 = 0, last = -1; const f = t => { if (cv._id !== id || !cv.isConnected) return r(false); if (!t0) t0 = t; let i = Math.floor((t - t0) / ms); const end = i >= n * (o.loop || 1); i = end ? (o.loop ? 0 : n - 1) : i % n; if (i !== last) { last = i; this.draw(cv, im, a + d * i); } if (end) return r(true); requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  }
+};
+/* ละอองในแสง และกลีบทองตอนทำสำเร็จ วาดเฉพาะตอนที่มีของให้เห็น */
+class Dust {
+  constructor(cv) { this.c = cv; this.g = cv.getContext('2d'); this.p = []; this.amb = 0; this.on = false; this.size(); }
+  size() { const d = Math.min(1.5, devicePixelRatio || 1), r = this.c.getBoundingClientRect(); this.w = r.width; this.h = r.height; this.c.width = r.width * d; this.c.height = r.height * d; this.g.setTransform(d, 0, 0, d, 0, 0); }
+  run() { if (this.on || Calm()) return; this.on = true; let t0 = performance.now(); const f = t => { const dt = Math.min(.05, (t - t0) / 1000); t0 = t; if (!this.c.isConnected || document.hidden && !this.p.length) { this.on = false; return; } this.step(dt); if (!this.p.length && !this.amb) { this.g.clearRect(0, 0, this.w, this.h); this.on = false; return; } requestAnimationFrame(f); }; requestAnimationFrame(f); }
+  air(n) { this.amb = n; this.run(); }
+  burst(x, y, n, wide) { if (Calm()) return; const C = ['#F6C453', '#FFE3A1', '#E9A23B', '#FFF6DD', '#F2B9A5']; for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * (wide || 2.6), v = 180 + Math.random() * 340; this.p.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 3 + Math.random() * 5, a: Math.random() * 6.3, s: (Math.random() - .5) * 9, l: 1.5 + Math.random() * 1.3, t: 0, c: C[i % 5], k: 1 }); } this.run(); }
+  rain(n) { if (Calm()) return; const C = ['#F6C453', '#FFE3A1', '#F2B9A5', '#FFF6DD', '#BFE6D9']; for (let i = 0; i < n; i++) this.p.push({ x: Math.random() * this.w, y: -20 - Math.random() * this.h * .7, vx: -12 + Math.random() * 24, vy: 70 + Math.random() * 70, r: 4 + Math.random() * 6, a: Math.random() * 6.3, s: (Math.random() - .5) * 4, l: 9, t: 0, c: C[i % 5], k: 2 }); this.run(); }
+  step(dt) {
+    const g = this.g; g.clearRect(0, 0, this.w, this.h); let m = 0; for (const q of this.p) if (!q.k) m++; while (m++ < this.amb) this.p.push({ x: Math.random() * this.w, y: Math.random() * this.h * .8, vx: 4 + Math.random() * 9, vy: -3 - Math.random() * 7, r: .8 + Math.random() * 1.7, l: 5 + Math.random() * 6, t: 0, k: 0 });
+    this.p = this.p.filter(q => (q.t += dt) < q.l && q.y < this.h + 30);
+    for (const q of this.p) { if (q.k === 1) { q.vy += 520 * dt; q.vx *= 1 - .9 * dt; } if (q.k === 2) q.x += Math.sin(q.t * 2 + q.a) * 22 * dt; q.x += q.vx * dt; q.y += q.vy * dt; const f = q.t / q.l; if (!q.k) { g.globalAlpha = Math.sin(f * Math.PI) * .6; g.fillStyle = '#FFF1CF'; g.beginPath(); g.arc(q.x, q.y, q.r, 0, 6.3); g.fill(); } else { q.a += q.s * dt; g.globalAlpha = f > .7 ? (1 - f) / .3 : 1; g.fillStyle = q.c; g.save(); g.translate(q.x, q.y); g.rotate(q.a); g.scale(1, Math.abs(Math.cos(q.a * 1.7)) * .8 + .2); g.beginPath(); g.ellipse(0, 0, q.r, q.r * .62, 0, 0, 6.3); g.fill(); g.restore(); } } g.globalAlpha = 1;
+  }
+}
+const Chime = { up() { [523, 659, 784].forEach((f, i) => setTimeout(() => Beep.tone(f, .7, .09), i * 110)); }, end() { [523, 659, 784, 1047, 1319].forEach((f, i) => setTimeout(() => Beep.tone(f, 1.1, .09), i * 150)); } };
+
+const Tour = {
+  m: null, i: 0, st: '',
+  key: m => 'fc:tour:' + m,
+  nm() { const n = (this.m === 'elder' ? $('#e-name').textContent : Family.displayName()) || ''; return n && '<span class="nb">' + esc(n) + '</span>'; },
+  /* n = ความสว่างของห้อง 0 คือกลางคืน 1 คือเช้า */
+  steps() {
+    const nat = !!Droid.n, own = Y.role === 'owner' && Y.caps && Y.caps.setup;
+    return this.m === 'elder' ? [
+      { n: 0, h: 'สวัสดีค่ะ' + (this.nm() ? '<br>' + this.nm() : ''), p: 'มาลองใช้หน้าจอนี้ด้วยกัน 4 อย่าง ราว 2 นาที', f: 'ที่กดในนี้เป็นการซ้อม ไม่ส่งหาใคร', b: 'เริ่มเลย', say: 'สวัสดีค่ะ มาลองใช้หน้าจอนี้ด้วยกันนะคะ กดเริ่มเลยค่ะ' },
+      { n: .25, k: 'pill', h: 'ถึงเวลายา จอจะเรียก', p: 'กินแล้ว กดปุ่มนี้', c: 'c-dose', a: '<i class="fa-solid fa-capsules"></i> กินยาแล้ว', ok: ['ถูกต้องค่ะ', 'ลูกหลานจะเห็นว่ากินยาแล้ว'], say: 'พอถึงเวลายา จอจะเรียกค่ะ กินแล้ว ลองกดปุ่มสีน้ำตาลดูนะคะ' },
+      { n: .5, k: 'phone', h: 'คิดถึงลูกหลาน', p: 'กดปุ่มนี้ แล้วรอโทรกลับ', c: 'c-call', a: '<i class="fa-solid fa-phone"></i> ขอให้โทรหา', ok: ['เก่งมากค่ะ', 'มือถือลูกหลานจะเด้งบอกว่าอยากคุย'], say: 'ถ้าคิดถึงลูกหลาน ลองกดปุ่มสีเขียว ขอให้โทรหาค่ะ' },
+      { n: .72, k: 'water', h: 'ดื่มน้ำแล้ว กดบอก', p: 'กด 1 ครั้ง ต่อน้ำ 1 แก้ว', c: 'c-wat', a: '<i class="fa-solid fa-glass-water"></i> ดื่มน้ำแล้ว', ok: ['สดชื่นค่ะ', 'จอจะนับให้ว่าวันนี้ดื่มกี่แก้ว'], say: 'ดื่มน้ำแล้ว ลองกดปุ่มสีฟ้าค่ะ' },
+      { n: .86, k: 'sos', h: 'ล้ม เจ็บ หรือตกใจ', p: 'กดปุ่มแดงได้เลย ไม่ต้องเกรงใจ', c: 'c-sos', a: '<i class="fa-solid fa-hand-holding-medical"></i> ขอความช่วยเหลือด่วน', say: 'ถ้าล้ม เจ็บ หรือตกใจ กดปุ่มแดงค่ะ ลองกดดูได้ รอบนี้เป็นการซ้อม' },
+      { n: 1, end: 1, h: 'พร้อมใช้แล้วค่ะ', p: 'อยากดูอีกครั้ง กด “อื่น\u00a0ๆ” แล้วเลือก “วิธีใช้”', b: 'เริ่มใช้งาน', say: 'พร้อมใช้แล้วค่ะ เก่งมากเลยนะคะ' }
+    ] : [
+      { n: 0, h: 'ดูแล' + (this.nm() || 'คนที่บ้าน') + 'ได้จากทุกที่', p: 'มาดู ' + (nat ? 4 : 3) + ' อย่างที่ใช้บ่อย ราว 1 นาที', f: 'ที่กดในนี้เป็นการซ้อม ไม่ส่งไปที่หน้าจอของท่าน', b: 'เริ่มเลย' },
+      { n: .3, k: 'ok', h: 'เปิดมาแล้วรู้เลย', p: 'หน้า “วันนี้” บอกว่าท่านสบายดีไหม กินยาครบหรือยัง', b: 'ไปต่อ' },
+      { n: .55, k: 'sos', h: 'เมื่อท่านกด SOS', p: 'เครื่องนี้จะเด้งเตือน กดรับเรื่อง เพื่อให้ท่านรู้ว่ามีคนเห็นแล้ว', c: 'c-sos', a: '<i class="fa-solid fa-hand"></i> รับเรื่อง', ok: ['ท่านจะเห็นว่าคุณรับเรื่องแล้ว', 'ต้องเปิดแจ้งเตือนในเครื่องนี้ไว้ SOS ถึงจะเด้งตอนปิดแอป'] },
+      { n: .8, k: 'pill', h: 'ยังไม่กินยา เตือนซ้ำได้', p: 'กดแล้วหน้าจอของท่านจะเรียกทันที', c: 'c-dose', a: '<i class="fa-solid fa-bell"></i> เตือนกินยา', ok: ['จอของท่านจะเรียก', 'พอท่านกดว่ากินแล้ว จะขึ้นในเครื่องนี้'] }
+    ].concat(nat ? [{ n: .92, k: 'mob', h: 'ดูได้โดยไม่ต้องเปิดแอป', p: 'วางวิดเจ็ตไว้หน้าหลักของมือถือ', c: 'c-call', a: '<i class="fa-solid fa-mobile-screen"></i> เพิ่มวิดเจ็ต', real: () => Droid.pin('family'), b2: 'ไว้ทีหลัง', ok: ['กด “เพิ่ม” ในหน้าต่างที่ขึ้นมา', 'ถ้าไม่ขึ้น กดค้างที่หน้าหลัก แล้วเลือกวิดเจ็ต'] }] : []).concat([{ n: 1, end: 1, h: 'พร้อมดูแลแล้ว', p: 'ดูอีกครั้งได้ที่ “ตั้งค่า” แล้วเลือก “วิธีใช้”', b: 'เริ่มใช้งาน', x: !$('#f-nopush').hidden ? ['เปิดแจ้งเตือน SOS ในเครื่องนี้', () => Family.openNotify()] : own ? ['ตั้งเครื่องผู้สูงอายุต่อ', () => Y.go('setup')] : null }]);
+  },
+  on() { return !!this.el; },
+  /* มีเรื่องจริงเกิดขึ้นอยู่ ห้ามเปิด */
+  busy() { return !!(Elder.sos || Elder.sosTimer || Call.pc || Room.on || Family.sosData || $$('.sheet.open,.lock.open').length); },
+  auto(m) { if (store.get(this.key(m), 0)) return; let n = 0; const t = setInterval(() => { if (store.get(this.key(m), 0) || this.on() || document.body.dataset.app !== m || ++n > 40) return clearInterval(t); if (this.busy() || document.hidden || !$('#boot').classList.contains('hide') || (m === 'elder' && $('#screensaver').classList.contains('show'))) return; clearInterval(t); this.open(m); }, 1500); },
+  open(m) {
+    if (this.on()) return; this.m = m; this.i = 0; $$('.sheet.open').forEach(s => UI.close(s.id)); const d = this.el = document.createElement('section'); d.id = 'tour'; d.className = 'tour ' + m; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'วิธีใช้');
+    d.innerHTML = '<div class="t-room"><div class="t-sc"><div class="scene"><div class="pic" id="t-pic"></div><div class="t-nt"></div></div></div><div class="t-ray"></div><canvas class="t-ob" aria-hidden="true"></canvas></div><canvas class="t-du" aria-hidden="true"></canvas><button class="t-skip">ข้าม</button><div class="t-card" aria-live="polite"></div>';
+    document.body.appendChild(d); document.body.classList.add('touring'); $$('.app').forEach(a => { a.inert = true; }); this.du = new Dust($('.t-du', d)); this.ob = $('.t-ob', d); $('.t-skip', d).onclick = () => this.close(true); this._rs = () => this.du && this.du.size(); addEventListener('resize', this._rs);
+    const pics = m === 'elder' ? Elder.pics() : Y.files('frame'); this.S = this.steps(); Pic.show($('#t-pic'), ART); this.fam = m === 'elder' ? pics : []; if (m === 'family' && pics.length) Y.file(pics[pics.length - 1].id).then(v => { if (v) this.fam = [v]; });
+    (async () => { for (const k of this.S.map(s => s.k).filter(Boolean)) await Sprite.load(k); })(); this.du.air(14); requestAnimationFrame(() => { d.classList.add('in'); this.show(0); });
+  },
+  say(t) { clearTimeout(this.ti); if (this.m !== 'elder' || !t) return; Voice.say(t, .88); },
+  show(i) {
+    const s = this.S[this.i = i]; if (!this.el || !s) return this.close(true); this.st = ''; clearInterval(this.tm); clearTimeout(this.tw); this.el.style.setProperty('--n', 1 - s.n); this.el.style.setProperty('--r', s.n); this.du.air(Math.round(10 + s.n * 16)); this.el.classList.toggle('end', !!s.end); this.el.classList.toggle('first', !i);
+    const last = this.S.length - 2, cnt = i && !s.end ? '<div class="t-no">' + i + ' จาก ' + last + '</div>' : '';
+    this.card(cnt + '<h2>' + s.h + '</h2><p>' + s.p + '</p>' + (s.f ? '<p class="t-f"><i class="fa-solid fa-circle-info"></i> ' + s.f + '</p>' : ''), s.a ? '<button class="t-a ' + s.c + '" data-a>' + s.a + '</button>' + (s.b2 ? '<button class="btn btn-ghost btn-block" data-n>' + s.b2 + '</button>' : '') : '<button class="t-a go" data-n>' + s.b + '</button>' + (s.x ? '<button class="btn btn-soft btn-block btn-lg" data-x>' + s.x[0] + '</button>' : ''));
+    this.obj(s); this.say(s.say); if (s.a) this.tw = setTimeout(() => { const b = $('[data-a]', this.el || document); if (b) b.classList.add('hint'); }, 5000);
+    if (s.end) { this.seen(); Chime.end(); this.du.rain(70); if (this.fam.length) setTimeout(() => this.el && Pic.show($('#t-pic'), this.fam[0]), 700); }
+  },
+  /* เปลี่ยนเนื้อหาการ์ด: ของเก่าจาง ของใหม่เลื่อนขึ้นมาแทน */
+  card(a, b) { const c = $('.t-card', this.el); c.innerHTML = '<div class="t-in">' + a + '<div class="t-bt">' + b + '</div></div>'; const A = $('[data-a]', c), N = $('[data-n]', c), X = $('[data-x]', c); if (A) A.onclick = () => this.act(); if (N) N.onclick = () => this.next(); if (X) X.onclick = () => { const f = this.S[this.i].x[1]; this.close(); f(); }; const t = $('.t-in', c); t.tabIndex = -1; t.focus({ preventScroll: true }); },
+  async obj(s) {
+    const o = this.ob; o._id = (o._id || 0) + 1; o.className = 't-ob'; if (!s.k) return; const im = await Sprite.load(s.k); if (!im || !this.el || this.S[this.i] !== s) return; Sprite.draw(o, im, 0); void o.offsetWidth; o.classList.add('show');
+    if (s.k === 'ok') return Sprite.play(o, 'ok', 0, 15, { fps: 15, loop: 2 }); if (s.k === 'phone' && s.a) { await new Promise(r => setTimeout(r, 700)); if (this.S[this.i] === s && !this.st) { Beep.tone(740, .3, .07); setTimeout(() => Beep.tone(988, .3, .07), 330); Sprite.play(o, 'phone', 1, 4, { fps: 14, loop: 4 }).then(x => x && this.el && Sprite.draw(o, im, 0)); } }
+  },
+  async act() {
+    const s = this.S[this.i], o = this.ob; if (this.st) return; this.st = 'act'; clearTimeout(this.tw); Voice.hush(); vibrate(30); const b = $('[data-a]', this.el); b.disabled = true; b.classList.remove('hint'); if (s.real) s.real();
+    if (s.k === 'sos') { Sprite.play(o, 'sos', 0, 5, { fps: 26 }); if (this.m === 'elder') return this.count(5); }
+    const same = () => this.el && this.S[this.i] === s;
+    if (s.k === 'phone') { await Sprite.play(o, 'phone', 1, 4, { fps: 16, loop: 3 }); if (!same()) return; await Sprite.play(o, 'phone', 5, 12, { fps: 16 }); } else if (s.k === 'pill') await Sprite.play(o, 'pill', 0, 12, { fps: 14 }); else if (s.k === 'water') await Sprite.play(o, 'water', 0, 13, { fps: 13 }); else if (s.k === 'mob') await Sprite.play(o, 'mob', 0, 10, { fps: 14 }); else await new Promise(r => setTimeout(r, 420));
+    if (same()) this.done(s.ok);
+  },
+  /* ซ้อม SOS: นับเหมือนของจริงทุกอย่าง แต่ไม่มีคำสั่งส่งใด ๆ ในนี้ */
+  count(n) {
+    const s = this.S[this.i], end = ok => { clearInterval(this.tm); if (!this.el || this.S[this.i] !== s) return; Sprite.play(this.ob, 'sos', 5, 0, { fps: 20 }); this.done(ok ? ['ยกเลิกทันค่ะ', 'กดผิดเมื่อไร ก็ยกเลิกแบบนี้ได้'] : ['ของจริงจะส่งหาลูกหลานตอนนี้', 'รอบนี้เป็นการซ้อม ไม่ได้ส่ง ถ้าไม่มีใครตอบ โทร 1669']); };
+    this.card('<div class="t-no">ซ้อม ไม่ส่งจริง</div><div class="t-cd">' + n + '</div><p>กดผิด กดยกเลิกได้ ถ้าไม่กด ระบบจะส่งเอง</p>', '<button class="t-a c-cancel" data-c>ยกเลิก</button>'); $('[data-c]', this.el).onclick = () => end(true); this.say('ของจริงจะนับห้าวินาทีแล้วส่งค่ะ ถ้ากดผิด กดยกเลิกได้'); this.tm = setInterval(() => { n--; if (n <= 0) return end(false); const c = $('.t-cd', this.el); if (c) { c.textContent = n; c.classList.remove('tick'); void c.offsetWidth; c.classList.add('tick'); } }, 1000);
+  },
+  done(t) {
+    this.st = 'done'; Chime.up(); vibrate(40); const r = this.ob.getBoundingClientRect(); this.du.burst(r.left + r.width / 2, r.top + r.height * .55, 46); const q = this.S[this.i + 1]; if (q) { const n = (this.S[this.i].n + q.n) / 2; this.el.style.setProperty('--n', 1 - n); this.el.style.setProperty('--r', n); }
+    this.card('<div class="t-yes"><i class="fa-solid fa-check"></i></div><h2>' + t[0] + '</h2><p>' + t[1] + '</p>', '<button class="t-a go" data-n>ไปต่อ</button>'); this.say(t[0] + ' ' + t[1]);
+  },
+  next() { Beep.unlock(); if (this.S[this.i].end) return this.close(true); this.show(this.i + 1); },
+  seen() { store.set(this.key(this.m), Date.now()); },
+  close(seen) { const d = this.el; if (!d) return; if (seen) this.seen(); clearInterval(this.tm); clearTimeout(this.tw); this.el = null; this.du.amb = 0; this.du = null; removeEventListener('resize', this._rs); Voice.hush(); document.body.classList.remove('touring'); $$('.app').forEach(a => { a.inert = false; }); d.classList.add('out'); setTimeout(() => d.remove(), Calm() ? 0 : 420); if (document.body.dataset.app === 'elder') Fx.enter(); },
+  /* เรื่องจริงมา: หลีกให้ทันที แล้วค่อยชวนใหม่ครั้งหน้า */
+  yield() { if (this.on()) this.close(false); }
+};
+
+/* ---------- อนิเมชั่นในแอป: ทุกอันบอกผลของการกด ไม่หน่วงการทำงานจริง ---------- */
+const Fx = {
+  enter() { const a = $('#app-elder'); a.classList.remove('enter'); void a.offsetWidth; a.classList.add('enter'); clearTimeout(this._e); this._e = setTimeout(() => a.classList.remove('enter'), 1400); },
+  /* ภาพบนปุ่มขยับหนึ่งรอบ */
+  async tile(q, k, a, b, o) { const im = $(q + '>img'); if (!im || Calm() || im._fx) return; const s = await Sprite.load(k); if (!s || im._fx) return; im._fx = 1; const c = document.createElement('canvas'); c.className = 'fx-c'; c.setAttribute('aria-hidden', 'true'); Sprite.draw(c, s, a); im.after(c); im.style.opacity = 0; await Sprite.play(c, k, a, b, o); if (o && o.then) await Sprite.play(c, k, o.then[0], o.then[1], o); setTimeout(() => { im.style.opacity = ''; c.remove(); im._fx = 0; }, 500); },
+  /* เหรียญตอนกินยาครบมื้อ ไม่บังการกด */
+  async medal() { if (this._m || Tour.on()) return; document.body.classList.remove('flash'); const s = await Sprite.load('ok'); if (!s) return; const d = this._m = document.createElement('div'); d.className = 'fx-m'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<canvas class="d"></canvas><canvas class="o"></canvas>'; document.body.appendChild(d); const o = $('.o', d), u = new Dust($('.d', d)); Sprite.draw(o, s, 0); requestAnimationFrame(() => d.classList.add('in')); setTimeout(() => u.burst(u.w / 2, u.h * .46, 60, 5.2), 260); Sprite.play(o, 'ok', 0, 15, { fps: 20, loop: 2 }); setTimeout(() => { d.classList.add('out'); setTimeout(() => { d.remove(); this._m = null; }, 450); }, 2100); }
+};
+{
+  const es = Elder.start, fs = Family.start, dw = Elder.drinkWater, rc = Elder.requestCall, at = Elder.afterTake, oh = Elder.openHealth;
+  Elder.start = function () { const r = es.apply(this, arguments); Fx.enter(); Tour.auto('elder'); return r; };
+  Family.start = function () { const r = fs.apply(this, arguments); Tour.auto('family'); return r; };
+  Elder.drinkWater = function () { Fx.tile('.t4.wat', 'water', 3, 13, { fps: 16 }); return dw.apply(this, arguments); };
+  Elder.requestCall = function () { Fx.tile('.t4.call', 'phone', 1, 4, { fps: 16, loop: 3 }); return rc.apply(this, arguments); };
+  Elder.afterTake = function (n, k) { const r = at.apply(this, arguments); if (n && n.length && !(k !== 'x' && this.pend(k).length)) Fx.medal(); return r; };
+  Elder.openHealth = function () { const i = $('.t4.hea>img'); if (i && i.animate && !Calm()) i.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.14)' }, { transform: 'scale(1)' }, { transform: 'scale(1.1)' }, { transform: 'scale(1)' }], { duration: 620, easing: 'ease-out' }); return oh.apply(this, arguments); };
+  /* ของจริงแทรกปฐมนิเทศได้เสมอ */
+  ['sosStart', 'sosNow', 'remind'].forEach(k => { const f = Elder[k]; if (f) Elder[k] = function () { Tour.yield(); return f.apply(this, arguments); }; });
+  const uo = UI.open; UI.open = function (id) { if (Tour.on() && id !== 'y') Tour.yield(); return uo.apply(this, arguments); };
+  new MutationObserver(() => { if (Tour.on() && (Family.sosData || Call.pc || $('.lock.open'))) Tour.yield(); }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class', 'hidden'] });
+}
+
+/* =====================================================================
    APP BOOT
    ===================================================================== */
 const Update = {
-  V: 'fc-v5.1.0', busy() { return !!(Call.pc || Room.on || Elder.sos || Elder.sosTimer || Family.sosData || UI.anyOpen()); },
+  V: 'fc-v5.2.0', busy() { return !!(Call.pc || Room.on || Elder.sos || Elder.sosTimer || Family.sosData || UI.anyOpen()); },
   async check() {
     if (!navigator.onLine || this.found) return; let m; try { m = /const V = '([^']+)'/.exec(await (await fetch('sw.js', { cache: 'no-store' })).text()); } catch (e) { return; } if (!m || m[1] === this.V) return; this.found = true;
     const b = document.createElement('button'); b.className = 'upd'; b.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i> มีรุ่นใหม่ แตะเพื่ออัปเดต'; b.onclick = () => { if (this.busy()) return UI.toast('รอจบสายหรือเหตุฉุกเฉินก่อน', 'warn'); location.reload(); }; document.body.appendChild(b);
