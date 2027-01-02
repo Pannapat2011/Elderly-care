@@ -26,14 +26,23 @@ object Alarms {
     val am = c.getSystemService(AlarmManager::class.java); val show = PendingIntent.getActivity(c, 1, Intent(c, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
     try { if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) am.setAlarmClock(AlarmManager.AlarmClockInfo(t, show), p) else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, p) } catch (e: SecurityException) { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, p) }
   }
+  private fun log(s: String) { android.util.Log.i("fcalarm", s) }        // บันทึกเฉพาะรหัสมื้อ ไม่มีชื่อยา
+  private fun rangKey(s: Slot) = day() + " " + s.time
+  private fun rang(c: Context, s: Slot) = c.fc().getString("rang_" + s.k, "") == rangKey(s)
   fun schedule(c: Context) {
+    val due = ArrayList<String>()
     val am = c.getSystemService(AlarmManager::class.java); val now = System.currentTimeMillis(); val on = slots(c).associateBy { it.k }
-    listOf("m", "n", "e", "b").forEach { k -> val s = on[k]; if (s == null) { am.cancel(pi(c, k, 0)); am.cancel(pi(c, k, 1)); return@forEach }; if (s.left.isEmpty()) am.cancel(pi(c, k, 1)); val t = at(s.time); set(c, if (t > now + 1000 && s.left.isNotEmpty()) t else at(s.time, 1), pi(c, k, 0)) }
+    listOf("m", "n", "e", "b").forEach { k -> val s = on[k]; if (s == null) { am.cancel(pi(c, k, 0)); am.cancel(pi(c, k, 1)); return@forEach }; if (s.left.isEmpty()) am.cancel(pi(c, k, 1)); val t = at(s.time); val wait = t > now && s.left.isNotEmpty(); set(c, if (wait) t else at(s.time, 1), pi(c, k, 0))
+      // เลยเวลามาไม่ถึง 1 ชั่วโมงแต่ยังไม่เคยปลุก เช่น เครื่องเพิ่งเปิด นาฬิกาถูกปรับ หรือจัดตารางใหม่ตรงเวลาพอดี: ปลุกเลย อย่าข้ามไปพรุ่งนี้
+      if (!wait && s.left.isNotEmpty() && now - t < 60 * 60000L && !rang(c, s)) due.add(k); log("set $k ${s.time} " + if (wait) "today" else "tomorrow") }
     val mid = PendingIntent.getBroadcast(c, 90, Intent(c, AlarmReceiver::class.java).setAction("midnight"), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     if (isElder(c)) am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at("00:00", 1) + 20000, mid) else am.cancel(mid)
+    due.forEach { log("late $it"); fire(c, it, 0) }
   }
   fun fire(c: Context, k: String, round: Int) {
-    schedule(c); val s = slots(c).find { it.k == k } ?: return; if (s.left.isEmpty()) return
+    val s = slots(c).find { it.k == k }; if (s == null) { log("fire $k: no slot, elder=${isElder(c)}"); return }
+    if (round == 0) { if (rang(c, s)) { log("fire $k: already"); return }; if (s.left.isNotEmpty() && System.currentTimeMillis() >= at(s.time)) c.fc().edit().putString("rang_$k", rangKey(s)).commit() }
+    schedule(c); log("fire $k round=$round left=${s.left.size} front=${MainActivity.front}"); if (s.left.isEmpty()) return
     if (round < GAP.size) set(c, System.currentTimeMillis() + GAP[round] * 60000L, pi(c, k, round + 1))
     Widgets.elder(c); if (MainActivity.front) return             // แอปเปิดอยู่และหน้าเว็บพร้อม หน้าเว็บเตือนเอง ถ้าเว็บโหลดไม่ขึ้นให้ปลุกตามปกติ
     ring(c, s)
@@ -50,7 +59,8 @@ object Alarms {
       .setCategory(Notification.CATEGORY_ALARM).setVisibility(Notification.VISIBILITY_PUBLIC).setOngoing(true).setAutoCancel(true).setTimeoutAfter(5 * 60000L).setContentIntent(open).setFullScreenIntent(full, true)
       .addAction(Notification.Action.Builder(null, "ดูยา", open).build()).addAction(Notification.Action.Builder(null, "อีก 10 นาที", later).build()).build()
     n.flags = n.flags or Notification.FLAG_INSISTENT
-    try { c.getSystemService(NotificationManager::class.java).notify(code(s.k), n) } catch (e: SecurityException) {}
+    try { c.getSystemService(NotificationManager::class.java).notify(code(s.k), n) } catch (e: SecurityException) { log("no permission") }
+    log("ring ${s.k} on=" + c.getSystemService(NotificationManager::class.java).areNotificationsEnabled())
   }
 }
 class AlarmReceiver : BroadcastReceiver() {
