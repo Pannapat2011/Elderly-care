@@ -775,6 +775,7 @@ body:not([data-theme=dark]){--ok:#1A6E3C}
 .rem-i{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 14px;border-radius:var(--r-lg);background:var(--surface-2);margin-bottom:10px;min-height:84px;border:3px solid transparent;transition:background .18s,border-color .18s}
 .rem-i[aria-pressed=true]{background:var(--ok-soft);border-color:var(--ok)}.rem-i b{display:block;font-size:1.3rem;line-height:1.35}.rem-i small{display:block;color:var(--text-2);font-size:1.05rem;line-height:1.4}.rem-i .ck-i{width:42px;height:42px;font-size:1.25rem}
 .rem-n{width:60px;height:60px;border-radius:var(--r-md);background:var(--surface);display:grid;place-items:center;font-size:1.6rem;color:var(--warn);flex-shrink:0}#e-rem-list{display:block}#e-rem-ok:disabled{opacity:.55}#e-npush{display:flex}#e-npush[hidden]{display:none}
+.tile[hidden],.tools button[hidden]{display:none!important}
 </style>
 <style id="dynamic-css"></style>
 </head>
@@ -798,6 +799,7 @@ body:not([data-theme=dark]){--ok:#1A6E3C}
     <button class="tile" id="e-radio-tile" onclick="Elder.toggleRadio()"><i class="fa-solid fa-radio"></i><span id="e-radio-t">ฟังวิทยุ</span></button>
     <button class="tile" onclick="Game.open()"><i class="fa-solid fa-puzzle-piece"></i>ฝึกสมอง</button>
     <button class="tile" onclick="Elder.openMedical()"><i class="fa-regular fa-id-card"></i>ประวัติของฉัน</button>
+    <button class="tile dr" hidden onclick="Droid.pin('elder')"><i class="fa-solid fa-mobile-screen"></i>วิดเจ็ตหน้าหลัก</button>
     <button class="tile" onclick="Elder.testSystem()"><i class="fa-solid fa-volume-high"></i>ทดสอบระบบ</button>
   </div>
   <div id="e-more-tile" hidden><h3>ลูกหลานเปิดไว้ให้</h3><div class="e-tiles" id="e-more-x"></div></div>
@@ -1242,7 +1244,7 @@ body:not([data-theme=dark]){--ok:#1A6E3C}
 
       <section class="card tl hea" data-hub="1"><h2>ความปลอดภัย</h2><div class="tools"></div></section>
 
-      <section class="card tl mor" data-hub="5"><h2>บัญชีและแอป</h2><div class="tools"><button class="own" onclick="Pay.open()"><i class="fa-solid fa-credit-card"></i>ต่ออายุ</button><button class="nov" onclick="Family.openTicket()"><i class="fa-solid fa-headset"></i>แจ้งปัญหา</button><button onclick="Theme.toggle()"><i class="fa-solid fa-circle-half-stroke"></i>สว่างหรือมืด</button><button onclick="App.logout()"><i class="fa-solid fa-right-from-bracket"></i>ออกจากระบบ</button></div></section>
+      <section class="card tl mor" data-hub="5"><h2>บัญชีและแอป</h2><div class="tools"><button class="own" onclick="Pay.open()"><i class="fa-solid fa-credit-card"></i>ต่ออายุ</button><button class="nov" onclick="Family.openTicket()"><i class="fa-solid fa-headset"></i>แจ้งปัญหา</button><button class="dr" hidden onclick="Droid.pin('family')"><i class="fa-solid fa-mobile-screen"></i>วิดเจ็ตหน้าหลัก</button><button onclick="Theme.toggle()"><i class="fa-solid fa-circle-half-stroke"></i>สว่างหรือมืด</button><button onclick="App.logout()"><i class="fa-solid fa-right-from-bracket"></i>ออกจากระบบ</button></div></section>
 
       <div class="f-grid" style="grid-template-columns:minmax(0,1fr)"><section class="card">
           <div class="card-h"><h2 class="card-t"><i class="fa-solid fa-user-doctor"></i> ประวัติส่วนตัว & กู้ภัย</h2></div>
@@ -1971,11 +1973,42 @@ const newAid = () => 'a-' + Date.now().toString(36) + '-' + randId();
 /* =====================================================================
    PUSH — แจ้งเตือนถึงมือถือแม้ปิดแอป
    ===================================================================== */
-const InApp = /median/i.test(navigator.userAgent);
-function askAppLocation() { try { if (/MedianAndroid/i.test(navigator.userAgent)) window.median.android.geoLocation.promptLocationServices(); } catch (e) {} }
+/* =====================================================================
+   แอป Android ของเราเอง: คุยกับเครื่องผ่าน FCNative (มีเฉพาะในแอป)
+   ===================================================================== */
+const Droid = {
+  n: window.FCNative || null, q: {}, i: 0, inf: null,
+  init() {
+    if (!this.n) return; this.n.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (x) { return; } if (m.id) { const f = this.q[m.id]; delete this.q[m.id]; if (f) f(m.r || {}); } else if (m.ev) this.on(m.ev, m.d); };
+    if (!('speechSynthesis' in window) || !window.speechSynthesis.fc) this.voice();
+    if (!navigator.share) try { navigator.share = d => this.call('share', { t: [d.text, d.url].filter(Boolean).join(' ') }); } catch (e) {}
+  },
+  call(f, a, ms) { if (!this.n) return Promise.resolve({}); const id = ++this.i; return new Promise(r => { this.q[id] = r; setTimeout(() => { if (this.q[id]) { delete this.q[id]; r({}); } }, ms || 20000); this.n.postMessage(JSON.stringify({ id: id, f: f, a: a || {} })); }); },
+  async ready() { if (!this.n) return; this.inf = await this.call('ready'); this.bar(); },
+  on(ev, d) {
+    if (ev === 'go') { if (document.body.dataset.app !== 'elder') return; if (d === 'pill') setTimeout(() => Elder.remResume(true), 300); if (d === 'sos') setTimeout(() => { Elder.wake(); if (!Elder.sos && !Elder.sosTimer) Elder.sosStart(); }, 300); }
+    if (ev === 'say1' || ev === 'say0') { const u = this.ut[d]; if (!u) return; if (ev === 'say1') { speechSynthesis.speaking = true; if (u.onstart) u.onstart({}); } else { delete this.ut[d]; speechSynthesis.speaking = false; if (u.onend) u.onend({}); } }
+  },
+  ut: {},
+  /* WebView ของ Android พูดเองไม่ได้ จึงให้เครื่องพูดแทน โดยหน้าเว็บเรียกแบบเดิม */
+  voice() {
+    const D = this; window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; this.rate = .9; } };
+    const S = { fc: 1, speaking: false, pending: false, getVoices: () => [{ lang: 'th-TH', name: 'เครื่องนี้' }], resume() {}, pause() {}, cancel() { S.speaking = false; const o = D.ut; D.ut = {}; Object.values(o).forEach(u => u.onend && u.onend({})); D.call('hush'); }, speak(u) { const k = 'u' + (++D.i); D.ut[k] = u; D.call('say', { t: String(u.text), rate: u.rate, u: k }); } };
+    Object.defineProperty(window, 'speechSynthesis', { value: S, configurable: true });
+  },
+  bar() { if (!this.n) return; const a = document.body.dataset.app, l = document.body.dataset.theme === 'light', c = a === 'elder' ? (l ? '#C6AA7C' : '#33432B') : a === 'gate' ? (l ? '#CFB283' : '#33432B') : l ? '#F5EEE2' : '#0A1512'; this.call('bar', { c: c, dark: l }); },
+  mode() { if (!this.n) return; const s = Session.get() || {}, m = s.mode === 'elder' || s.mode === 'family' ? s.mode : ''; this.call('mode', { m: m, id: s.id || '', token: m === 'family' ? s.token : '', url: CFG.GAS_URL }); this.call('keep', { on: m === 'elder' }); },
+  pills() {
+    if (!this.n || document.body.dataset.app !== 'elder') return; clearTimeout(this._p); this._p = setTimeout(() => { const d = { day: today(), slots: SLOT_KEYS.map(k => ({ k: k, label: slotLabel(k), time: CFG.SLOTS[k].time, names: Elder.pills.filter(p => p.slots.indexOf(k) !== -1).map(p => p.name), left: Elder.pend(k).map(p => p.name) })).filter(s => s.names.length) }, j = JSON.stringify(d); if (j === this._pj) return; this._pj = j; this.call('pills', d); }, 500);
+  },
+  async pin(w) { const r = await this.call('pin', { w: w }); UI.toast(r.ok ? 'กด "เพิ่ม" ในหน้าต่างที่ขึ้นมา' : 'หน้าจอหลักของเครื่องนี้เพิ่มให้เองไม่ได้ กดค้างที่หน้าจอหลัก เลือก วิดเจ็ต แล้วหา FamilyCare', r.ok ? 'info' : 'warn', 7000); }
+};
+Droid.init();
+const InApp = !!Droid.n || /median/i.test(navigator.userAgent);
+function askAppLocation() { if (Droid.n) { Droid.call('loc'); return; } try { if (/MedianAndroid/i.test(navigator.userAgent)) window.median.android.geoLocation.promptLocationServices(); } catch (e) {} }
 /* แจ้งเตือนในแอปมือถือ: เครื่องได้รหัสจาก OneSignal แล้วหลังบ้านส่งตรงมาที่รหัสนั้น */
 const AppPush = {
-  os() { return window.median && window.median.onesignal; },
+  os() { return Droid.n ? { info: async () => { const i = await Droid.call('info', null, 2500); return { subscription: { id: i.push || '', optedIn: !!i.on } }; }, register: () => Droid.call('pushOn', null, 60000) } : window.median && window.median.onesignal; },
   async info() {
     const o = this.os(), f = o && (o.info || o.onesignalInfo); if (!f) return null;
     try { const d = await Promise.race([Promise.resolve(f.call(o)), new Promise(r => setTimeout(() => r(null), 3000))]), s = d && d.subscription; return s ? { id: s.id || '', on: !!s.optedIn } : null; } catch (e) { return null; }
@@ -4180,7 +4213,7 @@ VIEW.report = { t: 'รายงานให้หมอ', ic: 'fa-file-pdf', d:
     + sec('ยาที่ใช้อยู่', tb(['ยา', 'เวลา', 'หมายเหตุ'], Family.pills.map(p => [esc(p.name), p.slots.map(slotLabel).join(' '), esc(p.note || '')]))) + (tt ? '<p>กดบันทึกว่าทานแล้ว ' + Math.round(dn * 100 / tt) + '% (' + D.length + ' วันที่มีข้อมูล)</p>' : '') + sec('ยาที่เปลี่ยน', lg.length ? '<ul>' + lg.slice(-8).map(x => '<li>' + d1(x.ts) + ' ' + esc(x.t) + '</li>').join('') + '</ul>' : '')
     + sec('ความดัน', B.length ? '<p>เฉลี่ย ' + av(B.map(b => b[0])) + '/' + av(B.map(b => b[1])) + ' จาก ' + B.length + ' ครั้ง ตัวบนต่ำสุด ' + Math.min(...B.map(b => b[0])) + ' สูงสุด ' + Math.max(...B.map(b => b[0])) + '</p>' : '<p>ไม่ได้วัด</p>') + tb(['วันที่', 'ความดัน', 'ชีพจร', 'SpO₂', 'อุณหภูมิ'], H.slice(-12).reverse().map(r => [thDate(r.date + 'T12:00:00', { day: 'numeric', month: 'short' }) + ' ' + esc(r.time || ''), esc(r.bp || '-'), esc(r.hr || '-'), esc(r.o2 || '-'), esc(r.temp || '-')]))
     + sec('น้ำหนัก', wt.length ? '<p>' + wt.slice(-6).map(x => d1(x.ts) + ' ' + PP(x.kg) + ' กก.').join(' → ') + '</p>' : '') + sec('อาการปวด', pn.length ? '<ul>' + Object.keys(pc).sort((a, b) => pc[b].n - pc[a].n).slice(0, 8).map(z => '<li>' + esc(z) + ' ' + pc[z].n + ' ครั้ง แรงสุด ' + pc[z].m + '/5</li>').join('') + '</ul>' : '') + sec('การนอน', sl.length ? '<p>เฉลี่ย ' + PP(sl.reduce((a, x) => a + (+x.h || 0), 0) / sl.length) + ' ชม. นอนไม่หลับ ' + sl.filter(x => x.q === 1).length + ' คืน จาก ' + sl.length + ' คืนที่จด</p>' : '') + sec('ขับถ่าย', tl.length ? '<p>ถ่ายหนัก ' + tl.filter(x => x.k === 'big').length + ' ครั้ง แข็ง ' + tl.filter(x => x.v === 'แข็ง').length + ' เหลว ' + tl.filter(x => x.v === 'เหลว').length + '</p>' : '') + sec('คำถามถึงหมอ', q.length ? '<ol>' + q.map(x => '<li>' + esc(x.t) + '</li>').join('') + '</ol>' : '') + '<p class="rs">ข้อมูลที่ครอบครัวและผู้สูงอายุจดเองผ่าน FamilyCare ไม่ใช่ผลวินิจฉัย</p></div>' + btn('VIEW.report.pdf()', '<i class="fa-solid fa-file-pdf"></i> ทำเป็น PDF', '', 'y-pd'); },
-  async pdf() { const b = $('#y-pd'); UI.busy(b, true, 'กำลังทำไฟล์'); try { await loadScript(LIBS.h2c); await loadScript(LIBS.pdf); const el = $('#y-rp'), c = await html2canvas(el, { scale: 2, backgroundColor: '#ffffff', windowWidth: 760, onclone: d => { const r = d.getElementById('y-rp'); r.style.width = '720px'; r.style.border = 'none'; r.style.padding = '4px'; } }), J = new jspdf.jsPDF({ unit: 'mm', format: 'a4' }), W = 186, pg = Math.floor(c.width * 269 / W); let y = 0, n = 0; while (y < c.height) { let h = Math.min(pg, c.height - y); if (y + h < c.height) h = this.gap(c, y + h, pg) - y; const t = document.createElement('canvas'); t.width = c.width; t.height = h; t.getContext('2d').drawImage(c, 0, y, c.width, h, 0, 0, c.width, h); if (n++) J.addPage(); J.addImage(t.toDataURL('image/jpeg', .9), 'JPEG', 12, 14, W, W * h / c.width); y += h; } const f = new File([J.output('blob')], 'FamilyCare-report-' + today() + '.pdf', { type: 'application/pdf' }); this.n = n; if (navigator.canShare && navigator.canShare({ files: [f] }) && /Android|iPhone|iPad/.test(navigator.userAgent)) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === 'AbortError') return; } } const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); UI.toast('ทำ PDF แล้ว ดูในโฟลเดอร์ดาวน์โหลด', 'ok', 5000); } catch (e) { console.warn(e); UI.toast('ทำไฟล์ไม่สำเร็จ ถ่ายภาพหน้าจอแทนได้', 'bad', 5000); } finally { UI.busy(b, false); } },
+  async pdf() { const b = $('#y-pd'); UI.busy(b, true, 'กำลังทำไฟล์'); try { await loadScript(LIBS.h2c); await loadScript(LIBS.pdf); const el = $('#y-rp'), c = await html2canvas(el, { scale: 2, backgroundColor: '#ffffff', windowWidth: 760, onclone: d => { const r = d.getElementById('y-rp'); r.style.width = '720px'; r.style.border = 'none'; r.style.padding = '4px'; } }), J = new jspdf.jsPDF({ unit: 'mm', format: 'a4' }), W = 186, pg = Math.floor(c.width * 269 / W); let y = 0, n = 0; while (y < c.height) { let h = Math.min(pg, c.height - y); if (y + h < c.height) h = this.gap(c, y + h, pg) - y; const t = document.createElement('canvas'); t.width = c.width; t.height = h; t.getContext('2d').drawImage(c, 0, y, c.width, h, 0, 0, c.width, h); if (n++) J.addPage(); J.addImage(t.toDataURL('image/jpeg', .9), 'JPEG', 12, 14, W, W * h / c.width); y += h; } const f = new File([J.output('blob')], 'FamilyCare-report-' + today() + '.pdf', { type: 'application/pdf' }); this.n = n; if (Droid.n) { const b64 = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(String(fr.result).split(',')[1]); fr.readAsDataURL(f); }); const k = await Droid.call('save', { name: f.name, mime: f.type, b64: b64 }); if (!k.ok) UI.toast('เปิดไฟล์ไม่สำเร็จ', 'bad'); return; } if (navigator.canShare && navigator.canShare({ files: [f] }) && /Android|iPhone|iPad/.test(navigator.userAgent)) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === 'AbortError') return; } } const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); UI.toast('ทำ PDF แล้ว ดูในโฟลเดอร์ดาวน์โหลด', 'ok', 5000); } catch (e) { console.warn(e); UI.toast('ทำไฟล์ไม่สำเร็จ ถ่ายภาพหน้าจอแทนได้', 'bad', 5000); } finally { UI.busy(b, false); } },
   gap(c, y, pg) { const g = c.getContext('2d'), lim = Math.floor(pg * .15); for (let i = 0; i < lim; i += 2) { const d = g.getImageData(0, y - i, c.width, 1).data; let ok = true; for (let k = 0; k < d.length; k += 16) if (d[k] < 250) { ok = false; break; } if (ok) return y - i; } return y; } };
 VIEW.wt = { t: 'น้ำหนัก', ic: 'fa-weight-scale', html() { const l = Y.list('wt'); return '<div class="row">' + inp('y-kg', 'กก. เช่น 54.5', 'inputmode="decimal" maxlength="5"') + '<button class="btn btn-primary" onclick="VIEW.wt.add()">บันทึก</button></div>' + (l.length > 1 ? '<div class="mt">' + Y.line(l.slice(-40).map(x => [x.ts, +x.kg]), 'กก.') + '</div>' : '') + '<div class="list mt">' + l.slice().reverse().slice(0, 30).map(x => Y.row(PP(x.kg, ' กก.'), Y.day(x.ts) + (x.by ? ' · ' + esc(x.by) : ''), Y.bin('VIEW.wt.rm(' + jattr(x.id) + ')'))).join('') + '</div><p class="xs muted mt">ถ้าลดลงตั้งแต่ 5% ใน 45 วัน ระบบจะเตือนให้ปรึกษาแพทย์</p>'; }, async add() { const v = +V$('y-kg').replace(',', '.'); if (!(v >= 20 && v <= 250)) return UI.toast('ใส่น้ำหนัก 20–250 กก.', 'warn'); document.activeElement.blur(); const r = await Y.put('wt', { kg: v }); if (!r) return; Y.draw(); if (r.note) UI.confirm(r.note, { title: 'น้ำหนักลดเร็ว', alert: true, ok: 'เข้าใจแล้ว' }); }, async rm(id) { if (await Y.del('wt', id)) Y.draw(); } };
 VIEW.vac = { t: 'วัคซีน', ic: 'fa-syringe', html() { const l = Y.list('vac').slice().sort((a, b) => (a.due || '') < (b.due || '') ? -1 : 1); return '<div class="list">' + (l.length ? l.map(x => '<div class="item"><button class="y-ok" aria-pressed="' + !!x.done + '" aria-label="ฉีดแล้ว" onclick="VIEW.vac.ok(' + jattr(x.id) + ',' + !x.done + ')"><i class="fa-solid fa-check"></i></button><div class="grow ' + (x.done ? 'y-dn' : '') + '"><b>' + esc(x.t) + '</b><div class="small ' + (!x.done && x.due < today() ? 'txt-bad' : 'muted') + '">' + (x.due ? thDate(x.due + 'T12:00:00', { day: 'numeric', month: 'short', year: 'numeric' }) : '') + (!x.done && x.due < today() ? ' เลยกำหนด' : '') + '</div></div>' + Y.bin('VIEW.vac.rm(' + jattr(x.id) + ')') + '</div>').join('') : Y.empty('fa-syringe', 'ยังไม่มีรายการ')) + '</div><div class="divider"></div><div class="row-wrap mb">' + ['ไข้หวัดใหญ่', 'ปอดอักเสบ', 'งูสวัด', 'บาดทะยัก คอตีบ'].map(t => '<button class="toggle" onclick="$(\'#y-vn\').value=' + jattr(t) + '">' + t + '</button>').join('') + '</div><div class="grid-2">' + inp('y-vn', 'ชื่อวัคซีน') + '<input class="input" id="y-vd" type="date" aria-label="วันที่นัด"></div>' + btn('VIEW.vac.add()', 'เพิ่มและเตือนล่วงหน้า 3 วัน') + '<p class="xs muted mt">ควรฉีดตัวไหนและเมื่อไร ให้ถามหมอหรือเภสัชกร</p>'; }, async add() { const t = V$('y-vn'), d = V$('y-vd'); if (!t || !d) return UI.toast('ใส่ชื่อวัคซีนและวันที่', 'warn'); document.activeElement.blur(); if (await Y.put('vac', { t: t, due: d })) Y.draw(); }, async ok(id, v) { const o = Y.list('vac').find(x => x.id === id); await Y.put('vac', { id: id, ts: o.ts, done: v }); Y.draw(); }, async rm(id) { if (await Y.del('vac', id)) Y.draw(); } };
@@ -4413,11 +4446,23 @@ Elder.remResume = function (now) {
 { const r = Elder.remind; Elder.remind = function () { this.remAt = Date.now(); return r.apply(this, arguments); }; }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(() => Elder.remResume(), 800); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'pill') Elder.remResume(true); });
+/* ปุ่มย้อนกลับของเครื่อง: ปิดแผ่นที่เปิดอยู่ก่อน แล้วค่อยออกจากแอป */
+window.fcBack = () => {
+  if (Call.pc || Room.on || UI.isOpen('call-incoming') || Elder.sos || Elder.sosTimer) return true; if (UI.isOpen('confirm')) { $('#cf-cancel').click(); return true; }
+  const o = $$('.sheet.open').pop(); if (o) { if (o.id === 'y' && Y.back) Y.back(); else if (o.dataset.dismiss !== 'no') UI.close(o.id); return true; }
+  if (document.body.dataset.app === 'family' && document.body.dataset.ftab && document.body.dataset.ftab !== 'now') { Tabs.go('now'); return true; } return document.body.dataset.app === 'elder';
+};
+if (Droid.n) {
+  { const s = Theme.set; Theme.set = function () { s.apply(this, arguments); Droid.bar(); }; } { const s = Session.set, c = Session.clear; Session.set = function (x) { s.call(this, x); Droid.mode(); }; Session.clear = function () { c.call(this); Droid.mode(); }; }
+  ['savePills', 'renderPills', 'newDay'].forEach(k => { const f = Elder[k]; Elder[k] = function () { const r = f.apply(this, arguments); Droid.pills(); return r; }; });
+  { const pc = Elder.pushCheck; Elder.pushCheck = async function () { await pc.call(this); const b = $('#e-npush'); if (!b.hidden) { b.onclick = () => this.pushOn(); return; } const i = await Droid.call('info'); if (i.fsi === false && this.pills.length) { $('b', b).textContent = 'แตะตรงนี้ ให้นาฬิกาปลุกยาขึ้นเต็มจอ'; b.hidden = false; b.onclick = () => Droid.call('fsi'); } }; }
+  document.addEventListener('DOMContentLoaded', () => {}); $$('.dr').forEach(e => { e.hidden = false; }); document.body.classList.add('droid'); new MutationObserver(() => Droid.bar()).observe(document.body, { attributes: true, attributeFilter: ['data-app'] });
+}
 /* =====================================================================
    APP BOOT
    ===================================================================== */
 const Update = {
-  V: 'fc-v4.2.0', busy() { return !!(Call.pc || Room.on || Elder.sos || Elder.sosTimer || Family.sosData || UI.anyOpen()); },
+  V: 'fc-v5.0.0', busy() { return !!(Call.pc || Room.on || Elder.sos || Elder.sosTimer || Family.sosData || UI.anyOpen()); },
   async check() {
     if (!navigator.onLine || this.found) return; let m; try { m = /const V = '([^']+)'/.exec(await (await fetch('sw.js', { cache: 'no-store' })).text()); } catch (e) { return; } if (!m || m[1] === this.V) return; this.found = true;
     const b = document.createElement('button'); b.className = 'upd'; b.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i> มีรุ่นใหม่ แตะเพื่ออัปเดต'; b.onclick = () => { if (this.busy()) return UI.toast('รอจบสายหรือเหตุฉุกเฉินก่อน', 'warn'); location.reload(); }; document.body.appendChild(b);
@@ -4445,7 +4490,7 @@ const App = {
     document.addEventListener('pointerdown', () => Beep.unlock(), { once: true });
     this.ready();
   },
-  ready() { setTimeout(() => $('#boot').classList.add('hide'), 250); },
+  ready() { setTimeout(() => $('#boot').classList.add('hide'), 250); Droid.mode(); Droid.ready(); },
   /* หน้าจอผู้สูงอายุไม่เด้งออกเอง: แสดงแถบให้เข้าระบบใหม่ นาฬิกา เตือนยา และปุ่มโทรยังใช้ได้ */
   authLost() { if (document.body.dataset.app === 'near') { store.del('fc:near'); location.replace(location.pathname); return; } if (document.body.dataset.app === 'elder') { $('#e-relogin').hidden = false; store.del('fc:rt:' + API.uid); Bus.drop(); connBadge($('#e-conn'), false); return; } if (this._al) return; this._al = true; if (this.nextAcct()) return; UI.toast('กรุณาเข้าสู่ระบบใหม่', 'warn'); setTimeout(() => this.logout(), 1500); },
   /* บัญชีหนึ่งใช้ไม่ได้แล้ว แต่ยังดูแลคนอื่นอยู่: เอาเฉพาะคนนั้นออก แล้วสลับไปคนถัดไป */

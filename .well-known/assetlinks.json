@@ -10,5 +10,17 @@
         "FE:07:FC:17:E6:A7:D2:84:29:3B:74:08:67:3C:3C:A2:0D:9E:96:4C:77:24:E8:3A:3E:1F:6C:9D:AB:5A:1A:B5"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.familycare.dulae",
+      "sha256_cert_fingerprints": [
+        "DB:9F:BE:DF:5E:4E:DA:DB:2C:4A:EA:69:26:46:60:C5:E7:78:6C:E2:59:8F:9F:02:BF:16:1F:AE:7C:4C:53:8D"
+      ]
+    }
   }
 ]
