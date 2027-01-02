@@ -10,15 +10,16 @@ T=$(adb shell date -d "@$(( $(adb shell date +%s | tr -d '\r') + 75 ))" +%H:%M |
 adb shell input keyevent HOME; adb shell am kill $P; adb shell input keyevent SLEEP; sleep 85; adb shell dumpsys power | grep mWakefulness= >> $O/alarm.txt; s 4-alarm-locked; adb shell dumpsys notification --noredact | grep -B2 -A25 "pkg=$P" | head -60 >> $O/alarm.txt; adb shell dumpsys activity top | grep ACTIVITY >> $O/alarm.txt
 adb shell input keyevent WAKEUP; adb shell wm dismiss-keyguard; sleep 2; s 5-alarm-unlocked; adb shell input keyevent HOME
 tap(){ adb shell input keyevent 0; adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; XY=$(adb shell cat /sdcard/u.xml | python3 -c "import re,sys;s=sys.stdin.read();m=[x for x in re.findall(r'<node[^>]*>',s) if re.search(sys.argv[1],x)];b=re.findall(r'\d+',re.search(r'bounds=\"([^\"]*)',m[-1]).group(1)) if m else [];print((int(b[0])+int(b[2]))//2,(int(b[1])+int(b[3]))//2) if b else print('')" "$1"); echo "tap [$1] -> $XY" >> $O/alarm.txt; [ -z "$XY" ] && adb shell cat /sdcard/u.xml | grep -oE '(text|package)="[^"]+"' | sort | uniq -c | head -30 >> $O/alarm.txt; [ -n "$XY" ] && adb shell input tap $XY; }
+pg(){ adb shell input keyevent HOME; sleep 2; adb shell input swipe 950 1000 120 1000 220; sleep 2; }
 # วางวิดเจ็ตบนหน้าหลักจริง
 bc --es do slots --es t 08:00
 for w in elder family; do adb shell am start -f 0x10008000 -n $P/.DbgActivity --es pin $w; sleep 6; [ $w = elder ] && s 6-pin; tap 'text="(Add automatically|Add to home screen|Add to Home screen|Add|เพิ่ม[^"]*)"'; sleep 2; adb shell input keyevent HOME; sleep 1; done
-bc --es do slots --es t 08:00; sleep 1; adb shell input keyevent HOME; sleep 2; s 7-home
-adb shell cmd uimode night yes; sleep 4; s 8-home-night; adb shell cmd uimode night no; sleep 2
-adb shell settings put system font_scale 1.3; sleep 5; s 9-home-bigfont; adb shell settings put system font_scale 1.0; sleep 3
-tap 'resource-id="app.familycare.dulae:id/sos"'; sleep 9; s 10-sos-tap; adb shell dumpsys activity top | grep "ACTIVITY $P" >> $O/alarm.txt
+bc --es do slots --es t 08:00; sleep 1; pg; s 7-home
+adb shell cmd uimode night yes; sleep 3; pg; s 8-home-night; adb shell cmd uimode night no; sleep 2
+adb shell settings put system font_scale 1.3; sleep 4; pg; s 9-home-bigfont; adb shell settings put system font_scale 1.0; sleep 3; pg
+tap 'resource-id="app.familycare.dulae:id/sos"'; sleep 9; s 10-sos-tap; adb shell dumpsys appwidget | grep -E 'provider=.*familycare|host.*launcher' | head >> $O/alarm.txt; adb shell dumpsys activity top | grep "ACTIVITY $P" >> $O/alarm.txt
 # รีสตาร์ทเครื่องแล้วนาฬิกาปลุกต้องยังอยู่
-adb reboot; sleep 8; adb wait-for-device; for i in $(seq 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done; sleep 35; echo "== after reboot" >> $O/alarm.txt; adb shell dumpsys alarm | grep -A2 "$P" | grep -E "slot|midnight|origWhen" | head -12 >> $O/alarm.txt; adb shell input keyevent WAKEUP; adb shell wm dismiss-keyguard; sleep 3; s 11-after-reboot
+adb reboot; sleep 8; adb wait-for-device; for i in $(seq 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done; sleep 35; echo "== after reboot" >> $O/alarm.txt; adb shell dumpsys alarm | grep -A2 "$P" | grep -E "slot|midnight|origWhen" | head -12 >> $O/alarm.txt; adb shell input keyevent WAKEUP; adb shell wm dismiss-keyguard; sleep 3; pg; s 11-after-reboot
 adb logcat -d -v brief | grep -iE "AndroidRuntime|FATAL|familycare|fc " | tail -80 > $O/log.txt
 adb shell dumpsys jobscheduler | grep -A4 "$P" | head -20 >> $O/log.txt
 exit 0
