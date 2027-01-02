@@ -35,9 +35,9 @@ import java.io.File
 import java.util.Locale
 
 class MainActivity : Activity() {
-  companion object { @Volatile var front = false }
+  companion object { @Volatile private var shown = false; @Volatile private var ready = false; val front get() = shown && ready }
   private lateinit var root: FrameLayout; private lateinit var web: WebView
-  private var page: JavaScriptReplyProxy? = null; private var go: String? = null; private var ready = false
+  private var page: JavaScriptReplyProxy? = null; private var go: String? = null
   private var tts: TextToSpeech? = null; private var ttsOk = false; private val waitSay = ArrayList<JSONObject>()
   private var onPerm: ((Boolean) -> Unit)? = null; private var files: ValueCallback<Array<Uri>>? = null; private var shot: Uri? = null
   private var full: View? = null; private var fullCb: WebChromeClient.CustomViewCallback? = null; private var err: View? = null; private val h = Handler(Looper.getMainLooper())
@@ -143,9 +143,9 @@ class MainActivity : Activity() {
   }
   private fun hideErr() { err?.let { root.removeView(it) }; err = null }
 
-  override fun onResume() { super.onResume(); front = true; web.onResume() }
-  override fun onPause() { front = false; super.onPause() }          // ไม่หยุดเว็บ เพื่อให้สายสนทนาและการเชื่อมต่อไม่หลุดตอนสลับแอป
-  override fun onDestroy() { front = false; tts?.shutdown(); root.removeAllViews(); web.destroy(); super.onDestroy() }
+  override fun onResume() { super.onResume(); shown = true; web.onResume() }
+  override fun onPause() { shown = false; super.onPause() }          // ไม่หยุดเว็บ เพื่อให้สายสนทนาและการเชื่อมต่อไม่หลุดตอนสลับแอป
+  override fun onDestroy() { shown = false; ready = false; tts?.shutdown(); root.removeAllViews(); web.destroy(); super.onDestroy() }
   @Deprecated("Deprecated in Java") override fun onBackPressed() {
     if (full != null) { web.webChromeClient?.onHideCustomView(); return }; if (!ready) { moveTaskToBack(true); return }
     web.evaluateJavascript("(window.fcBack&&window.fcBack())?1:0") { if (it != "1") moveTaskToBack(true) }

@@ -35,7 +35,7 @@ object Alarms {
   fun fire(c: Context, k: String, round: Int) {
     schedule(c); val s = slots(c).find { it.k == k } ?: return; if (s.left.isEmpty()) return
     if (round < GAP.size) set(c, System.currentTimeMillis() + GAP[round] * 60000L, pi(c, k, round + 1))
-    Widgets.elder(c); if (MainActivity.front) return             // แอปเปิดอยู่ หน้าเว็บเตือนเอง
+    Widgets.elder(c); if (MainActivity.front) return             // แอปเปิดอยู่และหน้าเว็บพร้อม หน้าเว็บเตือนเอง ถ้าเว็บโหลดไม่ขึ้นให้ปลุกตามปกติ
     ring(c, s)
   }
   fun later(c: Context, k: String) { clear(c, k); set(c, System.currentTimeMillis() + 10 * 60000L, pi(c, k, 2)) }

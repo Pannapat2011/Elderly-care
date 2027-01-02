@@ -40,8 +40,10 @@ object Widgets {
     val s = state(d, at); val sos = d.optJSONObject("sos") != null; setImageViewResource(R.id.icon, s.first); setTextViewText(R.id.head, s.second)
     setTextViewText(R.id.sub, err.ifEmpty { (if (d.optString("in").isNotBlank() && !sos) "บอกเมื่อ ${d.optString("in")} น.  " else "") + "อัปเดต " + SimpleDateFormat("HH:mm", TH).format(Date(at)) + " น." })
     setViewVisibility(R.id.facts, View.VISIBLE); setTextViewText(R.id.f1, if (d.optInt("total") > 0) "ยา ${d.optInt("done")}/${d.optInt("total")}" else "ยา -"); setTextViewText(R.id.f2, "น้ำ ${d.optInt("water")} แก้ว"); setTextViewText(R.id.f3, "ดัน " + d.optString("bp").ifBlank { "-" })
-    if (sos) { setImageViewResource(R.id.bg, R.drawable.w_red); setTextColor(R.id.head, -1); setTextColor(R.id.sub, -1) } else { setImageViewResource(R.id.bg, R.drawable.w_scene); setTextColor(R.id.head, c.getColor(R.color.ink)); setTextColor(R.id.sub, c.getColor(R.color.ink2)) }
+    if (sos) { setImageViewResource(R.id.bg, R.drawable.w_red); setTextColor(R.id.head, -1); setTextColor(R.id.sub, -1); setInt(R.id.sync, "setColorFilter", -1) } else { setImageViewResource(R.id.bg, R.drawable.w_scene); ink(c, R.id.head, "setTextColor", R.color.ink); ink(c, R.id.sub, "setTextColor", R.color.ink2); ink(c, R.id.sync, "setColorFilter", R.color.ink2) }
   }
+  /* ให้หน้าหลักเลือกสีเอง จะได้เปลี่ยนตามโหมดกลางวันกลางคืนทันที */
+  private fun RemoteViews.ink(c: Context, v: Int, f: String, col: Int) { if (android.os.Build.VERSION.SDK_INT >= 31) setColor(v, f, col) else setInt(v, f, c.getColor(col)) }
   fun family(c: Context) { val i = ids(c, FamilyWidget::class.java); if (i.isNotEmpty()) AppWidgetManager.getInstance(c).updateAppWidget(i, familyView(c)) }
   fun sync(c: Context, done: () -> Unit = {}) {
     val p = c.fc(); val u = p.getString("url", "") ?: ""; val t = p.getString("token", "") ?: ""; val id = p.getString("id", "") ?: ""; if (p.getString("mode", "") != "family" || !u.startsWith("https://script.google.com/") || t.isEmpty() || ids(c, FamilyWidget::class.java).isEmpty()) { done(); return }
