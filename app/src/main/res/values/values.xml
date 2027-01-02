@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="d_elder">เวลา ยามื้อถัดไป และปุ่มขอความช่วยเหลือ</string>
+  <string name="d_family">วันนี้ท่านเป็นอย่างไร กินยาครบไหม</string>
+  <color name="wall">#CFB283</color><color name="ink">#2B1C0C</color><color name="ink2">#4A3216</color><color name="chip">#F2FFFDF7</color><color name="chipInk">#22190E</color><color name="page">#F5EEE2</color>
+  <style name="Main" parent="android:Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/wall</item><item name="android:statusBarColor">@android:color/transparent</item><item name="android:navigationBarColor">@android:color/transparent</item><item name="android:windowLightStatusBar">true</item></style>
+  <style name="Alarm" parent="android:Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/wall</item><item name="android:statusBarColor">@android:color/transparent</item><item name="android:navigationBarColor">@android:color/transparent</item></style>
+</resources>

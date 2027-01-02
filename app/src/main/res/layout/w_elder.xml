@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/w_bg" android:clipToOutline="true" android:theme="@android:style/Theme.DeviceDefault.DayNight">
+  <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/w_scene" android:importantForAccessibility="no" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:padding="12dp" android:baselineAligned="false">
+    <LinearLayout android:id="@+id/open" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center_vertical">
+      <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="HH:mm" android:format24Hour="HH:mm" android:textSize="46sp" android:textColor="@color/ink" android:fontFamily="sans-serif-medium" android:includeFontPadding="false" android:maxLines="1" />
+      <TextView android:id="@+id/date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/ink" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" />
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/chip" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="6dp" android:paddingEnd="10dp" android:paddingTop="4dp" android:paddingBottom="4dp">
+        <ImageView android:id="@+id/icon" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/i_pill" android:importantForAccessibility="no" />
+        <TextView android:id="@+id/next" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp" android:textSize="15sp" android:textStyle="bold" android:textColor="@color/chipInk" android:maxLines="2" android:ellipsize="end" android:text="เปิดแอปเพื่อเริ่มใช้" />
+      </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/sos" android:layout_width="96dp" android:layout_height="match_parent" android:layout_marginStart="12dp" android:background="@drawable/btn_sos" android:gravity="center" android:orientation="vertical" android:paddingBottom="5dp">
+      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SOS" android:textColor="#FFFFFF" android:textSize="26sp" android:fontFamily="sans-serif-black" android:includeFontPadding="false" />
+      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center" android:text="ขอความ\nช่วยเหลือ" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" />
+    </LinearLayout>
+  </LinearLayout>
+</FrameLayout>

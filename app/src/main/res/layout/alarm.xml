@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/wall" android:fillViewport="true">
+  <LinearLayout android:id="@+id/box" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center" android:padding="24dp">
+    <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="HH:mm" android:format24Hour="HH:mm" android:textSize="72sp" android:textColor="@color/ink" android:includeFontPadding="false" />
+    <ImageView android:layout_width="180dp" android:layout_height="180dp" android:src="@drawable/i_pill" android:importantForAccessibility="no" />
+    <TextView android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:textSize="34sp" android:textStyle="bold" android:textColor="@color/ink" />
+    <TextView android:id="@+id/names" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:background="@drawable/chip" android:gravity="center" android:padding="16dp" android:textSize="24sp" android:textStyle="bold" android:textColor="@color/chipInk" android:lineSpacingExtra="4dp" />
+    <Button android:id="@+id/go" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="88dp" android:layout_marginTop="22dp" android:background="@drawable/btn_go" android:stateListAnimator="@null" android:textAllCaps="false" android:text="ดูยาและกดว่ากินแล้ว" android:textColor="#FFFFFF" android:textSize="25sp" android:textStyle="bold" android:paddingBottom="5dp" />
+    <Button android:id="@+id/later" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp" android:layout_marginTop="12dp" android:background="@drawable/btn_later" android:stateListAnimator="@null" android:textAllCaps="false" android:text="อีก 10 นาทีเตือนใหม่" android:textColor="#3A2A12" android:textSize="21sp" android:textStyle="bold" android:paddingBottom="5dp" />
+  </LinearLayout>
+</ScrollView>

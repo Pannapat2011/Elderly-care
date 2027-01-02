@@ -1,0 +1,1 @@
+-keep class app.familycare.dulae.PushExt { *; }

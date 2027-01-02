@@ -1,0 +1,11 @@
+plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
+android {
+  namespace = "app.familycare.dulae"; compileSdk = 35; buildToolsVersion = "35.0.0"
+  defaultConfig { applicationId = "app.familycare.dulae"; minSdk = 26; targetSdk = 35; versionCode = 10; versionName = "5.0.0"; resourceConfigurations += listOf("th", "en") }
+  buildTypes { release { isMinifyEnabled = true; isShrinkResources = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "rules.pro") } }
+  buildFeatures { buildConfig = true }
+  compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+  kotlinOptions { jvmTarget = "17" }
+  lint { checkReleaseBuilds = true; abortOnError = false; textReport = true }
+}
+dependencies { implementation("androidx.core:core-ktx:1.15.0"); implementation("androidx.webkit:webkit:1.12.1"); implementation("com.onesignal:OneSignal:5.1.29") }

@@ -1,0 +1,62 @@
+package app.familycare.dulae
+import android.app.*
+import android.content.*
+import android.os.Build
+import org.json.JSONArray
+import org.json.JSONObject
+import java.text.SimpleDateFormat
+import java.util.*
+
+/* ตารางยาที่หน้าเว็บส่งมาให้ เก็บในเครื่อง จึงปลุกได้แม้ไม่มีเน็ตและปิดแอป */
+data class Slot(val k: String, val label: String, val time: String, val names: List<String>, val left: List<String>)
+object Alarms {
+  private val GAP = intArrayOf(15, 15, 30)                       // ย้ำครบ 15, 30 และ 60 นาที
+  fun day(ms: Long = System.currentTimeMillis()): String = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(ms))
+  fun isElder(c: Context) = c.fc().getString("mode", "") == "elder"
+  fun save(c: Context, d: JSONObject) { c.fc().edit().putString("slots", d.optJSONArray("slots")?.toString() ?: "[]").putString("day", d.optString("day")).commit(); slots(c).forEach { if (it.left.isEmpty()) clear(c, it.k) }; schedule(c); Widgets.elder(c) }
+  fun slots(c: Context): List<Slot> {
+    if (!isElder(c)) return emptyList(); val fresh = c.fc().getString("day", "") == day(); val a = try { JSONArray(c.fc().getString("slots", "[]")) } catch (e: Exception) { JSONArray() }
+    return (0 until a.length()).mapNotNull { i -> val o = a.optJSONObject(i) ?: return@mapNotNull null; val n = list(o.optJSONArray("names")); if (n.isEmpty() || !Regex("\\d\\d:\\d\\d").matches(o.optString("time"))) null else Slot(o.optString("k"), o.optString("label"), o.optString("time"), n, if (fresh) list(o.optJSONArray("left")) else n) }
+  }
+  private fun list(a: JSONArray?) = (0 until (a?.length() ?: 0)).map { a!!.optString(it) }.filter { it.isNotBlank() }
+  fun at(time: String, plusDays: Int = 0): Long { val x = Calendar.getInstance(); x.set(Calendar.HOUR_OF_DAY, time.substring(0, 2).toInt()); x.set(Calendar.MINUTE, time.substring(3, 5).toInt()); x.set(Calendar.SECOND, 0); x.set(Calendar.MILLISECOND, 0); x.add(Calendar.DAY_OF_YEAR, plusDays); return x.timeInMillis }
+  private fun code(k: String) = 100 + "mneb".indexOf(k.ifEmpty { "x" })
+  private fun pi(c: Context, k: String, round: Int): PendingIntent = PendingIntent.getBroadcast(c, code(k) + if (round == 0) 0 else 50, Intent(c, AlarmReceiver::class.java).setAction(if (round == 0) "slot" else "again").putExtra("k", k).putExtra("round", round), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+  private fun set(c: Context, t: Long, p: PendingIntent) {
+    val am = c.getSystemService(AlarmManager::class.java); val show = PendingIntent.getActivity(c, 1, Intent(c, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
+    try { if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) am.setAlarmClock(AlarmManager.AlarmClockInfo(t, show), p) else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, p) } catch (e: SecurityException) { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, p) }
+  }
+  fun schedule(c: Context) {
+    val am = c.getSystemService(AlarmManager::class.java); val now = System.currentTimeMillis(); val on = slots(c).associateBy { it.k }
+    listOf("m", "n", "e", "b").forEach { k -> val s = on[k]; if (s == null) { am.cancel(pi(c, k, 0)); am.cancel(pi(c, k, 1)); return@forEach }; if (s.left.isEmpty()) am.cancel(pi(c, k, 1)); val t = at(s.time); set(c, if (t > now + 1000 && s.left.isNotEmpty()) t else at(s.time, 1), pi(c, k, 0)) }
+    val mid = PendingIntent.getBroadcast(c, 90, Intent(c, AlarmReceiver::class.java).setAction("midnight"), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+    if (isElder(c)) am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at("00:00", 1) + 20000, mid) else am.cancel(mid)
+  }
+  fun fire(c: Context, k: String, round: Int) {
+    schedule(c); val s = slots(c).find { it.k == k } ?: return; if (s.left.isEmpty()) return
+    if (round < GAP.size) set(c, System.currentTimeMillis() + GAP[round] * 60000L, pi(c, k, round + 1))
+    Widgets.elder(c); if (MainActivity.front) return             // แอปเปิดอยู่ หน้าเว็บเตือนเอง
+    ring(c, s)
+  }
+  fun later(c: Context, k: String) { clear(c, k); set(c, System.currentTimeMillis() + 10 * 60000L, pi(c, k, 2)) }
+  fun clear(c: Context, k: String) { c.getSystemService(NotificationManager::class.java).cancel(code(k)) }
+  fun lastRing(c: Context) = c.fc().getLong("ring", 0)
+  fun ring(c: Context, s: Slot) {
+    c.fc().edit().putLong("ring", System.currentTimeMillis()).apply()
+    val full = PendingIntent.getActivity(c, code(s.k), Intent(c, AlarmActivity::class.java).putExtra("k", s.k).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+    val open = PendingIntent.getActivity(c, code(s.k) + 20, Intent(c, MainActivity::class.java).setAction("pill").putExtra("go", "pill").putExtra("k", s.k), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+    val later = PendingIntent.getBroadcast(c, code(s.k) + 30, Intent(c, AlarmReceiver::class.java).setAction("later").putExtra("k", s.k), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+    val n = Notification.Builder(c, CH_PILL).setSmallIcon(R.drawable.ic_stat).setColor(0xFF0E6657.toInt()).setContentTitle("ถึงเวลากินยามื้อ${s.label}").setContentText(s.left.joinToString(", ")).setStyle(Notification.BigTextStyle().bigText(s.left.joinToString("\n")))
+      .setCategory(Notification.CATEGORY_ALARM).setVisibility(Notification.VISIBILITY_PUBLIC).setOngoing(true).setAutoCancel(true).setTimeoutAfter(5 * 60000L).setContentIntent(open).setFullScreenIntent(full, true)
+      .addAction(Notification.Action.Builder(null, "ดูยา", open).build()).addAction(Notification.Action.Builder(null, "อีก 10 นาที", later).build()).build()
+    n.flags = n.flags or Notification.FLAG_INSISTENT
+    try { c.getSystemService(NotificationManager::class.java).notify(code(s.k), n) } catch (e: SecurityException) {}
+  }
+}
+class AlarmReceiver : BroadcastReceiver() {
+  override fun onReceive(c: Context, i: Intent) {
+    val k = i.getStringExtra("k") ?: ""
+    when (i.action) { "slot" -> Alarms.fire(c, k, 0); "again" -> Alarms.fire(c, k, i.getIntExtra("round", 3)); "later" -> Alarms.later(c, k); "midnight" -> { Alarms.schedule(c); Widgets.elder(c) } }
+  }
+}
+class BootReceiver : BroadcastReceiver() { override fun onReceive(c: Context, i: Intent) { if (i.action in setOf(Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED)) { Alarms.schedule(c); Widgets.all(c) } } }

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B4A40">
+<title>FamilyCare หน้าจอดูแลพ่อแม่ที่อยู่ไกล</title>
+<meta name="description" content="วางหน้าจอไว้ที่บ้านพ่อแม่ เตือนกินยา กดขอความช่วยเหลือ และวิดีโอคอลถึงมือถือลูกหลาน">
+<meta property="og:title" content="FamilyCare หน้าจอดูแลพ่อแม่ที่อยู่ไกล"><meta property="og:description" content="เตือนกินยา SOS และวิดีโอคอล ในหน้าจอเดียวที่ผู้สูงอายุใช้เป็น"><meta property="og:image" content="https://dulae.vercel.app/icons/icon-512.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0B4A40;--g2:#083A32;--b:#0E6657;--bg:#EAF1ED;--t:#0F241F;--m:#4F675F;--on:#EAF6F1;--on2:#A9D3C5;--p:#F7B267;--pd:#3A1B02;--sos:#C5281C;--ok:#1F7A43;--line:#D5E2DB;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'IBM Plex Sans Thai Looped','Sarabun',system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.65;font-size:17px;overflow-x:hidden}
+button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}a{color:inherit}h1,h2,h3{line-height:1.3;text-wrap:balance}:focus-visible{outline:3px solid var(--p);outline-offset:3px}[hidden]{display:none!important}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cpath d='M215 273Q236 241 264 214M264 214Q273 217 282 221M242 147Q258 179 264 214M282 221Q289 232 294 244M282 221Q307 209 326 190M303 248Q321 261 338 275M303 248Q309 217 326 190M294 244Q299 246 303 248M326 190Q330 187 333 183M225 293Q226 309 232 324M225 293Q256 264 294 244M215 273Q221 283 225 293M333 183Q345 189 358 193M289 134Q310 159 333 183M190 163Q198 166 205 170M177 237Q189 203 205 170M205 170Q223 157 242 147M242 147Q246 139 252 133M177 237Q197 254 215 273M204 101Q225 121 252 133M252 133Q262 129 270 123M169 134Q181 147 190 163M179 162Q185 162 190 163M353 258Q397 270 443 267M353 258Q357 225 358 193M338 275Q345 265 353 258M358 193Q383 181 410 170M128 122Q154 142 179 162M103 161Q141 165 179 162M151 96Q168 96 185 102M169 134Q177 118 185 102M185 102Q195 103 204 101M139 114Q155 123 169 134M128 122Q134 118 139 114M109 133Q118 126 128 122M118 239Q147 237 177 237M394 110Q393 95 398 80M289 134Q342 124 394 110M394 110Q402 140 410 170M270 123Q279 130 289 134M330 312Q335 293 338 275M255 326Q292 315 330 312M270 123Q278 105 279 87M170 -14Q179 46 204 101M139 114Q143 104 151 96M255 326Q277 372 314 408M232 324Q244 323 255 326M53 302Q81 285 102 260M102 260Q152 311 203 363M102 260Q110 249 118 239M203 363Q216 342 232 324M94 175Q110 206 118 239M184 400Q196 383 203 363M332 314Q339 335 348 356M332 314Q402 327 471 315M421 175Q437 171 452 167M410 170Q415 173 421 175M421 175Q434 221 443 267M348 356Q376 359 405 362M339 411Q344 384 348 356M137 -7Q137 45 151 96M32 167Q64 167 94 175M94 175Q99 168 103 161M99 -11Q118 -11 137 -7M137 -7Q154 -11 170 -14M279 87Q309 70 337 50M232 9Q254 49 279 87M339 411Q368 408 398 413M337 50Q366 68 398 80M337 50Q334 21 338 -8M103 161Q107 147 109 133M61 56Q83 96 109 133M398 80Q431 61 461 36M232 429Q273 417 314 408M184 400Q206 419 232 429M314 408Q326 409 338 412M398 413Q426 440 461 456M398 413Q401 387 405 362M405 362Q442 345 471 317M398 -7Q426 20 461 36M232 9Q273 -3 314 -12M314 -12Q326 -11 338 -8M184 -20Q206 -1 232 9M55 34Q57 45 61 56M32 167Q42 110 61 56M337 470Q334 441 338 412M-22 80Q11 61 41 36M41 36Q48 35 55 34M-22 -7Q6 20 41 36M1 175Q17 171 32 167M398 -7Q401 -33 405 -58M339 -9Q368 -12 398 -7M170 406Q179 466 204 521M170 406Q177 402 184 400M137 413Q154 409 170 406M-10 170Q-5 173 1 175M1 175Q14 221 23 267M23 267Q40 282 53 302M51 315Q53 308 53 302M137 413Q137 465 151 516M99 409Q118 409 137 413M-67 258Q-23 270 23 267M-15 362Q22 345 51 317M51 317Q71 365 99 409M-88 314Q-18 327 51 315M55 454Q74 429 99 409M55 34Q74 9 99 -11M-22 413Q6 440 41 456' fill='none' stroke='%23fff' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E");background-size:420px;color:var(--on);padding:22px 0 72px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:44px}nav b{font-size:1.2rem}nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:12px;text-decoration:none;font-weight:600;background:rgba(255,255,255,.12)}
+.hero h1{font-size:clamp(2.1rem,5.4vw,3.5rem);font-weight:700;max-width:15em}.hero .lead{font-size:1.15rem;color:var(--on2);max-width:34em;margin:14px 0 26px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border-radius:16px;background:var(--p);color:var(--pd);font-weight:700;font-size:1.12rem;text-decoration:none;transition:transform .2s var(--ease)}.cta:hover{transform:translateY(-2px)}.cta.g{background:var(--b);color:#fff}.cta:disabled{opacity:.6}
+/* ลองกดดู */
+.demo{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:center;margin-top:46px}
+.scr{background:var(--bg);color:var(--t);border-radius:26px;padding:16px;border:12px solid #06231E;box-shadow:0 40px 80px -30px #000a}
+.scr .top{display:grid;grid-template-columns:1fr 1fr;gap:12px}.clk{background:var(--g2);color:var(--on);border-radius:18px;padding:16px 18px;grid-row:span 2}.clk b{display:block;font-weight:300;font-size:3.6rem;line-height:1}.clk span{color:var(--on2)}
+.scr button{border-radius:16px;font-weight:600;min-height:72px;padding:12px;background:#fff;text-align:left;line-height:1.35;transition:transform .15s var(--ease),background .2s}.scr button:active{transform:scale(.97)}.scr .pill{background:var(--p);color:var(--pd)}.scr .done{background:#DDF0E3;color:#14532D}.scr .sos{grid-column:1/-1;width:100%;margin-top:12px;background:var(--sos);color:#fff;text-align:center;font-size:1.3rem;min-height:76px}
+.ph{background:#fff;color:var(--t);border-radius:34px;border:10px solid #06231E;padding:20px 16px;min-height:430px;max-width:330px;width:100%;margin:0 auto;box-shadow:0 40px 80px -30px #000a;display:flex;flex-direction:column}
+.ph h3{font-size:1.05rem}.ph .st{font-size:.85rem;color:var(--ok);font-weight:600;margin-bottom:12px}.al{background:var(--sos);color:#fff;border-radius:18px;padding:14px;margin-bottom:12px}.al button{margin-top:10px;width:100%;min-height:48px;border-radius:12px;background:#fff;color:#A81F15;font-weight:700}
+.lg{list-style:none;display:flex;flex-direction:column;gap:0;font-size:.95rem}.lg li{padding:10px 0;border-top:1px solid var(--line);animation:in .4s var(--ease)}.lg small{color:var(--m);display:block}@keyframes in{from{opacity:0;transform:translateY(-8px)}}
+.cap{color:var(--on2);margin-top:18px;text-align:center}
+section{padding:76px 0}h2{font-size:clamp(1.6rem,3.6vw,2.3rem);margin-bottom:28px;max-width:18em}
+/* หนึ่งวัน */
+.day{display:grid;gap:0}.day div{display:grid;grid-template-columns:120px 1fr;gap:22px;padding:22px 0;border-top:1px solid #B4C8BE}.day time{font-size:1.9rem;font-weight:300;color:var(--b);font-variant-numeric:tabular-nums;line-height:1.3}.day h3{font-size:1.2rem}.day p{color:var(--m);max-width:44em}
+.lim{background:#fff}.lim .two{display:grid;grid-template-columns:1fr 1fr;gap:44px}.lim ul{padding-left:1.15em}.lim li{margin-bottom:10px}.lim h3{margin-bottom:12px;font-size:1.2rem}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:720px}.pr div{background:#fff;border-radius:22px;padding:26px}.pr .n{font-size:2.3rem;font-weight:700;color:var(--b)}.pr .n small{font-size:1rem;color:var(--m);font-weight:500}
+.try{background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cpath d='M215 273Q236 241 264 214M264 214Q273 217 282 221M242 147Q258 179 264 214M282 221Q289 232 294 244M282 221Q307 209 326 190M303 248Q321 261 338 275M303 248Q309 217 326 190M294 244Q299 246 303 248M326 190Q330 187 333 183M225 293Q226 309 232 324M225 293Q256 264 294 244M215 273Q221 283 225 293M333 183Q345 189 358 193M289 134Q310 159 333 183M190 163Q198 166 205 170M177 237Q189 203 205 170M205 170Q223 157 242 147M242 147Q246 139 252 133M177 237Q197 254 215 273M204 101Q225 121 252 133M252 133Q262 129 270 123M169 134Q181 147 190 163M179 162Q185 162 190 163M353 258Q397 270 443 267M353 258Q357 225 358 193M338 275Q345 265 353 258M358 193Q383 181 410 170M128 122Q154 142 179 162M103 161Q141 165 179 162M151 96Q168 96 185 102M169 134Q177 118 185 102M185 102Q195 103 204 101M139 114Q155 123 169 134M128 122Q134 118 139 114M109 133Q118 126 128 122M118 239Q147 237 177 237M394 110Q393 95 398 80M289 134Q342 124 394 110M394 110Q402 140 410 170M270 123Q279 130 289 134M330 312Q335 293 338 275M255 326Q292 315 330 312M270 123Q278 105 279 87M170 -14Q179 46 204 101M139 114Q143 104 151 96M255 326Q277 372 314 408M232 324Q244 323 255 326M53 302Q81 285 102 260M102 260Q152 311 203 363M102 260Q110 249 118 239M203 363Q216 342 232 324M94 175Q110 206 118 239M184 400Q196 383 203 363M332 314Q339 335 348 356M332 314Q402 327 471 315M421 175Q437 171 452 167M410 170Q415 173 421 175M421 175Q434 221 443 267M348 356Q376 359 405 362M339 411Q344 384 348 356M137 -7Q137 45 151 96M32 167Q64 167 94 175M94 175Q99 168 103 161M99 -11Q118 -11 137 -7M137 -7Q154 -11 170 -14M279 87Q309 70 337 50M232 9Q254 49 279 87M339 411Q368 408 398 413M337 50Q366 68 398 80M337 50Q334 21 338 -8M103 161Q107 147 109 133M61 56Q83 96 109 133M398 80Q431 61 461 36M232 429Q273 417 314 408M184 400Q206 419 232 429M314 408Q326 409 338 412M398 413Q426 440 461 456M398 413Q401 387 405 362M405 362Q442 345 471 317M398 -7Q426 20 461 36M232 9Q273 -3 314 -12M314 -12Q326 -11 338 -8M184 -20Q206 -1 232 9M55 34Q57 45 61 56M32 167Q42 110 61 56M337 470Q334 441 338 412M-22 80Q11 61 41 36M41 36Q48 35 55 34M-22 -7Q6 20 41 36M1 175Q17 171 32 167M398 -7Q401 -33 405 -58M339 -9Q368 -12 398 -7M170 406Q179 466 204 521M170 406Q177 402 184 400M137 413Q154 409 170 406M-10 170Q-5 173 1 175M1 175Q14 221 23 267M23 267Q40 282 53 302M51 315Q53 308 53 302M137 413Q137 465 151 516M99 409Q118 409 137 413M-67 258Q-23 270 23 267M-15 362Q22 345 51 317M51 317Q71 365 99 409M-88 314Q-18 327 51 315M55 454Q74 429 99 409M55 34Q74 9 99 -11M-22 413Q6 440 41 456' fill='none' stroke='%23fff' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E");background-size:420px;color:var(--on)}.try .box{background:#fff;color:var(--t);border-radius:26px;padding:28px;max-width:520px}.try label{display:block;font-weight:600;margin-bottom:14px}.try input:not([type=checkbox]){display:block;width:100%;min-height:54px;border-radius:12px;border:1px solid #B4C8BE;padding:0 14px;margin-top:6px;background:#fff}.try .ag{display:flex;gap:12px;font-weight:500;font-size:.95rem}.try .ag input{width:24px;height:24px;flex-shrink:0;margin-top:3px}.er{color:#B8261B;font-weight:600;margin-bottom:12px}
+.id{font-size:1.7rem;font-weight:700;font-family:ui-monospace,monospace;background:var(--bg);border-radius:12px;padding:12px;text-align:center;margin:10px 0;overflow-wrap:anywhere}.box ol{padding-left:1.2em}.box li{margin-bottom:8px}
+footer{padding:34px 0 50px;color:var(--m);font-size:.95rem}
+@media(max-width:860px){.demo{grid-template-columns:1fr}.lim .two,.pr{grid-template-columns:1fr}.day div{grid-template-columns:1fr;gap:4px}.ph{min-height:330px}section{padding:56px 0}.clk b{font-size:2.7rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="w">
+  <nav><b>FamilyCare</b><a href="./">เข้าสู่ระบบ</a></nav>
+  <h1>พ่อแม่อยู่บ้านคนเดียว<br>คุณรู้ทันทีเมื่อท่านต้องการ</h1>
+  <p class="lead">วางแท็บเล็ตหรือมือถือเก่าไว้ที่บ้าน เปิดเป็นหน้าจอปุ่มใหญ่ที่ผู้สูงอายุใช้เป็น ทุกอย่างที่ท่านกดจะถึงมือถือของคุณ</p>
+  <a class="cta" id="c1" href="#try">ดูวิธีเริ่มใช้</a>
+  <div class="demo" id="demo">
+    <div class="scr" aria-label="ตัวอย่างหน้าจอที่บ้าน">
+      <div class="top"><div class="clk"><b id="ck">08:00</b><span id="dt"></span></div><button class="pill" id="d-p">ถึงเวลายามื้อเช้า<br>แตะเมื่อทานแล้ว</button><button id="d-w">ดื่มน้ำแล้ว <span id="d-wn">2</span> จาก 8 แก้ว</button></div>
+      <button class="sos" id="d-s">ขอความช่วยเหลือด่วน</button>
+    </div>
+    <div class="ph" aria-live="polite" aria-label="ตัวอย่างมือถือลูกหลาน"><h3>คุณยายสมใจ</h3><div class="st">ออนไลน์</div><div id="d-a"></div><ul class="lg" id="d-l"><li>ตื่นแล้ว สบายดี<small>07:12 น.</small></li></ul></div>
+  </div>
+  <p class="cap">ลองกดปุ่มบนหน้าจอที่บ้าน แล้วดูมือถือลูกหลาน เป็นตัวอย่าง ไม่ส่งจริง</p>
+</div></header>
+
+<section><div class="w"><h2>หนึ่งวันของคนที่บ้าน</h2><div class="day">
+  <div><time>07:00</time><span><h3>กดว่าตื่นแล้ว สบายดี</h3><p>ถ้ายังไม่กดตามเวลาที่ตั้งไว้ มือถือของทุกคนในบ้านจะเตือน</p></span></div>
+  <div><time>08:00</time><span><h3>เตือนกินยาด้วยเสียงพูดและรูปเม็ดยา</h3><p>ไม่กดว่าทานแล้วภายใน 30 นาที คุณจะรู้ พร้อมชื่อยาที่ยังไม่ได้ทาน</p></span></div>
+  <div><time>10:30</time><span><h3>มีคนโทรมาน่าสงสัย</h3><p>ท่านแตะปุ่มเดียว คุณได้รับแจ้งทันที ก่อนที่จะมีการโอนเงิน</p></span></div>
+  <div><time>15:00</time><span><h3>วิดีโอคอลโดยไม่ต้องหาแอป</h3><p>แตะรูปหน้าหลานบนจอ หรือให้คุณโทรเข้ามา ท่านแค่กดปุ่มสีเขียว</p></span></div>
+  <div><time>21:00</time><span><h3>เช็กแก๊ส ประตู ไฟ ก่อนนอน</h3><p>จอจะหรี่เองตอนกลางคืน เหลือนาฬิกากับปุ่มขอความช่วยเหลือขนาดใหญ่</p></span></div>
+  <div><time>ทุกเมื่อ</time><span><h3>กด SOS แล้วถึงทุกคนพร้อมกัน</h3><p>พร้อมตำแหน่งและเบอร์กู้ภัย เมื่อมีคนรับเรื่อง ท่านเห็นบนจอว่าใครกำลังมา ถ้าไม่มีใครรับ ระบบจะส่งซ้ำ</p></span></div>
+</div></div></section>
+
+<section class="lim"><div class="w"><h2>สิ่งที่ควรรู้ก่อนใช้</h2><div class="two">
+  <div><h3>สิ่งที่ต้องมี</h3><ul><li>แท็บเล็ตหรือมือถือ 1 เครื่องที่บ้าน เสียบสายชาร์จไว้</li><li>อินเทอร์เน็ตที่บ้าน และมือถือของลูกหลาน</li><li>อนุญาตการแจ้งเตือนในมือถือลูกหลานทุกเครื่อง</li></ul></div>
+  <div><h3>สิ่งที่ระบบทำแทนไม่ได้</h3><ul><li>ไม่ใช่อุปกรณ์การแพทย์ และไม่วินิจฉัยโรค</li><li>ถ้าเน็ตหรือไฟดับ SOS จะส่งไม่ออก จอจะบอกให้โทรแทน และคุณจะได้รับเตือนว่าจอขาดการติดต่อ</li><li>เหตุฉุกเฉินจริงให้โทร 1669 เสมอ</li></ul></div>
+</div></div></section>
+
+<section id="price" hidden><div class="w"><h2>ราคาต่อ 30 วัน</h2><div class="pr" id="pr"></div></div></section>
+
+<section class="try" id="try"><div class="w"><h2 id="t-h">เริ่มใช้กับคนที่บ้าน</h2>
+  <div class="box" id="t-off"><p>ตอนนี้เปิดบัญชีให้ทีละบ้าน ติดต่อเราเพื่อเปิดบัญชีและช่วยตั้งค่าเครื่องแรก</p><a class="cta g" id="t-line" style="margin-top:18px" hidden target="_blank" rel="noopener">ติดต่อเรา</a></div>
+  <form class="box" id="t-f" hidden novalidate>
+    <label>ชื่อผู้สูงอายุ<input id="t-n" maxlength="80" autocomplete="off" required></label>
+    <label>เบอร์โทรของคุณ<input id="t-p" type="tel" inputmode="numeric" maxlength="12" autocomplete="tel" required></label>
+    <label>ตั้งรหัสผ่าน อย่างน้อย 6 ตัว<input id="t-w" type="password" minlength="6" autocomplete="new-password" required></label>
+    <label class="ag"><input type="checkbox" id="t-g"><span>ยินยอมให้เก็บชื่อ เบอร์โทร ข้อมูลยาและสุขภาพที่กรอก เพื่อใช้แสดงและแจ้งเตือนในครอบครัวนี้ และได้บอกผู้สูงอายุแล้ว</span></label>
+    <p class="er" id="t-e" role="alert" hidden></p>
+    <button class="cta g" id="t-b" style="width:100%">เริ่มทดลอง 7 วัน</button>
+  </form>
+  <div class="box" id="t-ok" hidden><h3>เปิดบัญชีแล้ว</h3><p>จดรหัสเครื่องนี้ไว้ ใช้คู่กับรหัสผ่านที่คุณตั้ง</p><div class="id" id="t-id"></div><ol><li>ที่เครื่องของผู้สูงอายุ เปิด dulae.vercel.app เลือก “ผู้สูงอายุ” แล้วใส่รหัส</li><li>ที่มือถือของคุณ เลือก “ครอบครัว” ใส่รหัสเดียวกัน แล้วเปิดแจ้งเตือน</li><li>ลองกด SOS ที่เครื่องของผู้สูงอายุ 1 ครั้ง ให้แน่ใจว่าเด้งถึงมือถือคุณ</li></ol><a class="cta g" href="./?mode=family" style="margin-top:12px">เปิดแอปครอบครัว</a></div>
+</div></section>
+<footer><div class="w">FamilyCare ผู้ช่วยดูแลผู้สูงอายุ ไม่ใช่บริการการแพทย์ฉุกเฉิน</div></footer>
+<script>
+const $=q=>document.querySelector(q),GAS='https://script.google.com/macros/s/AKfycbwznyhlsJtLhKm7IzPagImHvrMSJJKh3kKBO-7HtFtZR6GE5bm0P2vc7z2PqLdzAt--Gw/exec',esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),hm=()=>new Date().toTimeString().slice(0,5);
+const call=async p=>{const b=new URLSearchParams();b.append('data',JSON.stringify(p));return(await fetch(GAS,{method:'POST',body:b})).json()};
+const tick=()=>{$('#ck').textContent=hm();$('#dt').textContent=new Date().toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long'})};tick();setInterval(tick,5000);
+const log=t=>{const l=document.createElement('li');l.innerHTML=esc(t)+'<small>'+hm()+' น.</small>';$('#d-l').prepend(l);while($('#d-l').children.length>5)$('#d-l').lastChild.remove()};
+let w=2;$('#d-p').onclick=function(){if(this.classList.contains('done'))return;this.className='done';this.textContent='ทานยามื้อเช้าแล้ว เก่งมากค่ะ';log('ทานยามื้อเช้าแล้ว')};$('#d-w').onclick=()=>{if(w>=8)return;w++;$('#d-wn').textContent=w;log('ดื่มน้ำแก้วที่ '+w)};
+$('#d-s').onclick=function(){if(this.dataset.on)return;this.dataset.on=1;this.textContent='ส่งแล้ว กำลังรอลูกหลาน';$('#d-a').innerHTML='<div class="al"><b>คุณยายสมใจ กดขอความช่วยเหลือ</b><br>'+hm()+' น. พร้อมตำแหน่ง<button>รับเรื่อง</button></div>';$('#d-a button').onclick=()=>{$('#d-a').innerHTML='';log('คุณรับเรื่อง SOS แล้ว');this.textContent='หลานรับเรื่องแล้ว กำลังมา';setTimeout(()=>{this.textContent='ขอความช่วยเหลือด่วน';delete this.dataset.on},4000)};if(innerWidth<860)$('.ph').scrollIntoView({behavior:'smooth',block:'center'})};
+call({action:'shopInfo'}).then(r=>{if(r.status!=='success')return;const P=[['มาตรฐาน',r.Basic],['VIP',r.VIP]].filter(x=>+x[1]>0);if(P.length){$('#pr').innerHTML=P.map(x=>'<div><h3>'+x[0]+'</h3><div class="n">'+(+x[1]).toLocaleString()+' <small>บาท</small></div><p>ใช้ร่วมกันได้ทั้งครอบครัว</p></div>').join('');$('#price').hidden=false}
+ if(r.trial){$('#t-off').hidden=true;$('#t-f').hidden=false;$('#t-h').textContent='ทดลองฟรี 7 วัน ไม่ต้องใส่บัตร';$('#c1').textContent='ทดลองฟรี 7 วัน'}if(/^https:\/\//.test(r.line||'')){$('#t-line').href=r.line;$('#t-line').hidden=false}}).catch(()=>{});
+$('#t-f').onsubmit=async e=>{e.preventDefault();const b=$('#t-b'),er=m=>{$('#t-e').textContent=m;$('#t-e').hidden=!m},n=$('#t-n').value.trim(),p=$('#t-p').value.replace(/\D/g,''),pw=$('#t-w').value;er('');if(!n)return er('ใส่ชื่อผู้สูงอายุ');if(!/^0\d{8,9}$/.test(p))return er('ใส่เบอร์โทร 9 หรือ 10 หลัก');if(pw.length<6)return er('รหัสผ่านต้องยาวอย่างน้อย 6 ตัว');if(!$('#t-g').checked)return er('ต้องกดยินยอมก่อน');b.disabled=true;b.textContent='กำลังเปิดบัญชี';let r;try{r=await call({action:'trialStart',name:n,phone:p,pass:pw,agree:true,ref:new URLSearchParams(location.search).get('ref')||''})}catch(x){r={message:'ต่ออินเทอร์เน็ตไม่ได้ ลองใหม่'}}b.disabled=false;b.textContent='เริ่มทดลอง 7 วัน';if(r.status!=='success')return er(r.message||'เปิดบัญชีไม่สำเร็จ');$('#t-w').value='';$('#t-id').textContent=r.id;$('#t-f').hidden=true;$('#t-ok').hidden=false;$('#t-ok').scrollIntoView({behavior:'smooth',block:'center'})};
+</script>
+</body></html>
