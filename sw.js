@@ -1,5 +1,5 @@
 /* FamilyCare service worker: เปิดได้แม้เน็ตหลุด + รับแจ้งเตือนฉุกเฉินแม้ปิดแอป */
-const V = 'fc-v4.1.1', SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/badge.png'];
+const V = 'fc-v4.2.0', SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/badge.png'];
 const CDN = ['https://cdn.jsdelivr.net/npm/mqtt@5.18.1/dist/mqtt.min.js', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css',
   'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/webfonts/fa-solid-900.woff2', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/webfonts/fa-regular-400.woff2'];
 const IMG = ['art', 'phone', 'water', 'heart', 'more', 'pill', 'sun', 'ok', 'home-w-d', 'home-w-n', 'home-m-d', 'home-m-n', 'home-p-d', 'home-p-n'].map(k => 'img/' + k + '.webp');   // ภาพหน้าจอ เก็บไว้ให้เห็นตอนเน็ตหลุด
@@ -47,6 +47,10 @@ self.addEventListener('push', e => e.waitUntil((async () => {
   const c = await conf(), base = { icon: 'icons/icon-192.png', badge: 'icons/badge.png', renotify: true, lang: 'th' }; let shown = 0;
   try {
     if (!c) throw 0;
+    if (c.elder) {          // เครื่องของผู้สูงอายุ: หลังบ้านปลุกเฉพาะเวลายา
+      await self.registration.showNotification('ถึงเวลากินยาแล้ว', Object.assign({}, base, { body: 'แตะเพื่อดูว่ากินตัวไหน', tag: 'fc-pill', requireInteraction: true, vibrate: [600, 250, 600, 250, 900], data: { type: 'pill_due' } }));
+      for (const w of await self.clients.matchAll({ type: 'window' })) w.postMessage('pill'); return;
+    }
     let last = (await kv('readonly', s => s.get('pushLast')).catch(() => 0)) || 0; if (typeof last !== 'object') last = { [c.id]: last };
     const accts = c.accts && c.accts.length ? c.accts : [{ id: c.id, token: c.token, name: c.name }];          // ดูแลหลายคนในเครื่องเดียว
     for (const k of accts) try {
@@ -68,10 +72,10 @@ self.addEventListener('notificationclick', e => {
   e.waitUntil((async () => {
     if (e.action === 'ack' && d.aid) { const c = await conf(), k = (c.accts || []).find(x => x.id === d.id) || c; try { const r = await api({ url: c.url, token: k.token }, { action: 'ackAlert', aid: d.aid, by: 'ลูกหลาน' }); if (r.status === 'success') { for (const w of await self.clients.matchAll({ type: 'window' })) w.postMessage('alert'); return; } } catch (err) {} }
     const ws = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }), w = ws.find(x => x.url.startsWith(self.registration.scope));
-    if (w) { await w.focus(); w.postMessage('alert'); if (d.id) w.postMessage({ go: d.id }); } else await self.clients.openWindow('./?mode=family' + (d.id ? '&eid=' + encodeURIComponent(d.id) : ''));
+    if (w) { await w.focus(); w.postMessage(d.type === 'pill_due' ? 'pill' : 'alert'); if (d.id) w.postMessage({ go: d.id }); } else if (d.type === 'pill_due') await self.clients.openWindow('./'); else await self.clients.openWindow('./?mode=family' + (d.id ? '&eid=' + encodeURIComponent(d.id) : ''));
   })());
 });
 self.addEventListener('pushsubscriptionchange', e => e.waitUntil((async () => {
   const c = await conf(); if (!c) return; const k = Uint8Array.from(atob(c.vapid.replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0));
-  const s = await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: k }); for (const k of c.accts && c.accts.length ? c.accts : [c]) await api({ url: c.url, token: k.token }, { action: 'pushSub', endpoint: s.endpoint, device: 'ต่ออายุอัตโนมัติ' });
+  const s = await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: k }); for (const k of c.accts && c.accts.length ? c.accts : [c]) await api({ url: c.url, token: k.token }, { action: 'pushSub', endpoint: s.endpoint, device: 'ต่ออายุอัตโนมัติ', elder: c.elder ? 1 : 0 });
 })()));

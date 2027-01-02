@@ -771,6 +771,10 @@ body:not([data-theme=dark]){--ok:#1A6E3C}
 .ph .bl{object-fit:fill;filter:blur(14px);transform:scale(1.12)}.ph.fit img:not(.bl){transform:scale(1.07)}
 .ph.tall img:not(.bl){left:50%;right:auto;width:auto;max-width:none;transform:translateX(-50%) scale(1.07);-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
 .ph.wide img:not(.bl){top:50%;height:auto;transform:translateY(-50%) scale(1.03);-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+/* เตือนยา */
+.rem-i{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 14px;border-radius:var(--r-lg);background:var(--surface-2);margin-bottom:10px;min-height:84px;border:3px solid transparent;transition:background .18s,border-color .18s}
+.rem-i[aria-pressed=true]{background:var(--ok-soft);border-color:var(--ok)}.rem-i b{display:block;font-size:1.3rem;line-height:1.35}.rem-i small{display:block;color:var(--text-2);font-size:1.05rem;line-height:1.4}.rem-i .ck-i{width:42px;height:42px;font-size:1.25rem}
+.rem-n{width:60px;height:60px;border-radius:var(--r-md);background:var(--surface);display:grid;place-items:center;font-size:1.6rem;color:var(--warn);flex-shrink:0}#e-rem-list{display:block}#e-rem-ok:disabled{opacity:.55}#e-npush{display:flex}#e-npush[hidden]{display:none}
 </style>
 <style id="dynamic-css"></style>
 </head>
@@ -923,6 +927,7 @@ body:not([data-theme=dark]){--ok:#1A6E3C}
       <div class="e-day" id="e-day"></div>
     </section>
   <div class="note bad e-notice" id="e-relogin" hidden><i class="fa-solid fa-key"></i><div class="grow"><b>ต้องเข้าสู่ระบบใหม่</b><div>ตอนนี้ส่งข้อมูลหาลูกหลานไม่ได้ ถ้าฉุกเฉินให้โทรตามเบอร์ด้านล่าง</div></div><button class="btn btn-primary" onclick="App.logout()">เข้าสู่ระบบ</button></div>
+  <button class="note warn e-notice" id="e-npush" hidden style="width:calc(100% - 32px);text-align:left" onclick="Elder.pushOn()"><i class="fa-solid fa-bell"></i><div class="grow"><b>แตะตรงนี้ ให้เตือนยาแม้ปิดแอป</b></div></button>
   <button class="note warn e-notice" id="e-sound" hidden style="width:calc(100% - 32px);text-align:left"><i class="fa-solid fa-volume-xmark"></i><div class="grow"><b>แตะตรงนี้เพื่อเปิดเสียงเตือน</b></div></button>
 
     <div class="e-faces" id="e-faces" hidden></div>
@@ -1016,11 +1021,12 @@ body:not([data-theme=dark]){--ok:#1A6E3C}
 </div></div>
 
 <div class="sheet center" id="e-reminder" data-dismiss="no"><div class="sheet-panel center">
-  <i class="fa-solid fa-capsules" style="font-size:52px;color:var(--warn)"></i>
-  <h2 style="margin:14px 0 4px" id="e-rem-title">ถึงเวลาทานยาแล้วค่ะ</h2>
+  <img src="img/pill.webp" alt="" width="120" height="120" style="display:block;margin:-8px auto 0">
+  <h2 style="margin:2px 0 4px" id="e-rem-title">ถึงเวลาทานยาแล้วค่ะ</h2>
   <div class="list mt mb" id="e-rem-list"></div>
-  <button class="btn btn-ok btn-block btn-lg" onclick="Elder.reminderDone()"><i class="fa-solid fa-check"></i> ทานยาเรียบร้อยแล้ว</button>
-  <button class="btn btn-ghost btn-block" onclick="Elder.reminderLater()">เตือนอีกครั้งภายหลัง</button>
+  <p class="muted mb" id="e-rem-hint" hidden>ตัวไหนยังไม่ได้กิน แตะเอาเครื่องหมายออก</p>
+  <button class="btn btn-ok btn-block btn-lg" id="e-rem-ok" onclick="Elder.reminderDone()"><i class="fa-solid fa-check"></i> <span>กินแล้วทั้งหมด</span></button>
+  <button class="btn btn-soft btn-block" onclick="Elder.reminderLater()">ยังไม่ได้กิน อีก 10 นาทีเตือนใหม่</button>
 </div></div>
 
 <div class="sheet center" id="e-sos" data-dismiss="no"><div class="sheet-panel center" id="e-sos-state" data-state="count">
@@ -1170,6 +1176,7 @@ body:not([data-theme=dark]){--ok:#1A6E3C}
         <div class="scene"><div class="pic" id="f-pic"></div></div>
       </section>
       <div class="qa2 qa"><button onclick="Call.start(true)"><i class="fa-solid fa-video"></i>วิดีโอคอล</button><button onclick="Call.start(false)"><i class="fa-solid fa-phone"></i>โทรเสียง</button></div>
+      <button class="btn btn-soft btn-block btn-lg" id="f-nudge" hidden onclick="Family.nudge()"><i class="fa-solid fa-bell"></i> เตือนกินยาบนหน้าจอตอนนี้</button>
       <div class="note warn" id="f-trend" hidden><i class="fa-solid fa-chart-line"></i><span id="f-trend-t"></span></div>
       <div class="row-wrap" id="f-day" hidden></div>
       <section class="card today" aria-label="ภาพรวมวันนี้">
@@ -1979,7 +1986,7 @@ const AppPush = {
     const o = this.os(); try { await Promise.race([Promise.resolve(o.register()), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
     let i = null; for (let n = 0; n < 25; n++) { i = await this.info(); if (i && i.id && i.on) break; await new Promise(r => setTimeout(r, 1000)); }
     if (!i || !i.id || !i.on) throw new Error('ยังไม่ได้อนุญาตแจ้งเตือน เปิดได้ที่ ตั้งค่ามือถือ > แอป > FamilyCare > การแจ้งเตือน');
-    const r = await API.call({ action: 'pushSub', endpoint: 'os:' + i.id, device: 'แอป FamilyCare' }); if (r.status !== 'success') throw new Error(r.message);
+    const r = await API.call({ action: 'pushSub', endpoint: 'os:' + i.id, device: 'แอป FamilyCare', elder: document.body.dataset.app === 'elder' ? 1 : 0 }); if (r.status !== 'success') throw new Error(r.message);
     store.set('fc:os', this.mark(i.id)); Accts.pushAll(); return r.devices;
   },
   async off() { const m = store.get('fc:os'); if (!m) return; store.del('fc:os'); await API.call({ action: 'pushUnsub', endpoint: 'os:' + String(m).split('|')[1] }, { raw: true }); }
@@ -1995,7 +2002,7 @@ const Push = {
     const r = await navigator.serviceWorker.ready; return (await r.pushManager.getSubscription()) ? 'on' : 'off';
   },
   key(b) { return Uint8Array.from(atob(b.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)); },
-  async save(vapid) { await DB.set('push', { url: CFG.GAS_URL, token: API.token, id: API.uid, vapid: vapid, name: Family.displayName(), accts: Accts.all().concat(store.get('fc:near') || []) }); },
+  async save(vapid) { await DB.set('push', { url: CFG.GAS_URL, token: API.token, id: API.uid, vapid: vapid, elder: document.body.dataset.app === 'elder', name: Family.displayName(), accts: Accts.all().concat(store.get('fc:near') || []) }); },
   async subscribe(vapid) {
     if (InApp) return AppPush.subscribe();
     if (!vapid) throw new Error('ต้องอัปเดต Code.gs เป็นเวอร์ชัน 3 ก่อน');
@@ -2004,7 +2011,7 @@ const Push = {
     if (!s) s = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: this.key(vapid) });
     await this.save(vapid);
     const ua = navigator.userAgent, dev = /iphone|ipad/i.test(ua) ? 'iPhone/iPad' : /android/i.test(ua) ? 'Android' : 'คอมพิวเตอร์';
-    const res = await API.call({ action: 'pushSub', endpoint: s.endpoint, device: dev }); if (res.status !== 'success') throw new Error(res.message); Accts.pushAll();
+    const res = await API.call({ action: 'pushSub', endpoint: s.endpoint, device: dev, elder: document.body.dataset.app === 'elder' ? 1 : 0 }); if (res.status !== 'success') throw new Error(res.message); Accts.pushAll();
     return res.devices;
   },
   async off() { try { if (InApp) return await AppPush.off(); await DB.del('push'); if (!this.supported()) return; const r = await navigator.serviceWorker.getRegistration(), s = r && await r.pushManager.getSubscription(); if (s) { API.call({ action: 'pushUnsub', endpoint: s.endpoint }, { raw: true }); await s.unsubscribe(); } } catch (e) {} }
@@ -2415,7 +2422,7 @@ const Elder = {
     const w = parseWater(d.water); if (w.date === today() && w.count > this.water.count) { this.water.count = w.count; store.set(this.K('water'), this.water); }
     const st = parseJSON(d.settings, {}); if (st && typeof st === 'object') { this.settings = Object.assign({}, this.settings, st); store.set(this.K('settings'), this.settings); }
     if (d.status) this.setStatus(d.status, false);
-    this.renderAll(); Y.caps = r.caps || {}; this.xSet(r.extra);
+    this.renderAll(); Y.caps = r.caps || {}; this.vapid = r.vapid || null; this.xSet(r.extra);
   },
   mergePills(incoming) {
     const local = {}; this.pills.forEach(p => { local[p.name] = p; });
@@ -2515,7 +2522,7 @@ const Elder = {
     SLOT_KEYS.forEach(k => {
       const pend = this.pills.filter(p => p.slots.indexOf(k) !== -1 && p.done.indexOf(k) === -1); if (!pend.length) return;
       const since = m - slotMin(k);
-      [[0, 0, 15], [1, 15, 30], [2, 30, 180]].forEach(a => {          // ถ้าจอเพิ่งเปิดหรือเพิ่งตื่น ยังเตือนย้อนหลังให้
+      this.REM.forEach(a => {          // ถ้าจอเพิ่งเปิดหรือเพิ่งตื่น ยังเตือนย้อนหลังให้
         const key = k + a[0];
         if (since >= a[1] && since < a[2] && !this.fired[key]) {
           this.fired[key] = 1;
@@ -4342,11 +4349,75 @@ const Setup = {
     store.del('fc:near'); store.set('fc:lastmode', 'elder'); store.set('fc:lastid', r.id); if (r.profile) store.set('fc:e:' + r.id + ':profile', r.profile); Session.set({ mode: 'elder', id: r.id, token: r.token, rt: r.rt || null, at: Date.now() }); UI.toast('ตั้งเครื่องเสร็จแล้ว', 'ok'); setTimeout(() => location.replace(location.pathname), 700); return true;
   }
 };
+
+/* =====================================================================
+   v4.2 เตือนยาแน่นขึ้น
+   ===================================================================== */
+Object.assign(Elder, {
+  /* ย้ำ 4 รอบต่อมื้อ: ตรงเวลา 15 30 และ 60 นาที [รอบ, เริ่ม, ถึง] */
+  REM: [[0, 0, 15], [1, 15, 30], [2, 30, 60], [3, 60, 180]],
+  pend(k) { return this.pills.filter(p => p.slots.indexOf(k) !== -1 && p.done.indexOf(k) === -1); },
+  remPick: {},
+  remDraw(pend) {
+    $('#e-rem-list').innerHTML = pend.map(p => { const on = this.remPick[p.name] !== false; return '<button class="rem-i" aria-pressed="' + on + '" onclick="Elder.remTog(' + jattr(p.name) + ')">' + (Y.pimg(p.name) || '<span class="rem-n"><i class="fa-solid fa-capsules"></i></span>') + '<span class="grow"><b>' + esc(p.name) + '</b>' + (p.note ? '<small>' + esc(p.note) + '</small>' : '') + '</span><span class="ck-i"><i class="fa-solid fa-check"></i></span></button>'; }).join('');
+    Y.fill($('#e-rem-list')); const n = pend.filter(p => this.remPick[p.name] !== false).length, b = $('#e-rem-ok'); b.disabled = !n; $('span', b).textContent = !n ? 'แตะยาที่กินแล้วก่อน' : n === pend.length ? 'กินแล้วทั้งหมด' : 'กินแล้ว ' + n + ' จาก ' + pend.length + ' ตัว'; $('#e-rem-hint').hidden = pend.length < 2;
+  },
+  remTog(name) { this.remPick[name] = this.remPick[name] === false; this.remDraw(this.pend(this.remSlot)); },
+  /* แผ่นยังเปิดอยู่แปลว่ายังไม่ตอบ: ส่งเสียงซ้ำทุก 40 วินาที รวม 10 ครั้ง */
+  nag(k) {
+    clearInterval(this.nagT); let n = 0; this.nagT = setInterval(() => {
+      if (!UI.isOpen('e-reminder') || this.remSlot !== k || ++n > 10) return clearInterval(this.nagT); if (this.sos || this.sosTimer || Call.pc || UI.isOpen('call-incoming')) return;
+      Beep.tone(880, .3, .4); setTimeout(() => Beep.tone(1175, .3, .4), 350); vibrate([300, 150, 300]); this.flash(1500); if (n % 2) Voice.say('อย่าลืมทานยามื้อ' + slotLabel(k) + 'นะคะ ทานแล้วแตะปุ่มสีเขียวค่ะ', .9, 1);
+    }, 40000);
+  },
+  /* เปิดแจ้งเตือนของเครื่องนี้ เพื่อให้เตือนยาได้แม้ปิดแอปหรือจอดับ */
+  async pushCheck() {
+    const b = $('#e-npush'); let st = 'none'; try { st = await Push.state(); } catch (e) {} if (st === 'on' && this.vapidOk()) { b.hidden = true; if (store.get(this.K('pushday')) !== today()) { store.set(this.K('pushday'), today()); Push.subscribe(this.vapid).catch(() => {}); } return; } b.hidden = !(st === 'off' && this.pills.length && this.vapidOk());
+  },
+  vapidOk() { return InApp || !!this.vapid; },
+  async pushOn() {
+    const b = $('#e-npush'); Beep.unlock(); b.disabled = true;
+    try { if (!InApp && await Notification.requestPermission() !== 'granted') throw new Error('ยังไม่ได้กดอนุญาต'); await Push.subscribe(this.vapid); store.set(this.K('pushday'), today()); b.hidden = true; UI.toast('เปิดแล้ว ถึงเวลายาจะเตือนแม้ปิดแอป', 'ok', 5000); }
+    catch (e) { UI.toast(e.message || 'เปิดไม่สำเร็จ', 'bad', 6000); } b.disabled = false;
+  }
+});
+{
+  const rem = Elder.remind;
+  Elder.remind = function (k, pend) { this.remPick = {}; rem.call(this, k, pend); this.remDraw(pend); this.nag(k); };
+  Elder.reminderDone = function () {
+    const k = this.remSlot; if (!k) return UI.close('e-reminder'); const names = [], left = [];
+    this.pend(k).forEach(p => { if (this.remPick[p.name] === false) return left.push(p.name); p.done.push(k); if (p.qty > 0) p.qty--; names.push(p.name); }); if (!names.length) return;
+    UI.close('e-reminder'); this.afterTake(names, k); if (left.length) { this.snooze = { k: k, at: Date.now() + 10 * 60e3 }; setTimeout(() => UI.toast('อีก 10 นาทีจะเตือน ' + left.join(', '), 'info', 6000), 2500); } else this.snooze = null;
+  };
+  Elder.reminderLater = function () { UI.close('e-reminder'); this.snooze = { k: this.remSlot, at: Date.now() + 10 * 60e3 }; Voice.say('ได้ค่ะ อีกสิบนาทีจะเตือนอีกครั้งนะคะ'); UI.toast('จะเตือนอีกครั้งใน 10 นาที', 'info', 4000); };
+  const chk = Elder.checkReminders;
+  Elder.checkReminders = function (n) {
+    chk.call(this, n); const z = this.snooze; if (!z || Date.now() < z.at || this.sos || this.sosTimer || Call.pc || UI.isOpen('call-incoming') || UI.isOpen('e-reminder')) return; this.snooze = null; const p = this.pend(z.k); if (p.length) this.remind(z.k, p);
+  };
+  const msg = Elder.onMsg; Elder.onMsg = function (t, p, r) { if (!r && t === this.id + '/command/pill_nudge' && !this.sos && !this.sosTimer && !Call.pc) { const k = currentSlot(), l = k ? this.pend(k) : []; if (l.length) this.remind(k, l); return; } return msg.apply(this, arguments); };
+  const st = Elder.start; Elder.start = function () { const r = st.apply(this, arguments); setTimeout(() => this.pushCheck(), 9000); setInterval(() => this.pushCheck(), 10 * 60e3); return r; };
+}
+Object.assign(Family, {
+  missed() { const n = nowMin(); return SLOT_KEYS.filter(k => slotMin(k) <= n && this.pills.some(p => p.slots.indexOf(k) !== -1 && p.done.indexOf(k) === -1)); },
+  async nudge() {
+    const b = $('#f-nudge'); UI.busy(b, true, 'กำลังเตือน'); const r = await API.call({ action: 'pillNudge' }); UI.busy(b, false); if (r.status !== 'success') return UI.toast(r.message || 'ส่งไม่สำเร็จ', r.code === 'WAIT' ? 'warn' : 'bad', 5000);
+    Bus.pub(Bus.t(this.id, 'command', 'pill_nudge'), { ts: API.now() }, { qos: 1 }); const live = this.lastBeat && Date.now() - this.lastBeat < CFG.OFFLINE_MS; UI.toast(live ? 'เตือนบนหน้าจอแล้ว' : r.devices ? 'หน้าจอปิดอยู่ ส่งแจ้งเตือนเข้าเครื่องแล้ว' : 'หน้าจอปิดอยู่และยังไม่ได้เปิดแจ้งเตือน ควรโทรไปบอก', live || r.devices ? 'ok' : 'warn', 6000); this.log('pill', 'กดเตือนให้กินยา');
+  }
+});
+{ const h = Family.hiDraw; Family.hiDraw = function () { h.apply(this, arguments); $('#f-nudge').hidden = !(Y.caps && Y.caps.nudge && this.missed().length && Y.role !== 'view'); }; }
+/* กลับมาเปิดจอหรือแตะแจ้งเตือน: ถ้ายามื้อนี้ยังไม่ได้กิน ขึ้นให้เห็นทันที ไม่ต้องรอรอบ */
+Elder.remResume = function (now) {
+  if (document.body.dataset.app !== 'elder' || this.sos || this.sosTimer || Call.pc || UI.isOpen('e-reminder') || UI.isOpen('call-incoming') || (!now && this.snooze)) return; const k = currentSlot(); if (!k || nowMin() - slotMin(k) >= 180) return;
+  if (!now && Date.now() - (this.remAt || 0) < 5 * 60e3) return; const l = this.pend(k); if (l.length) this.remind(k, l);
+};
+{ const r = Elder.remind; Elder.remind = function () { this.remAt = Date.now(); return r.apply(this, arguments); }; }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(() => Elder.remResume(), 800); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'pill') Elder.remResume(true); });
 /* =====================================================================
    APP BOOT
    ===================================================================== */
 const Update = {
-  V: 'fc-v4.1.1', busy() { return !!(Call.pc || Room.on || Elder.sos || Elder.sosTimer || Family.sosData || UI.anyOpen()); },
+  V: 'fc-v4.2.0', busy() { return !!(Call.pc || Room.on || Elder.sos || Elder.sosTimer || Family.sosData || UI.anyOpen()); },
   async check() {
     if (!navigator.onLine || this.found) return; let m; try { m = /const V = '([^']+)'/.exec(await (await fetch('sw.js', { cache: 'no-store' })).text()); } catch (e) { return; } if (!m || m[1] === this.V) return; this.found = true;
     const b = document.createElement('button'); b.className = 'upd'; b.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i> มีรุ่นใหม่ แตะเพื่ออัปเดต'; b.onclick = () => { if (this.busy()) return UI.toast('รอจบสายหรือเหตุฉุกเฉินก่อน', 'warn'); location.reload(); }; document.body.appendChild(b);
@@ -4380,7 +4451,7 @@ const App = {
   /* บัญชีหนึ่งใช้ไม่ได้แล้ว แต่ยังดูแลคนอื่นอยู่: เอาเฉพาะคนนั้นออก แล้วสลับไปคนถัดไป */
   nextAcct() { if (document.body.dataset.app !== 'family') return false; Accts.drop(API.uid); const n = Accts.all()[0]; if (!n) return false; UI.toast('บัญชีนี้ใช้ไม่ได้แล้ว กำลังสลับไป ' + n.name, 'warn', 5000); setTimeout(() => Accts.go(n.id), 1500); return true; },
   async wipe(msg) { if (document.body.dataset.app === 'near') return this.authLost(); if (this._w) return; this._w = true; if (this.nextAcct()) return; UI.toast(msg, 'bad', 6000); await Push.off(); await DB.clear(); store.clear(); setTimeout(() => location.reload(), 1800); },
-  async logout() { const s = Session.get(); if (s && s.mode === 'family') { await Promise.race([Accts.pushOff().then(() => Push.off()), new Promise(r => setTimeout(r, 3500))]); store.del('fc:accts'); } Session.clear(); if (Bus.client) try { Bus.client.end(true); } catch (e) {} location.replace(location.pathname + location.search); }
+  async logout() { const s = Session.get(); if (s && s.mode === 'elder') await Promise.race([Push.off(), new Promise(r => setTimeout(r, 3000))]); if (s && s.mode === 'family') { await Promise.race([Accts.pushOff().then(() => Push.off()), new Promise(r => setTimeout(r, 3500))]); store.del('fc:accts'); } Session.clear(); if (Bus.client) try { Bus.client.end(true); } catch (e) {} location.replace(location.pathname + location.search); }
 };
 window.addEventListener('error', e => { console.error(e.error || e.message); });
 window.addEventListener('unhandledrejection', e => { console.error(e.reason); });
