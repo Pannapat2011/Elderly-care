@@ -8,4 +8,4 @@ android {
   kotlinOptions { jvmTarget = "17" }
   lint { checkReleaseBuilds = true; abortOnError = false; textReport = true }
 }
-dependencies { implementation("androidx.core:core-ktx:1.15.0"); implementation("androidx.webkit:webkit:1.12.1"); implementation("com.onesignal:OneSignal:5.1.29") }
+dependencies { implementation("androidx.core:core-ktx:1.15.0"); implementation("androidx.webkit:webkit:1.12.1"); implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1"); implementation("com.onesignal:OneSignal:5.1.29") }

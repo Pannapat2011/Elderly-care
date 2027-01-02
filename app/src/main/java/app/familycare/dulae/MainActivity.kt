@@ -26,8 +26,10 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.webkit.JavaScriptReplyProxy
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
-import com.onesignal.Continue
 import com.onesignal.OneSignal
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import org.json.JSONObject
 import java.io.File
 import java.util.Locale
@@ -83,7 +85,7 @@ class MainActivity : Activity() {
     when (q.optString("f")) {
       "ready" -> { ready = true; hideErr(); ok(info()); flush() }
       "info" -> ok(info())
-      "pushOn" -> { OneSignal.Notifications.requestPermission(true, Continue.with { h.post { OneSignal.User.pushSubscription.optIn(); ok(info()) } }) }
+      "pushOn" -> { CoroutineScope(Dispatchers.Main).launch { try { OneSignal.Notifications.requestPermission(true) } catch (e: Exception) {}; OneSignal.User.pushSubscription.optIn(); ok(info()) } }
       "say" -> { say(a); ok() }
       "hush" -> { waitSay.clear(); tts?.stop(); ok() }
       "keep" -> { if (a.optBoolean("on")) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); ok() }
