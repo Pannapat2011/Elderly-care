@@ -610,8 +610,9 @@ body[data-theme=dark] .scene{background:#33432B}
 .scene::after{content:'';position:absolute;inset:0;z-index:1;background:url(img/home-p-d.webp) center bottom/100% auto no-repeat;pointer-events:none}
 body[data-theme=dark] .scene::after{background-image:url(img/home-p-n.webp)}
 .pic{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);overflow:hidden;background:#E9D9B8;z-index:0}
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;opacity:0;transition:opacity 1.4s ease}
-.pic img.on{opacity:1}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.ph{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}.ph.on{opacity:1}
+.ph.fit img:not(.bl){object-fit:contain;object-position:50% 50%}.ph .bl{filter:blur(16px) saturate(1.05);transform:scale(1.18);object-position:50% 50%}body[data-theme=dark] .ph .bl{filter:blur(16px) brightness(.66) sepia(.16)!important}
 .pic::after{content:'';position:absolute;inset:0;box-shadow:inset 5px 7px 12px rgba(40,22,4,.5),inset 0 0 3px rgba(40,22,4,.6)}
 body[data-theme=dark] .pic img{filter:brightness(.74) sepia(.16)}
 .scene>.sc-t{position:relative;z-index:2}
@@ -625,7 +626,7 @@ body[data-theme=dark] .pic img{filter:brightness(.74) sepia(.16)}
 }
 
 /* ---------- จอผู้สูงอายุ ---------- */
-.e-hero.scene{border-radius:0;padding:0;box-shadow:none;order:0}
+.e-hero.sc2{border-radius:0;padding:0;box-shadow:none;order:0}
 .e-hero .sc-t{padding:calc(10px + var(--safe-t)) 16px 0}
 .e-top{padding:0;max-width:none;margin:0;gap:10px}.e-top .row{gap:8px;flex-shrink:0}
 .e-hero .e-hello{color:var(--hi-2);font-size:max(15px,min(1rem,20px))}.e-hero .e-name{font-size:max(20px,min(1.35rem,34px));line-height:1.3}
@@ -737,7 +738,7 @@ body[data-theme=dark] .tl .tools i{background:var(--b);box-shadow:inset 0 1px 0 
 .gq{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 16px 15px;border-radius:18px;background:linear-gradient(165deg,color-mix(in srgb,var(--t-mor) 60%,#fff),var(--t-mor) 65%);color:var(--t-mor-x);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -4px 0 var(--lip),var(--lift);font-weight:700;font-size:1.1rem;line-height:1.35;transition:transform .12s var(--ease)}
 body[data-theme=dark] .gq{background:var(--t-mor)}.gq:active{transform:translateY(3px)}.gq i{font-size:1.9rem}.gq small{display:block;font-weight:500;font-size:.95rem}.gq[hidden]{display:none}.gq[hidden]+#gate-qr+.or{display:none}
 @media(min-width:900px){.gate-side{justify-content:flex-start!important;gap:30px}.gate-side p{display:block}.gate-side h1{font-size:2.7rem}.gate-side .scene{margin:auto -56px 0;aspect-ratio:900/820;--x:25.5%;--y:34.5%;--w:59.7%;--h:44.2%;max-height:none}.gate-side .scene::after{background-image:url(img/home-p-d.webp)}body[data-theme=dark] .gate-side .scene::after{background-image:url(img/home-p-n.webp)}}
-@media(prefers-reduced-motion:reduce){.pic img,.t4,.t4>img,.e-sos{transition:none}}
+@media(prefers-reduced-motion:reduce){.ph,.t4,.t4>img,.e-sos{transition:none}}
 body[data-role=view] .tools .nov{display:none}
 .gate-wrap{position:relative;z-index:1}
 .now .e-next,.now p{grid-column:2}.now>img{grid-row:1/3}.now h2:has(+.e-next[hidden]){grid-row:1/3;align-self:center}
@@ -761,6 +762,15 @@ body:not([data-theme=dark]){--ok:#1A6E3C}
 .now-b button{flex:1 1 auto;white-space:nowrap}.t4 b{margin-top:auto}
 @media(min-width:600px) and (max-width:1023px){.t4{min-height:0;padding:14px 18px 21px}.t4>img{width:104px;height:104px;margin-bottom:calc(1.5rem - 44px)}}
 @media(min-width:1024px){.now-b button{padding-inline:22px}}
+/* ฉากที่มีตัวหนังสืออยู่บนผนัง: บนมือถือ ตัวหนังสือยาวหรือใหญ่แค่ไหน กรอบรูปจะเลื่อนลงให้เอง ไม่ทับกัน */
+.sc2{position:relative;overflow:hidden;color:var(--hi);background:#C6AA7C;isolation:isolate}body[data-theme=dark] .sc2{background:#33432B}
+.sc2 .scene{background:none;margin-top:-27.5%;z-index:0;overflow:visible}.sc2 .sc-t{position:relative;z-index:2;pointer-events:none}.sc2 .sc-t>*{pointer-events:auto}.sc2 .sc-t .e-when{pointer-events:none}
+.sc2 .scene::after{-webkit-mask-image:linear-gradient(transparent,#000 15%);mask-image:linear-gradient(transparent,#000 15%)}
+.sc2 .sc-t{padding-bottom:6px}
+@media(min-width:600px){.sc2 .sc-t{position:absolute;left:0;right:0;top:0;padding-bottom:0}.sc2 .scene{margin-top:0}.e-hero.sc2 .scene{margin-top:var(--safe-t)}}
+.ph .bl{object-fit:fill;filter:blur(14px);transform:scale(1.12)}.ph.fit img:not(.bl){transform:scale(1.07)}
+.ph.tall img:not(.bl){left:50%;right:auto;width:auto;max-width:none;transform:translateX(-50%) scale(1.07);-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.ph.wide img:not(.bl){top:50%;height:auto;transform:translateY(-50%) scale(1.03);-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
 </style>
 <style id="dynamic-css"></style>
 </head>
@@ -883,8 +893,7 @@ body:not([data-theme=dark]){--ok:#1A6E3C}
      =================================================================== -->
 <section id="app-elder" class="app">
   <div id="e-banner" class="e-banner" role="status" hidden></div>
-  <section class="e-hero scene" aria-label="เวลาและรูปครอบครัว">
-    <button class="pic" id="e-fam" onclick="Elder.openGallery()" aria-label="ดูอัลบั้มรูป"></button>
+  <section class="e-hero sc2" aria-label="เวลาและรูปครอบครัว">
     <div class="sc-t">
       <header class="e-top">
         <div class="e-user">
@@ -898,6 +907,7 @@ body:not([data-theme=dark]){--ok:#1A6E3C}
       </header>
       <div class="e-when"><div class="e-clock" id="e-clock">--:--</div><div class="e-date" id="e-date"></div></div>
     </div>
+    <div class="scene"><button class="pic" id="e-fam" onclick="Elder.openGallery()" aria-label="ดูอัลบั้มรูป"></button></div>
   </section>
   <main class="e-wrap">
     <section class="now" id="e-now" aria-label="ตอนนี้ต้องทำอะไร">
@@ -1155,9 +1165,9 @@ body:not([data-theme=dark]){--ok:#1A6E3C}
     <div id="f-other" class="alert-bar red" role="alert" hidden></div>
 
     <div class="f-pane" data-p="now">
-      <section class="hi scene" aria-label="ตอนนี้เป็นอย่างไร">
-        <div class="pic" id="f-pic"></div>
+      <section class="hi sc2" aria-label="ตอนนี้เป็นอย่างไร">
         <div class="sc-t"><div class="grow"><h2 id="f-hi-h">กำลังโหลด</h2><p id="f-hi-p"></p></div><img class="st" id="f-hi-i" src="img/ok.webp" alt=""></div>
+        <div class="scene"><div class="pic" id="f-pic"></div></div>
       </section>
       <div class="qa2 qa"><button onclick="Call.start(true)"><i class="fa-solid fa-video"></i>วิดีโอคอล</button><button onclick="Call.start(false)"><i class="fa-solid fa-phone"></i>โทรเสียง</button></div>
       <div class="note warn" id="f-trend" hidden><i class="fa-solid fa-chart-line"></i><span id="f-trend-t"></span></div>
@@ -4230,9 +4240,14 @@ Object.assign(Admin, {
 const ART = 'img/art.webp';
 /* รูปในกรอบ: สลับช้า ๆ ทีละรูป */
 const Pic = {
+  /* รูปที่สัดส่วนต่างจากกรอบมาก (เช่น แนวตั้ง) ให้เห็นครบทั้งรูป แล้วเอารูปเดียวกันแบบเบลอเติมข้าง ๆ ให้เต็มกรอบ */
   show(box, src) {
-    if (!box || box._s === src) return; box._s = src; const old = $$('img', box), im = new Image(); im.alt = '';
-    im.onload = () => { if (box._s !== src) return; box.appendChild(im); requestAnimationFrame(() => requestAnimationFrame(() => { im.classList.add('on'); old.forEach(o => { o.classList.remove('on'); setTimeout(() => o.remove(), 1500); }); })); };
+    if (!box || box._s === src) return; box._s = src; const old = $$('.ph', box), im = new Image(), ph = document.createElement('div'); im.alt = ''; ph.className = 'ph';
+    im.onload = () => {
+      if (box._s !== src) return; const f = (box.clientWidth / box.clientHeight) || 1.5, r = im.naturalWidth / im.naturalHeight || 1, keep = Math.min(r / f, f / r);
+      if (keep < .82) { const bg = new Image(); bg.alt = ''; bg.src = src; bg.className = 'bl'; ph.appendChild(bg); ph.classList.add('fit', r < f ? 'tall' : 'wide'); } ph.appendChild(im); box.appendChild(ph);
+      requestAnimationFrame(() => requestAnimationFrame(() => { ph.classList.add('on'); old.forEach(o => { o.classList.remove('on'); setTimeout(() => o.remove(), 1500); }); }));
+    };
     im.onerror = () => { if (box._s === src && src !== ART) this.show(box, ART); }; im.src = src;
   }
 };
@@ -4331,7 +4346,7 @@ const Setup = {
    APP BOOT
    ===================================================================== */
 const Update = {
-  V: 'fc-v4.1.0', busy() { return !!(Call.pc || Room.on || Elder.sos || Elder.sosTimer || Family.sosData || UI.anyOpen()); },
+  V: 'fc-v4.1.1', busy() { return !!(Call.pc || Room.on || Elder.sos || Elder.sosTimer || Family.sosData || UI.anyOpen()); },
   async check() {
     if (!navigator.onLine || this.found) return; let m; try { m = /const V = '([^']+)'/.exec(await (await fetch('sw.js', { cache: 'no-store' })).text()); } catch (e) { return; } if (!m || m[1] === this.V) return; this.found = true;
     const b = document.createElement('button'); b.className = 'upd'; b.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i> มีรุ่นใหม่ แตะเพื่ออัปเดต'; b.onclick = () => { if (this.busy()) return UI.toast('รอจบสายหรือเหตุฉุกเฉินก่อน', 'warn'); location.reload(); }; document.body.appendChild(b);
