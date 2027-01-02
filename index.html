@@ -776,6 +776,11 @@ body:not([data-theme=dark]){--ok:#1A6E3C}
 .rem-i[aria-pressed=true]{background:var(--ok-soft);border-color:var(--ok)}.rem-i b{display:block;font-size:1.3rem;line-height:1.35}.rem-i small{display:block;color:var(--text-2);font-size:1.05rem;line-height:1.4}.rem-i .ck-i{width:42px;height:42px;font-size:1.25rem}
 .rem-n{width:60px;height:60px;border-radius:var(--r-md);background:var(--surface);display:grid;place-items:center;font-size:1.6rem;color:var(--warn);flex-shrink:0}#e-rem-list{display:block}#e-rem-ok:disabled{opacity:.55}#e-npush{display:flex}#e-npush[hidden]{display:none}
 .tile[hidden],.tools button[hidden]{display:none!important}
+/* ---------- เรียกรถ ---------- */
+.y-ride button{min-height:136px;font-size:1.3rem;overflow-wrap:anywhere}.y-ride i{font-size:2.3rem}
+.y-rt i{font-size:4rem;color:var(--brand)}.y-rt h2{margin:12px 0 6px;font-size:1.9rem;overflow-wrap:anywhere}
+.y-rs{margin:0;padding:0;list-style:none;counter-reset:a;display:grid;gap:14px;font-size:1.3rem;line-height:1.5}.y-rs li{counter-increment:a;position:relative;padding-left:52px;min-height:38px}.y-rs li::before{content:counter(a);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;display:grid;place-items:center}.y-rs small{display:block;font-size:1.05rem;color:var(--ink-2,inherit)}
+button.y-pr{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
 </style>
 <style id="dynamic-css"></style>
 </head>
@@ -4027,7 +4032,7 @@ const YE = {
     const ui = Y.care('ui', {}) || {}; document.documentElement.style.fontSize = [1, 1.15, 1.3, 1.45].indexOf(+ui.scale) !== -1 && +ui.scale > 1 ? +ui.scale * 100 + '%' : ''; document.body.classList.toggle('simple', !!ui.simple);
     const n = EMENU.filter(m => Y.feat(m[0])).length; $('#e-more-tile').hidden = !n; const F = Y.files('face'), box = $('#e-faces'), h = F.slice(0, 6).map(f => '<button onclick="Y.go(\'face\',' + jattr(f.id) + ')"><img data-f="' + esc(f.id) + '" alt=""><span>' + esc(f.title || 'ลูกหลาน') + '</span></button>').join('');
     box.hidden = !F.length; if (box._h !== h) { box._h = h; box.innerHTML = h; Y.fill(box); }
-    this.fall(Y.feat('fall')); this.geo(); this.frames(); if (Y.top()) Y.re('menu', 'out', 'face', 'ck'); const o = (Elder.x.out || {}); $('#e-out').hidden = !o.until; if (o.until) $('#e-out').innerHTML = '<i class="fa-solid fa-door-open"></i> ออกไป' + esc(o.where || 'ข้างนอก') + ' กลับ ' + thTime(o.until) + ' น. แตะเมื่อกลับถึงบ้าน';
+    this.fall(Y.feat('fall')); this.geo(); this.frames(); if (Y.top()) Y.re('menu', 'out', 'face', 'ck', 'ride'); const o = (Elder.x.out || {}); $('#e-out').hidden = !o.until; if (o.until) $('#e-out').innerHTML = '<i class="fa-solid fa-door-open"></i> ออกไป' + esc(o.where || 'ข้างนอก') + ' กลับ ' + thTime(o.until) + ' น. แตะเมื่อกลับถึงบ้าน';
   },
   busy() { return !!(Elder.sos || Elder.sosTimer || Call.pc || Room.on || UI.isOpen('e-reminder') || UI.isOpen('call-incoming')); },
   minute() {
@@ -4168,9 +4173,9 @@ const FEATS = [
 VIEW.feat = { t: 'เปิดปิดฟีเจอร์บนหน้าจอ', ic: 'fa-toggle-on', html() {
   const on = k => k === 'bed' || k === 'move' ? !!(Y.care(k, {}) || {}).on : Y.feat(k), g = Y.care('geo', {}) || {}, bed = Y.care('bed', {}) || {}, mv = Y.care('move', {}) || {}, key = (Y.care('guard', {}) || {}).key;
   return Y.note('ทุกอย่างปิดไว้ก่อน เปิดทีละอย่างแล้วพาใช้ให้คล่อง หน้าจอจะได้ไม่รก') + FEATS.map(s => '<h3 class="y-h">' + s[0] + '</h3><div class="list">' + s[1].map(f => {
-    const need = f[3] === 'ai' && !Y.caps.ai ? 'ยังใช้ไม่ได้ ผู้ดูแลระบบต้องใส่รหัส Gemini ก่อน' : f[3] === 'geo' && !g.lat ? 'ตั้งที่ตั้งบ้านก่อน' : f[3] === 'key' && on(f[0]) && !key ? 'ยังไม่ได้จำปุ่ม' : '';
+    const need = f[3] === 'ai' && !Y.caps.ai ? 'ยังใช้ไม่ได้ ผู้ดูแลระบบต้องใส่รหัส Gemini ก่อน' : f[3] === 'geo' && !g.lat ? 'ตั้งที่ตั้งบ้านก่อน' : f[3] === 'places' && !Ride.list().length ? 'ใส่สถานที่ก่อน' : f[3] === 'key' && on(f[0]) && !key ? 'ยังไม่ได้จำปุ่ม' : '';
     const extra = !on(f[0]) ? '' : f[3] === 'time' ? '<label class="row mt small">เวลา <input class="input" type="time" value="' + esc(bed.time || '21:00') + '" onchange="VIEW.feat.opt(\'bed\',\'time\',this.value)"></label>' : f[3] === 'every' ? '<div class="mt">' + [45, 60, 90, 120].map(m => '<button class="toggle" aria-pressed="' + ((+mv.every || 60) === m) + '" onclick="VIEW.feat.opt(\'move\',\'every\',' + m + ')">' + m + ' นาที</button>').join(' ') + '</div>' : f[3] === 'key' ? '<button class="btn btn-soft btn-sm mt" onclick="VIEW.feat.learn()">' + (key ? 'จำปุ่มใหม่ (ตอนนี้ ' + esc(key) + ')' : 'เริ่มจำปุ่ม') + '</button>' : '';
-    return '<div class="item y-ft"><div class="grow"><b>' + f[1] + '</b>' + (f[2] ? '<div class="small muted">' + f[2] + '</div>' : '') + (need ? '<div class="small txt-warn">' + need + (f[3] === 'geo' ? ' <button class="y-lk" onclick="Y.go(\'geo\')">ตั้งเลย</button>' : '') + '</div>' : '') + extra + '</div>' + Y.sw(on(f[0]), 'VIEW.feat.tog(\'' + f[0] + '\',this)', f[1]) + '</div>';
+    return '<div class="item y-ft"><div class="grow"><b>' + f[1] + '</b>' + (f[2] ? '<div class="small muted">' + f[2] + '</div>' : '') + (need ? '<div class="small txt-warn">' + need + (f[3] === 'geo' || f[3] === 'places' ? ' <button class="y-lk" onclick="Y.go(\'' + f[3] + '\')">ตั้งเลย</button>' : '') + '</div>' : '') + extra + '</div>' + Y.sw(on(f[0]), 'VIEW.feat.tog(\'' + f[0] + '\',this)', f[1]) + '</div>';
   }).join('') + '</div>').join(''); },
   async tog(k, b) { b.disabled = true; let ok; if (k === 'bed' || k === 'move') { const c = Object.assign({}, Y.care(k, {})); c.on = !c.on; if (k === 'bed' && !c.time) c.time = '21:00'; if (k === 'move' && !c.every) c.every = 60; ok = await Y.care1(k, c); } else { const c = Object.assign({}, Y.care('feat', {})); c[k] = !c[k]; if (!c[k]) delete c[k]; ok = await Y.care1('feat', c); } b.disabled = false; if (ok && Y.top() === 'feat') Y.draw(); },
   async opt(k, f, v) { const c = Object.assign({ on: true }, Y.care(k, {})); c[f] = v; if (await Y.care1(k, c) && Y.top() === 'feat') Y.draw(); },
@@ -4459,10 +4464,69 @@ if (Droid.n) {
   document.addEventListener('DOMContentLoaded', () => {}); $$('.dr').forEach(e => { e.hidden = false; }); document.body.classList.add('droid'); new MutationObserver(() => Droid.bar()).observe(document.body, { attributes: true, attributeFilter: ['data-app'] });
 }
 /* =====================================================================
+   เรียกรถ: ลูกหลานบันทึกสถานที่ไว้ ผู้สูงอายุเลือก แล้วเปิดแอป Grab ในเครื่องนั้น
+   Grab ไม่ได้ประกาศรูปแบบลิงก์อย่างเป็นทางการ จึงบอกวิธีพิมพ์ปลายทางเองไว้ด้วยเสมอ
+   ===================================================================== */
+const Ride = {
+  PKG: 'com.grabtaxi.passenger', MAX: 10,
+  ok: p => p && isFinite(+p.lat) && isFinite(+p.lng) && Math.abs(+p.lat) <= 90 && Math.abs(+p.lng) <= 180 && !(+p.lat === 0 && +p.lng === 0),
+  saved() { const l = (Y.care('ui', {}) || {}).places; return (Array.isArray(l) ? l : []).filter(p => p && p.n && this.ok(p)); },
+  /* บ้านมาจากที่ตั้งบ้านที่ตั้งไว้แล้ว ไม่ต้องเพิ่มซ้ำ */
+  list() { const g = Y.care('geo', {}) || {}; return this.saved().concat(this.ok(g) && g.lat ? [{ n: 'กลับบ้าน', lat: g.lat, lng: g.lng, home: 1 }] : []); },
+  ic(p) { return p.home ? 'fa-house' : /โรงพยาบาล|รพ\.|คลินิก|หมอ|อนามัย|ไตเทียม/.test(p.n) ? 'fa-hospital' : /วัด|โบสถ์|มัสยิด/.test(p.n) ? 'fa-place-of-worship' : /ตลาด|ห้าง|โลตัส|บิ๊กซี|เซ็นทรัล|แม็คโคร|ร้าน/.test(p.n) ? 'fa-store' : /บ้าน/.test(p.n) ? 'fa-house-user' : 'fa-location-dot'; },
+  q(p, me) { const q = new URLSearchParams({ screenType: 'BOOKING', dropOffLatitude: (+p.lat).toFixed(6), dropOffLongitude: (+p.lng).toFixed(6) }); if (me && me.lat && me.acc <= 100) { q.set('pickUpLatitude', (+me.lat).toFixed(6)); q.set('pickUpLongitude', (+me.lng).toFixed(6)); } return q.toString(); },
+  nav(u) { location.href = u; },
+  async open(i) {
+    const p = this.list()[i]; if (!p || this.busy) return; this.busy = true; const b = $('#y-rg'); if (b) UI.busy(b, true, 'กำลังเปิด Grab');
+    try {
+      const me = await getLocation(), q = this.q(p, me), ua = navigator.userAgent; if (Y.top() !== 'rideto') return;
+      if (Droid.n) { const r = await Droid.call('ride', { q: q }, 6000); if (r.error || r.ok === undefined) return Y.go('rideno', 'old'); if (!r.ok) return Y.go('rideno'); }
+      else if (/Android/i.test(ua)) this.nav('intent://open?' + q + '#Intent;scheme=grab;package=' + this.PKG + ';S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=' + this.PKG) + ';end');
+      else if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) this.nav('grab://open?' + q);
+      else return Y.go('rideno', 'pc');
+      Y.st = [['rided', p]]; Y.draw();
+    } finally { this.busy = false; if (b && b.isConnected) UI.busy(b, false); }
+  },
+  async store() { if (Droid.n) { const r = await Droid.call('store', null, 4000); if (r.ok) return; } window.open('https://play.google.com/store/apps/details?id=' + this.PKG, '_blank'); },
+  async askFamily() { const r = await Elder.event('call_request', 'ขอให้ช่วยเรียกรถ'), ok = r.status === 'success' || Bus.up(); UI.toast(ok ? 'บอกลูกหลานแล้ว รอสักครู่' : 'ยังส่งไม่ได้ อินเทอร์เน็ตขัดข้อง', ok ? 'ok' : 'bad', 5000); Voice.say(ok ? 'บอกลูกหลานแล้วค่ะ รอสักครู่นะคะ' : 'ตอนนี้ส่งไม่ได้ค่ะ'); if (ok) UI.close('y'); },
+
+  /* ---------- ฝั่งลูกหลาน: หาสถานที่ ---------- */
+  parse(s) { s = String(s || ''); try { s = decodeURIComponent(s); } catch (e) {} const N = '(-?\\d{1,3}\\.\\d{3,})', m = s.match(new RegExp('!3d' + N + '!4d' + N)) || s.match(new RegExp('(?:[?&](?:q|query|ll|destination|daddr)=(?:loc:)?)' + N + '\\s*,\\s*\\+?' + N)) || s.match(new RegExp('@' + N + ',' + N)) || s.match(new RegExp('^\\s*\\(?' + N + '\\s*,\\s*' + N + '\\)?\\s*$')); const p = m && { lat: +m[1], lng: +m[2] }; return p && this.ok(p) ? p : null; },
+  async find(t) {
+    const w = 1100 - (Date.now() - (this._f || 0)); if (w > 0) await new Promise(r => setTimeout(r, w)); this._f = Date.now(); const c = new AbortController(), tm = setTimeout(() => c.abort(), 12000);
+    try { const r = await fetch('https://nominatim.openstreetmap.org/search?' + new URLSearchParams({ q: t, format: 'jsonv2', countrycodes: 'th', limit: '6', 'accept-language': 'th' }), { signal: c.signal }); if (!r.ok) throw 0; return (await r.json()).map(x => ({ n: String(x.name || String(x.display_name).split(',')[0]).slice(0, 60), f: String(x.name || '').slice(0, 60), a: String(x.display_name || '').slice(0, 160), lat: +x.lat, lng: +x.lon })).filter(x => this.ok(x)); } finally { clearTimeout(tm); }
+  }
+};
+EMENU.unshift(['ride', 'เรียกรถ', 'fa-taxi', "Y.go('ride')"]);
+VIEW.ride = { t: 'เรียกรถไปไหน', ic: 'fa-taxi', on() { if (Ride.list().length) Voice.say('จะไปไหนคะ แตะที่ที่จะไปได้เลยค่ะ'); }, html() {
+  const L = Ride.list(); return (L.length ? '<div class="y-menu y-ride">' + L.map((p, i) => '<button onclick="Y.go(\'rideto\',' + i + ')"><i class="fa-solid ' + Ride.ic(p) + '"></i>' + esc(p.n) + '</button>').join('') + '</div>' : Y.empty('fa-location-dot', 'ลูกหลานยังไม่ได้ใส่สถานที่ไว้')) + '<div class="note warn mt"><i class="fa-solid fa-truck-medical"></i><div class="grow"><b>เจ็บหนักหรือหายใจไม่ออก อย่ารอรถ</b></div><a class="btn btn-danger" href="tel:1669">โทร 1669</a></div>'; } };
+VIEW.rideto = { t: 'เรียกรถ', ic: 'fa-taxi', on(i) { const p = Ride.list()[i]; if (p) Voice.say((p.home ? 'กลับบ้าน' : 'ไป' + p.n) + ' ใช่ไหมคะ กดปุ่มสีเขียวเพื่อเปิดแกร็บค่ะ'); }, html(i) {
+  const p = Ride.list()[i]; if (!p) return Y.empty('fa-location-dot', 'ไม่พบสถานที่นี้แล้ว'); return '<div class="center y-rt"><i class="fa-solid ' + Ride.ic(p) + '"></i><h2>' + (p.home ? '' : 'ไป ') + esc(p.n) + '</h2><p class="muted">รถจะมารับตรงที่อยู่ตอนนี้ ดูราคาใน Grab ก่อนกดจอง</p></div><button class="btn btn-ok btn-block y-huge mt" id="y-rg" onclick="Ride.open(' + (+i) + ')"><i class="fa-solid fa-taxi"></i> เปิด Grab</button><button class="btn btn-soft btn-block btn-lg mt" onclick="Y.back()">ไม่ใช่ เลือกใหม่</button>'; } };
+VIEW.rided = { t: 'เปิด Grab แล้ว', ic: 'fa-taxi', html(p) { return '<ol class="y-rs"><li>ดูใน Grab ว่าปลายทางคือ <b>' + esc(p.home ? 'บ้าน' : p.f || p.n) + '</b><small>' + (p.f ? 'ถ้าช่องปลายทางว่าง ให้พิมพ์ชื่อนี้' : 'ถ้าช่องปลายทางว่างหรือไม่ตรง อย่าเพิ่งจอง กดปุ่มล่างสุดให้ลูกหลานช่วย') + '</small></li><li>ดูราคา แล้วกดจองในแอป Grab</li><li>ก่อนขึ้นรถ ดูทะเบียนให้ตรงกับในแอป</li></ol><button class="btn btn-ok btn-block y-huge mt" onclick="UI.close(\'y\')">เรียกรถแล้ว ปิดหน้านี้</button><button class="btn btn-soft btn-block btn-lg mt" onclick="Ride.askFamily()">เรียกไม่ได้ ขอให้ลูกหลานช่วย</button>'; } };
+VIEW.rideno = { t: 'ยังเปิด Grab ไม่ได้', ic: 'fa-taxi', on() { Voice.say('ยังเปิดแกร็บไม่ได้ค่ะ กดปุ่มสีเขียวให้ลูกหลานช่วยนะคะ'); }, html(w) { return '<p class="center mb" style="font-size:1.25rem">' + (w === 'old' ? 'ต้องลงแอป FamilyCare รุ่นใหม่ก่อน' : w === 'pc' ? 'ต้องใช้บนมือถือหรือแท็บเล็ตที่มีแอป Grab' : 'เครื่องนี้ยังไม่มีแอป Grab') + '</p><button class="btn btn-ok btn-block y-huge" onclick="Ride.askFamily()"><i class="fa-solid fa-phone"></i> ขอให้ลูกหลานช่วยเรียก</button>' + (w ? '' : '<button class="btn btn-soft btn-block btn-lg mt" onclick="Ride.store()">ลงแอป Grab (ให้ลูกหลานทำ)</button>'); } };
+
+/* ---------- ฝั่งลูกหลาน: หน้าสถานที่ ---------- */
+HUB[0][1].push(['places', 'เรียกรถ Grab', 'fa-taxi', 'o']);
+FEATS[2][1].unshift(['ride', 'เรียกรถ', 'เปิดแอป Grab ในเครื่องผู้สูงอายุ ต้องลง Grab และผูกวิธีจ่ายเงินไว้ก่อน', 'places']);
+VIEW.places = { t: 'เรียกรถ Grab', ic: 'fa-taxi', r: null, c: null, q: '', end() { this.r = this.c = null; this.q = ''; }, html() {
+  const L = Ride.saved(), on = Y.feat('ride'), g = Y.care('geo', {}) || {};
+  if (this.c) return '<h3 class="mb">ชื่อที่ผู้สูงอายุจะเห็น</h3><input class="input" id="y-pn" maxlength="28" value="' + esc(this.c.n.slice(0, 28)) + '" placeholder="เช่น โรงพยาบาล">' + (this.c.a ? '<p class="small muted mt">' + esc(this.c.a) + '</p>' : '') + '<div class="mt">' + Y.map(this.c, 'ดูในแผนที่ว่าตรงไหม') + '</div>' + btn('VIEW.places.save()', 'เพิ่มสถานที่นี้', 'btn-ok', 'y-ps') + btn('VIEW.places.c=null;Y.draw()', 'ย้อนกลับ', 'btn-ghost');
+  return '<div class="item mb"><div class="grow"><b>ปุ่มเรียกรถบนหน้าจอผู้สูงอายุ</b><div class="small muted">' + (on ? 'อยู่ในปุ่ม “อื่น ๆ”' : 'ปิดอยู่') + '</div></div>' + Y.sw(on, 'VIEW.places.tog(this)', 'ปุ่มเรียกรถ') + '</div>' + Y.note('เครื่องผู้สูงอายุต้องมีแอป Grab ที่เข้าระบบและผูกวิธีจ่ายเงินไว้แล้ว การจองและจ่ายเงินทำในแอป Grab') +
+    '<h3 class="y-h">ที่ไปบ่อย ' + L.length + '/' + Ride.MAX + '</h3><div class="list">' + (L.length ? L.map((p, i) => Y.row('<i class="fa-solid ' + Ride.ic(p) + '"></i> ' + esc(p.n), '', Y.map(p, 'แผนที่') + Y.bin('VIEW.places.del(' + i + ')'))).join('') : Y.empty('fa-location-dot', 'ยังไม่มีสถานที่')) + (g.lat ? Y.row('<i class="fa-solid fa-house"></i> กลับบ้าน', 'มาจากที่ตั้งบ้าน', Y.map(g, 'แผนที่')) : '') + '</div>' + (g.lat ? '' : '<p class="small txt-warn mt">ยังไม่มีปุ่มกลับบ้าน <button class="y-lk" onclick="Y.go(\'geo\')">ตั้งที่ตั้งบ้าน</button></p>') +
+    (L.length < Ride.MAX ? '<div class="divider"></div><h3 class="y-h">เพิ่มสถานที่</h3><div class="row"><input class="input" id="y-pq" maxlength="400" value="' + esc(this.q) + '" placeholder="เช่น โรงพยาบาลชลบุรี" onkeydown="if(event.key===\'Enter\')VIEW.places.find()"><button class="btn btn-primary" id="y-pf" onclick="VIEW.places.find()">ค้นหา</button></div>' + (this.r ? '<div class="list mt">' + (this.r.length ? this.r.map((x, i) => '<button class="item y-pr" onclick="VIEW.places.pick(' + i + ')"><div class="grow"><b>' + esc(x.n) + '</b><div class="small muted">' + esc(x.a) + '</div></div><i class="fa-solid fa-plus"></i></button>').join('') : Y.empty('fa-magnifying-glass', 'ไม่พบ ลองใส่จังหวัดต่อท้าย หรือวางพิกัดจาก Google Maps')) + '</div><p class="xs muted mt">ข้อมูลแผนที่ © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>' : '') + '<button class="btn btn-soft btn-block mt" id="y-ph" onclick="VIEW.places.here()"><i class="fa-solid fa-location-crosshairs"></i> ใช้ที่ที่ฉันอยู่ตอนนี้</button><p class="xs muted mt">หาไม่เจอ เปิด Google Maps กดค้างที่จุดนั้น คัดลอกตัวเลขพิกัด แล้ววางในช่องค้นหา</p>' : ''); },
+  async find() { const t = V$('y-pq'), b = $('#y-pf'); if (!t) return UI.toast('พิมพ์ชื่อสถานที่ก่อน', 'warn'); this.q = t; const p = Ride.parse(t); if (p) { this.c = Object.assign({ n: '', a: 'พิกัด ' + p.lat + ', ' + p.lng }, p); return Y.draw(); } if (/^https?:/i.test(t)) return UI.toast('ลิงก์แบบนี้ไม่มีพิกัด ให้วางตัวเลขพิกัดแทน', 'warn', 6000); UI.busy(b, true, 'กำลังหา'); try { const r = await Ride.find(t); if (Y.top() === 'places') { this.r = r; Y.draw(); } } catch (e) { UI.toast('ค้นหาไม่ได้ตอนนี้ ลองใหม่ หรือวางพิกัดแทน', 'bad', 5000); } UI.busy(b, false); },
+  pick(i) { this.c = this.r[i]; Y.draw(); $('#y .sheet-panel').scrollTop = 0; },
+  async here() { const b = $('#y-ph'); UI.busy(b, true, 'กำลังหา'); const l = await getLocation(); UI.busy(b, false); if (!l.lat) return UI.toast('หาตำแหน่งไม่ได้ เปิด GPS ก่อน', 'warn'); this.c = { n: '', a: 'คลาดเคลื่อนราว ' + l.acc + ' เมตร', lat: l.lat, lng: l.lng }; Y.draw(); },
+  async put(l) { return Y.care1('ui', Object.assign({}, Y.care('ui', {}), { places: l })); },
+  async save() { const n = V$('y-pn'), c = this.c, L = Ride.saved(); if (!n) return UI.toast('ใส่ชื่อก่อน', 'warn'); if (L.some(p => p.n === n)) return UI.toast('มีชื่อนี้แล้ว', 'warn'); if (L.length >= Ride.MAX) return; const b = $('#y-ps'), first = !L.length && !Y.feat('ride'); UI.busy(b, true, 'กำลังบันทึก'); let ok = await this.put(L.concat(Object.assign({ n: n, lat: +(+c.lat).toFixed(6), lng: +(+c.lng).toFixed(6) }, c.f ? { f: c.f } : {}))); if (ok && first) ok = await Y.care1('feat', Object.assign({}, Y.care('feat', {}), { ride: true })); UI.busy(b, false); if (!ok) return; this.end(); if (Y.top() === 'places') Y.draw(); UI.toast('เพิ่ม ' + n + ' แล้ว' + (first ? ' และเปิดปุ่มเรียกรถให้แล้ว' : ''), 'ok'); },
+  async del(i) { const L = Ride.saved(), p = L[i]; if (!p || !(await UI.confirm('เอา ' + p.n + ' ออก?', { danger: true, ok: 'เอาออก' }))) return; if (await this.put(L.filter(x => x !== p)) && Y.top() === 'places') Y.draw(); },
+  async tog(b) { b.disabled = true; const c = Object.assign({}, Y.care('feat', {})); c.ride = !c.ride; if (!c.ride) delete c.ride; const ok = await Y.care1('feat', c); b.disabled = false; if (ok && Y.top() === 'places') Y.draw(); } };
+
+/* =====================================================================
    APP BOOT
    ===================================================================== */
 const Update = {
-  V: 'fc-v5.0.0', busy() { return !!(Call.pc || Room.on || Elder.sos || Elder.sosTimer || Family.sosData || UI.anyOpen()); },
+  V: 'fc-v5.1.0', busy() { return !!(Call.pc || Room.on || Elder.sos || Elder.sosTimer || Family.sosData || UI.anyOpen()); },
   async check() {
     if (!navigator.onLine || this.found) return; let m; try { m = /const V = '([^']+)'/.exec(await (await fetch('sw.js', { cache: 'no-store' })).text()); } catch (e) { return; } if (!m || m[1] === this.V) return; this.found = true;
     const b = document.createElement('button'); b.className = 'upd'; b.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i> มีรุ่นใหม่ แตะเพื่ออัปเดต'; b.onclick = () => { if (this.busy()) return UI.toast('รอจบสายหรือเหตุฉุกเฉินก่อน', 'warn'); location.reload(); }; document.body.appendChild(b);
