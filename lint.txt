@@ -1,0 +1,287 @@
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/java/app/familycare/dulae/Alarms.kt:16: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+  fun save(c: Context, d: JSONObject) { c.fc().edit().putString("slots", d.optJSONArray("slots")?.toString() ?: "[]").putString("day", d.optString("day")).commit(); slots(c).forEach { if (it.left.isEmpty()) clear(c, it.k) }; schedule(c); Widgets.elder(c) }
+                                                                                                                                                           ~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/java/app/familycare/dulae/Alarms.kt:47: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+    if (round == 0) { if (rang(c, s)) { log("fire $k: already ($by)"); return }; if (s.left.isNotEmpty() && System.currentTimeMillis() >= at(s.time)) c.fc().edit().putString("rang_$k", rangKey(s)).commit() }
+                                                                                                                                                                                                     ~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/java/app/familycare/dulae/MainActivity.kt:93: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+      "mode" -> { val m = a.optString("m"); val p = fc(); val same = p.getString("mode", "") == m && p.getString("id", "") == a.optString("id"); val e = p.edit().putString("mode", m).putString("id", a.optString("id")).putString("token", if (m == "family") a.optString("token") else "").putString("url", a.optString("url")); if (!same) e.remove("slots").remove("day").remove("board").remove("boardAt").remove("boardErr"); e.commit(); if (m != "elder") listOf("m", "n", "e", "b").forEach { Alarms.clear(this, it) }; Alarms.schedule(this); Widgets.all(this); if (m == "family") Widgets.sync(this); ok() }
+                                                                                                                                                                                                                                                                                                                                                                                                                                       ~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/java/app/familycare/dulae/MainActivity.kt:95: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+      "board" -> { val b = a.optJSONObject("b"); if (b != null && fc().getString("mode", "") == "family") { fc().edit().putString("board", b.toString()).putLong("boardAt", System.currentTimeMillis()).putString("boardErr", "").commit(); Widgets.family(this) }; ok() }
+                                                                                                                                                                                                                                  ~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/java/app/familycare/dulae/Widgets.kt:54: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+      if (r.optString("status") == "success") p.edit().putString("board", r.toString()).putLong("boardAt", System.currentTimeMillis()).putString("boardErr", "").commit() else if (r.optString("code") in setOf("AUTH", "GONE")) p.edit().putString("boardErr", "เปิดแอปเพื่อเข้าระบบใหม่").commit()
+                                                                                                                                                                 ~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/java/app/familycare/dulae/Widgets.kt:54: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+      if (r.optString("status") == "success") p.edit().putString("board", r.toString()).putLong("boardAt", System.currentTimeMillis()).putString("boardErr", "").commit() else if (r.optString("code") in setOf("AUTH", "GONE")) p.edit().putString("boardErr", "เปิดแอปเพื่อเข้าระบบใหม่").commit()
+                                                                                                                                                                                                                                                                                            ~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/java/app/familycare/dulae/Widgets.kt:55: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+    } catch (e: Exception) { p.edit().putString("boardErr", if (System.currentTimeMillis() - p.getLong("boardAt", 0) > 3600000L) "ต่อเน็ตไม่ได้ ข้อมูลเก่า" else "").commit() } finally { family(c); done() } }
+                                                                                                                                                                     ~~~~~~~~
+
+   Explanation for issues of type "ApplySharedPref":
+   Consider using apply() instead of commit on shared preferences. Whereas
+   commit blocks and writes its data to persistent storage immediately, apply
+   will handle it in the background.
+
+/home/runner/work/Elderly-care/Elderly-care/app/build.gradle.kts:4: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+  defaultConfig { applicationId = "app.familycare.dulae"; minSdk = 26; targetSdk = 35; versionCode = 11; versionName = "5.1.0"; resourceConfigurations += listOf("th", "en") }
+                                                                       ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "OldTargetApi":
+   When your application runs on a version of Android that is more recent than
+   your targetSdkVersion specifies that it has been tested with, various
+   compatibility modes kick in. This ensures that your application continues
+   to work, but it may look out of place. For example, if the targetSdkVersion
+   is less than 14, your app may get an option button in the UI.
+
+   To fix this issue, set the targetSdkVersion to the highest available value.
+   Then test your app to make sure everything works correctly. You may want to
+   consult the compatibility notes to see what changes apply to each version
+   you are adding support for:
+   https://developer.android.com/reference/android/os/Build.VERSION_CODES.html
+   as well as follow this guide:
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.
+   html
+
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.html
+
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/java/app/familycare/dulae/MainActivity.kt:82: Warning: postMessage should only be called if the feature WEB_MESSAGE_LISTENER is present; to check call androidx.webkit.WebViewFeature#isFeatureSupported [RequiresFeature]
+  private fun send(ev: String, d: Any?) { try { page?.postMessage(JSONObject().put("ev", ev).put("d", d).toString()) } catch (e: Exception) {} }
+                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/java/app/familycare/dulae/MainActivity.kt:84: Warning: postMessage should only be called if the feature WEB_MESSAGE_LISTENER is present; to check call androidx.webkit.WebViewFeature#isFeatureSupported [RequiresFeature]
+    val id = q.optInt("id"); val a = q.optJSONObject("a") ?: JSONObject(); fun ok(x: JSONObject = JSONObject()) = runOnUiThread { try { r.postMessage(JSONObject().put("id", id).put("r", x).toString()) } catch (e: Exception) {} }
+                                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "RequiresFeature":
+   Some APIs require optional features to be present. This check makes sure
+   that calls to these APIs are surrounded by a check which enforces this.
+
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/AndroidManifest.xml:30: Warning: Attribute showWhenLocked is only used in API level 27 and higher (current min is 26) [UnusedAttribute]
+    <activity android:name=".AlarmActivity" android:exported="false" android:theme="@style/Alarm" android:showWhenLocked="true" android:turnScreenOn="true" android:launchMode="singleInstance" android:taskAffinity="" android:excludeFromRecents="true" />
+                                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/AndroidManifest.xml:30: Warning: Attribute turnScreenOn is only used in API level 27 and higher (current min is 26) [UnusedAttribute]
+    <activity android:name=".AlarmActivity" android:exported="false" android:theme="@style/Alarm" android:showWhenLocked="true" android:turnScreenOn="true" android:launchMode="singleInstance" android:taskAffinity="" android:excludeFromRecents="true" />
+                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/res/xml/w_elder.xml:1: Warning: Attribute previewLayout is only used in API level 31 and higher (current min is 26) [UnusedAttribute]
+<?xml version="1.0" encoding="utf-8"?><appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:minWidth="250dp" android:minHeight="110dp" android:minResizeWidth="220dp" android:minResizeHeight="90dp" android:targetCellWidth="4" android:targetCellHeight="2" android:resizeMode="horizontal|vertical" android:updatePeriodMillis="1800000" android:initialLayout="@layout/w_elder" android:previewLayout="@layout/w_elder" android:description="@string/d_elder" android:widgetCategory="home_screen" />
+                                                                                                                                                                                                                                                                                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/res/xml/w_elder.xml:1: Warning: Attribute targetCellHeight is only used in API level 31 and higher (current min is 26) [UnusedAttribute]
+<?xml version="1.0" encoding="utf-8"?><appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:minWidth="250dp" android:minHeight="110dp" android:minResizeWidth="220dp" android:minResizeHeight="90dp" android:targetCellWidth="4" android:targetCellHeight="2" android:resizeMode="horizontal|vertical" android:updatePeriodMillis="1800000" android:initialLayout="@layout/w_elder" android:previewLayout="@layout/w_elder" android:description="@string/d_elder" android:widgetCategory="home_screen" />
+                                                                                                                                                                                                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/res/xml/w_elder.xml:1: Warning: Attribute targetCellWidth is only used in API level 31 and higher (current min is 26) [UnusedAttribute]
+<?xml version="1.0" encoding="utf-8"?><appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:minWidth="250dp" android:minHeight="110dp" android:minResizeWidth="220dp" android:minResizeHeight="90dp" android:targetCellWidth="4" android:targetCellHeight="2" android:resizeMode="horizontal|vertical" android:updatePeriodMillis="1800000" android:initialLayout="@layout/w_elder" android:previewLayout="@layout/w_elder" android:description="@string/d_elder" android:widgetCategory="home_screen" />
+                                                                                                                                                                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/res/layout/w_elder.xml:2: Warning: Attribute clipToOutline is only used in API level 31 and higher (current min is 26) [UnusedAttribute]
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/w_bg" android:clipToOutline="true">
+                                                                                                                                                                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/res/xml/w_family.xml:1: Warning: Attribute previewLayout is only used in API level 31 and higher (current min is 26) [UnusedAttribute]
+<?xml version="1.0" encoding="utf-8"?><appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:minWidth="250dp" android:minHeight="110dp" android:minResizeWidth="220dp" android:minResizeHeight="90dp" android:targetCellWidth="4" android:targetCellHeight="2" android:resizeMode="horizontal|vertical" android:updatePeriodMillis="1800000" android:initialLayout="@layout/w_family" android:previewLayout="@layout/w_family" android:description="@string/d_family" android:widgetCategory="home_screen" />
+                                                                                                                                                                                                                                                                                                                                                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/res/xml/w_family.xml:1: Warning: Attribute targetCellHeight is only used in API level 31 and higher (current min is 26) [UnusedAttribute]
+<?xml version="1.0" encoding="utf-8"?><appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:minWidth="250dp" android:minHeight="110dp" android:minResizeWidth="220dp" android:minResizeHeight="90dp" android:targetCellWidth="4" android:targetCellHeight="2" android:resizeMode="horizontal|vertical" android:updatePeriodMillis="1800000" android:initialLayout="@layout/w_family" android:previewLayout="@layout/w_family" android:description="@string/d_family" android:widgetCategory="home_screen" />
+                                                                                                                                                                                                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/res/xml/w_family.xml:1: Warning: Attribute targetCellWidth is only used in API level 31 and higher (current min is 26) [UnusedAttribute]
+<?xml version="1.0" encoding="utf-8"?><appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:minWidth="250dp" android:minHeight="110dp" android:minResizeWidth="220dp" android:minResizeHeight="90dp" android:targetCellWidth="4" android:targetCellHeight="2" android:resizeMode="horizontal|vertical" android:updatePeriodMillis="1800000" android:initialLayout="@layout/w_family" android:previewLayout="@layout/w_family" android:description="@string/d_family" android:widgetCategory="home_screen" />
+                                                                                                                                                                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/res/layout/w_family.xml:2: Warning: Attribute clipToOutline is only used in API level 31 and higher (current min is 26) [UnusedAttribute]
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/w_bg" android:clipToOutline="true">
+                                                                                                                                                                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedAttribute":
+   This check finds attributes set in XML files that were introduced in a
+   version newer than the oldest version targeted by your application (with
+   the minSdkVersion attribute).
+
+   This is not an error; the application will simply ignore the attribute.
+   However, if the attribute is important to the appearance or functionality
+   of your application, you should consider finding an alternative way to
+   achieve the same result with only available attributes, and then you can
+   optionally create a copy of the layout in a layout-vNN folder which will be
+   used on API NN or higher where you can take advantage of the newer
+   attribute.
+
+   Note: This check does not only apply to attributes. For example, some tags
+   can be unused too, such as the new <tag> element in layouts introduced in
+   API 21.
+
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/java/app/familycare/dulae/Widgets.kt:59: Warning: Specify a valid range of job id's for WorkManager to use. [SpecifyJobSchedulerIdRange from androidx.work]
+class RefreshJob : JobService() { override fun onStartJob(p: JobParameters): Boolean { Widgets.sync(this) { jobFinished(p, false) }; return true }; override fun onStopJob(p: JobParameters) = true }
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SpecifyJobSchedulerIdRange":
+   When using JobScheduler APIs directly, WorkManager requires that developers
+   specify a range of JobScheduler ids that are safe for WorkManager to use so
+   the `id`s do not collide. 
+   For more information look at
+   androidx.work.Configuration.Builder.setJobSchedulerJobIdRange(int, int).
+
+   Vendor: Android Open Source Project
+   Identifier: androidx.work
+   Feedback: https://issuetracker.google.com/issues/new?component=409906
+
+/home/runner/work/Elderly-care/Elderly-care/app/build.gradle.kts:11: Warning: A newer version of androidx.core:core-ktx than 1.15.0 is available: 1.20.0 [GradleDependency]
+dependencies { implementation("androidx.core:core-ktx:1.15.0"); implementation("androidx.webkit:webkit:1.12.1"); implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1"); implementation("com.onesignal:OneSignal:5.1.29") }
+                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/build.gradle.kts:11: Warning: A newer version of androidx.webkit:webkit than 1.12.1 is available: 1.18.0 [GradleDependency]
+dependencies { implementation("androidx.core:core-ktx:1.15.0"); implementation("androidx.webkit:webkit:1.12.1"); implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1"); implementation("com.onesignal:OneSignal:5.1.29") }
+                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/AndroidManifest.xml:25: Warning: The attribute android:dataExtractionRules only applies for Android 12 and higher; since minSdkVersion is API 26 you should also set android:fullBackupContent [DataExtractionRules]
+  <application android:name=".App" android:label="FamilyCare" android:icon="@mipmap/ic_launcher" android:theme="@style/Main" android:allowBackup="false" android:dataExtractionRules="@xml/no_backup" android:usesCleartextTraffic="false" android:supportsRtl="false" android:hardwareAccelerated="true">
+                                                                                                                                                                                      ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "DataExtractionRules":
+   Before Android 12, the attributes android:allowBackup and
+   android:fullBackupContent were used to configure all forms of backup,
+   including cloud backups, device-to-device transfers and adb backup.
+
+   In Android 12 and higher, these attributes have been deprecated and will
+   only apply to cloud backups. You should instead use the attribute
+   android:dataExtractionRules, specifying an @xml resource that configures
+   which files to back up, for cloud backups and for device-to-device
+   transfers, separately. If your minSdkVersion supports older versions,
+   you'll still want to specify an android:fullBackupContent resource if the
+   default behavior is not right for your app.
+
+   https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   https://goo.gle/DataExtractionRules
+
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/java/app/familycare/dulae/AlarmActivity.kt:26: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
+    findViewById<Button>(R.id.go).setOnClickListener { Alarms.clear(this, k); val n = Intent(this, MainActivity::class.java).putExtra("go", "pill").putExtra("k", k); val km = getSystemService(KeyguardManager::class.java); if (Build.VERSION.SDK_INT >= 26 && km.isKeyguardLocked) km.requestDismissKeyguard(this, object : KeyguardManager.KeyguardDismissCallback() { override fun onDismissSucceeded() { startActivity(n); finish() } }) else { startActivity(n); finish() } }
+                                                                                                                                                                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/res/mipmap-anydpi-v26: Warning: This folder configuration (v26) is unnecessary; minSdkVersion is 26. Merge all the resources in this folder into mipmap-anydpi. [ObsoleteSdkInt]
+
+   Explanation for issues of type "ObsoleteSdkInt":
+   This check flags version checks that are not necessary, because the
+   minSdkVersion (or surrounding known API level) is already at least as high
+   as the version checked for.
+
+   Similarly, it also looks for resources in -vNN folders, such as values-v14
+   where the version qualifier is less than or equal to the minSdkVersion,
+   where the contents should be merged into the best folder.
+
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/res/layout/alarm.xml:2: Warning: Possible overdraw: Root element paints background @color/wall with a theme that also paints a background (inferred theme is @style/Alarm) [Overdraw]
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/wall" android:fillViewport="true">
+                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "Overdraw":
+   If you set a background drawable on a root view, then you should use a
+   custom theme where the theme background is null. Otherwise, the theme
+   background will be painted first, only to have your custom background
+   completely cover it; this is called "overdraw".
+
+   NOTE: This detector relies on figuring out which layouts are associated
+   with which activities based on scanning the Java code, and it's currently
+   doing that using an inexact pattern matching algorithm. Therefore, it can
+   incorrectly conclude which activity the layout is associated with and then
+   wrongly complain that a background-theme is hidden.
+
+   If you want your custom background on multiple pages, then you should
+   consider making a custom theme with your custom background and just using
+   that theme instead of a root element background.
+
+   Of course it's possible that your custom drawable is translucent and you
+   want it to be mixed with the background. However, you will get better
+   performance if you pre-mix the background with your drawable and use that
+   resulting image or color as a custom theme background instead.
+
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/res/drawable-nodpi/i_heart.webp: Warning: The resource R.drawable.i_heart appears to be unused [UnusedResources]
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/res/drawable/ic_stat_onesignal_default.xml:1: Warning: The resource R.drawable.ic_stat_onesignal_default appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"><path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M12,3 L3.5,10 V20 a1,1 0 0 0 1,1 H19.5 a1,1 0 0 0 1,-1 V10 Z M12,18 C8.6,15.9 7.2,14.3 7.2,12.5 A2.6,2.6 0 0 1 12,11.2 A2.6,2.6 0 0 1 16.8,12.5 C16.8,14.3 15.4,15.9 12,18 Z" /></vector>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/res/values/values.xml:5: Warning: The resource R.color.page appears to be unused [UnusedResources]
+  <color name="wall">#CFB283</color><color name="ink">#2B1C0C</color><color name="ink2">#4A3216</color><color name="chip">#F2FFFDF7</color><color name="chipInk">#22190E</color><color name="page">#F5EEE2</color>
+                                                                                                                                                                                       ~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests =true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests =true.
+   ,
+
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/java/app/familycare/dulae/AlarmActivity.kt:25: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+    findViewById<TextView>(R.id.title).text = "ถึงเวลากินยามื้อ${s.label}"; findViewById<TextView>(R.id.names).text = s.left.joinToString("\n")
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/java/app/familycare/dulae/MainActivity.kt:149: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+    l.addView(TextView(this).apply { text = "ตรวจไวไฟหรือเน็ตมือถือ แล้วแตะลองใหม่\nเหตุฉุกเฉินโทร 1669 ได้ทันที"; textSize = 18f; setTextColor(getColor(R.color.ink2)); gravity = Gravity.CENTER; setPadding(0, (8 * dp).toInt(), 0, (20 * dp).toInt()) })
+                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/java/app/familycare/dulae/MainActivity.kt:149: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+    l.addView(TextView(this).apply { text = "ตรวจไวไฟหรือเน็ตมือถือ แล้วแตะลองใหม่\nเหตุฉุกเฉินโทร 1669 ได้ทันที"; textSize = 18f; setTextColor(getColor(R.color.ink2)); gravity = Gravity.CENTER; setPadding(0, (8 * dp).toInt(), 0, (20 * dp).toInt()) })
+                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/res/layout/alarm.xml:8: Warning: Hardcoded string "ดูยาและกดว่ากินแล้ว", should use @string resource [HardcodedText]
+    <Button android:id="@+id/go" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="88dp" android:layout_marginTop="22dp" android:background="@drawable/btn_go" android:stateListAnimator="@null" android:textAllCaps="false" android:text="ดูยาและกดว่ากินแล้ว" android:textColor="#FFFFFF" android:textSize="25sp" android:textStyle="bold" android:paddingBottom="5dp" />
+                                                                                                                                                                                                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/res/layout/alarm.xml:9: Warning: Hardcoded string "อีก 10 นาทีเตือนใหม่", should use @string resource [HardcodedText]
+    <Button android:id="@+id/later" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp" android:layout_marginTop="12dp" android:background="@drawable/btn_later" android:stateListAnimator="@null" android:textAllCaps="false" android:text="อีก 10 นาทีเตือนใหม่" android:textColor="#3A2A12" android:textSize="21sp" android:textStyle="bold" android:paddingBottom="5dp" />
+                                                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/res/layout/w_elder.xml:10: Warning: Hardcoded string "เปิดแอปเพื่อเริ่มใช้", should use @string resource [HardcodedText]
+        <TextView android:id="@+id/next" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp" android:textSize="15sp" android:textStyle="bold" android:textColor="@color/chipInk" android:maxLines="2" android:ellipsize="end" android:text="เปิดแอปเพื่อเริ่มใช้" />
+                                                                                                                                                                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/res/layout/w_elder.xml:14: Warning: Hardcoded string "SOS", should use @string resource [HardcodedText]
+      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SOS" android:textColor="#FFFFFF" android:textSize="26sp" android:fontFamily="sans-serif-black" android:includeFontPadding="false" />
+                                                                                         ~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/res/layout/w_elder.xml:15: Warning: Hardcoded string "ขอความnช่วยเหลือ", should use @string resource [HardcodedText]
+      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center" android:text="ขอความ\nช่วยเหลือ" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" />
+                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/res/layout/w_family.xml:8: Warning: Hardcoded string "เปิดแอปเพื่อเริ่มใช้", should use @string resource [HardcodedText]
+        <TextView android:id="@+id/head" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="20sp" android:textStyle="bold" android:textColor="@color/ink" android:maxLines="2" android:ellipsize="end" android:text="เปิดแอปเพื่อเริ่มใช้" />
+                                                                                                                                                                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/res/layout/w_family.xml:11: Warning: Hardcoded string "อัปเดตตอนนี้", should use @string resource [HardcodedText]
+      <ImageView android:id="@+id/sync" android:layout_width="44dp" android:layout_height="44dp" android:padding="10dp" android:src="@drawable/ic_sync" android:contentDescription="อัปเดตตอนนี้" />
+                                                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/res/layout/w_family.xml:14: Warning: Hardcoded string "ยา -", should use @string resource [HardcodedText]
+      <TextView android:id="@+id/f1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/chipInk" android:maxLines="1" android:text="ยา -" />
+                                                                                                                                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/res/layout/w_family.xml:15: Warning: Hardcoded string "น้ำ -", should use @string resource [HardcodedText]
+      <TextView android:id="@+id/f2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/chipInk" android:maxLines="1" android:text="น้ำ -" />
+                                                                                                                                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Elderly-care/Elderly-care/app/src/main/res/layout/w_family.xml:16: Warning: Hardcoded string "ดัน -", should use @string resource [HardcodedText]
+      <TextView android:id="@+id/f3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.2" android:gravity="center" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/chipInk" android:maxLines="1" android:text="ดัน -" />
+                                                                                                                                                                                                                                                                   ~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "HardcodedText":
+   Hardcoding text attributes directly in layout files is bad for several
+   reasons:
+
+   * When creating configuration variations (for example for landscape or
+   portrait) you have to repeat the actual text (and keep it up to date when
+   making changes)
+
+   * The application cannot be translated to other languages by just adding
+   new translations for existing string resources.
+
+   There are quickfixes to automatically extract this hardcoded string into a
+   resource lookup.
+
+0 errors, 43 warnings

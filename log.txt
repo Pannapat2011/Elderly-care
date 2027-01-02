@@ -1,0 +1,100 @@
+D/CarrierSvcBindHelper(  857): onPackageRemoved: app.familycare.dulae
+W/WifiService(  514): Couldn't get PackageInfo for package:app.familycare.dulae
+D/WifiService(  514): Remove settings for package:app.familycare.dulae
+D/WifiConfigManager(  514): Remove all networks for app ApplicationInfo{b2d81c3 app.familycare.dulae}
+D/ModelWriter( 1199): removing items from db app.familycare.dulae. Reason: [widget is removed in response to widget remove broadcast]
+D/ModelWriter( 1199): removing items from db app.familycare.dulae. Reason: [widget is removed in response to widget remove broadcast]
+V/StorageManagerService(  514): Package app.familycare.dulae does not have legacy storage
+I/RollbackManager(  514): broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=app.familycare.dulae
+I/PasspointManager(  514): No app ops listener found for app.familycare.dulae
+I/ConditionProviders(  514): Disallowing condition provider app.familycare.dulae (userSet: true)
+W/WifiService(  514): Couldn't get PackageInfo for package:app.familycare.dulae
+D/WifiService(  514): Remove settings for package:app.familycare.dulae
+D/WifiConfigManager(  514): Remove all networks for app ApplicationInfo{c4eab8a app.familycare.dulae}
+I/Telecom (  514): CarModeTracker: Package app.familycare.dulae is not tracked.: SSH.oR@AKs🔒
+D/MediaProvider( 1391): Deleted 0 Android/media items belonging to app.familycare.dulae on /data/user/0/com.google.android.providers.media.module/databases/external.db
+I/PasspointManager(  514): No app ops listener found for app.familycare.dulae
+D/MediaGrants( 1391): Removed 0 media_grants for 0 user for app.familycare.dulae. Reason: Package orphaned
+I/ProximityAuth( 1095): [RecentAppsMediator] Package removed: (user=UserHandle{0}) app.familycare.dulae
+D/PersistedStoragePackageUninstalledReceiver( 1154): Received android.intent.action.PACKAGE_FULLY_REMOVED for app.familycare.dulae for u0
+I/BlockstoreStorage( 1703): Clearing all the Blockstore Data for package app.familycare.dulae [CONTEXT service_id=258 ]
+I/Icing   ( 1703): doRemovePackageData app.familycare.dulae
+D/Launcher.Model( 1199): package removed received app.familycare.dulae
+D/PackageUpdatedTask( 1199): Removing app iconapp.familycare.dulae
+D/ModelWriter( 1199): removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[app.familycare.dulae] removedComponents=[]]
+I/AiAiEcho( 1399): AppFetcherImplV2 onPackageRemoved app.familycare.dulae.
+W/SQLiteLog( 1703): (28) double-quoted string literal: "app.familycare.dulae"
+V/BackupManagerService(  514): [UserID:0] restoreAtInstall pkg=app.familycare.dulae token=1 restoreSet=0
+D/CarrierSvcBindHelper(  857): onPackageAdded: app.familycare.dulae
+I/SdkSandboxManager(  514): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10193, mPackageName='app.familycare.dulae, mAppProcessToken='null'}
+I/SafetyLabelChangedBroadcastReceiver( 1154): received broadcast packageName: app.familycare.dulae, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+D/ImsResolver(  857): maybeAddedImsService, packageName: app.familycare.dulae
+D/CarrierSvcBindHelper(  857): onPackageModified: app.familycare.dulae
+D/AppWidgetServiceImpl(  514): Provider info from ComponentInfo{app.familycare.dulae/app.familycare.dulae.ElderWidget} won't be persisted.
+D/AppWidgetServiceImpl(  514): Provider info from ComponentInfo{app.familycare.dulae/app.familycare.dulae.FamilyWidget} won't be persisted.
+D/ImsResolver(  857): maybeAddedImsService, packageName: app.familycare.dulae
+I/AiAiEcho( 1399): AppFetcherImplV2 updateApps package:[app.familycare.dulae], userId:[0], reason:[package is added.].
+V/SplashScreenExceptionList(  514): SplashScreen checking exception for package app.familycare.dulae (target sdk:35) -> false
+V/WindowManagerShell(  723): Transition requested: android.os.BinderProxy@4cc15e1 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.familycare.dulae/.MainActivity } baseActivity=ComponentInfo{app.familycare.dulae/app.familycare.dulae.MainActivity} topActivity=ComponentInfo{app.familycare.dulae/app.familycare.dulae.MainActivity} origActivity=null realActivity=ComponentInfo{app.familycare.dulae/app.familycare.dulae.MainActivity} numActivities=1 lastActiveTime=67499 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@6960f06} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{b1c69c7 app.familycare.dulae.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+I/ActivityTaskManager(  514): START u0 {flg=0x10000000 cmp=app.familycare.dulae/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+I/ActivityManager(  514): Start proc 4357:app.familycare.dulae/u0a193 for next-top-activity {app.familycare.dulae/app.familycare.dulae.MainActivity}
+D/CoreBackPreview(  514): Window{7e88874 u0 Splash Screen app.familycare.dulae}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@918720c, mPriority=0, mIsAnimationCallback=false}
+W/ziparchive( 4357): Unable to open '/data/app/~~1paKNrbwKBNguGEufcslZw==/app.familycare.dulae-YRofH8uL03Fx9rdLVWbw_g==/base.dm': No such file or directory
+W/ziparchive( 4357): Unable to open '/data/app/~~1paKNrbwKBNguGEufcslZw==/app.familycare.dulae-YRofH8uL03Fx9rdLVWbw_g==/base.dm': No such file or directory
+V/WindowManager(  514): Sent Transition #7 createdAt=01-02 09:55:07.667 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.familycare.dulae/.MainActivity } baseActivity=ComponentInfo{app.familycare.dulae/app.familycare.dulae.MainActivity} topActivity=ComponentInfo{app.familycare.dulae/app.familycare.dulae.MainActivity} origActivity=null realActivity=ComponentInfo{app.familycare.dulae/app.familycare.dulae.MainActivity} numActivities=1 lastActiveTime=67499 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{ccb3fc0 Task{93a930e #12 type=standard A=10193:app.familycare.dulae}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{e76d4f9 app.familycare.dulae.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+V/WindowManager(  514):     info={id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{ccb3fc0 Task{93a930e #12 type=standard A=10193:app.familycare.dulae}}} m=OPEN f=NONE leash=Surface(name=Task=12)/@0xf35f194 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{4081516 Task{caf1e4e #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x74bbf42 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+I/AiAiEcho( 1399): AppFetcherImpl onPackageChanged app.familycare.dulae.
+I/AiAiEcho( 1399): AppIndexer Package:[app.familycare.dulae] UserProfile:[0] Enabled:[true].
+I/AiAiEcho( 1399): AppFetcherImplV2 updateApps package:[app.familycare.dulae], userId:[0], reason:[package is updated.].
+D/nativeloader( 4357): Configuring clns-6 for other apk /data/app/~~1paKNrbwKBNguGEufcslZw==/app.familycare.dulae-YRofH8uL03Fx9rdLVWbw_g==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~1paKNrbwKBNguGEufcslZw==/app.familycare.dulae-YRofH8uL03Fx9rdLVWbw_g==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.familycare.dulae
+V/GraphicsEnvironment( 4357): ANGLE GameManagerService for app.familycare.dulae: false
+V/GraphicsEnvironment( 4357): app.familycare.dulae is not listed in per-application setting
+I/BlockstoreStorage( 1703): Clearing Blockstore Data for package app.familycare.dulae [CONTEXT service_id=258 ]
+I/ProximityAuth( 1095): [RecentAppsMediator] Package added: (user=UserHandle{0}) app.familycare.dulae
+I/cr_VariationsUtils( 4357): Failed reading seed file "/data/user/0/app.familycare.dulae/app_webview/variations_seed_new"
+I/cr_VariationsUtils( 4357): Failed reading seed file "/data/user/0/app.familycare.dulae/app_webview/variations_seed"
+I/AppLinksAsyncVerifierV2( 1703): Verification result: checking for a statement with source https://dulae.vercel.app, relation delegate_permission/common.handle_all_urls, and target app.familycare.dulae --> false. [CONTEXT service_id=244 ]
+I/AppLinksHostsVerifierV2( 1703): Verification app.familycare.dulae complete. Successful hosts: . Failed hosts: dulae.vercel.app. Error hosts: . [CONTEXT service_id=244 ]
+I/ActivityManager(  514): Start proc 4439:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {app.familycare.dulae/org.chromium.content.app.SandboxedProcessService0:0}
+D/ConnectivityService(  514): requestNetwork for uid/pid:10193/4357 activeRequest: null callbackRequest: 142 [NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: app.familycare.dulae UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+D/WifiNetworkFactory(  514): got request NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: app.familycare.dulae UnderlyingNetworks: Null] ]
+D/UntrustedWifiNetworkFactory(  514): got request NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: app.familycare.dulae UnderlyingNetworks: Null] ]
+D/OemPaidWifiNetworkFactory(  514): got request NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: app.familycare.dulae UnderlyingNetworks: Null] ]
+D/MultiInternetWifiNetworkFactory(  514): got request NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: app.familycare.dulae UnderlyingNetworks: Null] ]
+D/CoreBackPreview(  514): Window{968b5c9 u0 app.familycare.dulae/app.familycare.dulae.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a438071, mPriority=0, mIsAnimationCallback=false}
+W/ziparchive(  514): Unable to open '/data/app/~~1paKNrbwKBNguGEufcslZw==/app.familycare.dulae-YRofH8uL03Fx9rdLVWbw_g==/base.dm': No such file or directory
+I/ActivityTaskManager(  514): Displayed app.familycare.dulae/.MainActivity for user 0: +1s345ms
+D/CoreBackPreview(  514): Window{7e88874 u0 Splash Screen app.familycare.dulae}: Setting back callback null
+W/InputManager-JNI(  514): Input channel object '7e88874 Splash Screen app.familycare.dulae (client)' was disposed without first being removed with the input manager!
+I/ImeTracker(  514): app.familycare.dulae:a1cb47f2: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+I/ImeTracker(  514): app.familycare.dulae:a1cb47f2: onCancelled at PHASE_SERVER_SHOULD_HIDE
+I/GoogleInputMethodService( 1344): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.familycare.dulae fieldId=0 fieldName=null extras=null}, false)
+D/ProfileInstaller( 4357): Installing profile for app.familycare.dulae
+D/CarrierSvcBindHelper(  857): onPackageModified: app.familycare.dulae
+D/AppWidgetServiceImpl(  514): Provider info from ComponentInfo{app.familycare.dulae/app.familycare.dulae.ElderWidget} won't be persisted.
+D/AppWidgetServiceImpl(  514): Provider info from ComponentInfo{app.familycare.dulae/app.familycare.dulae.FamilyWidget} won't be persisted.
+D/ImsResolver(  857): maybeAddedImsService, packageName: app.familycare.dulae
+I/AiAiEcho( 1399): AppFetcherImpl onPackageChanged app.familycare.dulae.
+I/AiAiEcho( 1399): AppIndexer Package:[app.familycare.dulae] UserProfile:[0] Enabled:[true].
+I/AiAiEcho( 1399): AppFetcherImplV2 updateApps package:[app.familycare.dulae], userId:[0], reason:[package is updated.].
+V/NFC     ( 1095): this device does not have NFC support
+  TopAppTimer{<0>app.familycare.dulae} started at 67902 (15687ms ago)
+    app.familycare.dulae.MainActivity
+  
+  Cached execution stats:
+    <0>com.google.android.youtube
+      ACTIVE: expirationTime=86430713, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+--
+  10193: {app.familycare.dulae}
+
+Current stats at 2027-01-02-09-54-12 (-1m11s14ms) over +1m11s14ms:
+  Max concurrency: 11 total, 1 foreground
+  
+--
+  u0a193 / app.familycare.dulae:
+    1x pending 1% 1x active-top
+    1x successful_finish
+
+  Job history:
+--
+          -15s048ms   START: #u0a193/0 app.familycare.dulae/androidx.work.impl.background.systemjob.SystemJobService

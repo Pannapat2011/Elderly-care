@@ -1,0 +1,133 @@
+alarm at 09:49
+    RTC_WAKEUP #10: Alarm{7a4ff47 type 0 origWhen 1798883340000 whenElapsed 107478 app.familycare.dulae}
+      tag=*walarm*:slot
+      type=RTC_WAKEUP origWhen=2027-01-02 09:49:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+      policyWhenElapsed: requester=+38s903ms app_standby=-1s92ms device_idle=-- battery_saver=-- tare=-1s92ms
+--
+        showIntent=PendingIntent{ef28374: PendingIntentRecord{107809d app.familycare.dulae startActivity}}
+      operation=PendingIntent{fcfc912: PendingIntentRecord{a848e3 app.familycare.dulae broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED #11: Alarm{6e62e0 type 3 origWhen 110572 whenElapsed 110572 com.google.android.gms}
+      tag=*alarm*:com.google.android.gms.common.operation.LOG_CORE_ANALYTICS
+--
+    RTC_WAKEUP #14: Alarm{b80d2d1 type 0 origWhen 1798883400000 whenElapsed 167478 app.familycare.dulae}
+      tag=*walarm*:spare
+      type=RTC_WAKEUP origWhen=2027-01-02 09:50:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x5
+      policyWhenElapsed: requester=+1m38s903ms app_standby=-1s91ms device_idle=-- battery_saver=-1s91ms tare=-1s91ms
+--
+      operation=PendingIntent{4bba136: PendingIntentRecord{4c64837 app.familycare.dulae broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED #15: Alarm{3f7b1a4 type 3 origWhen 223002 whenElapsed 223002 com.google.android.gms}
+      tag=*alarm*:com.google.android.chimera.container.NEW_MODULE_TIMEOUT
+--
+    RTC_WAKEUP #36: Alarm{895b015 type 0 origWhen 1798934100000 whenElapsed 50867478 app.familycare.dulae}
+      tag=*walarm*:slot
+      type=RTC_WAKEUP origWhen=2027-01-02 23:55:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+      policyWhenElapsed: requester=+14h6m38s903ms app_standby=-1s85ms device_idle=-- battery_saver=-- tare=-1s85ms
+--
+        showIntent=PendingIntent{8a08f2a: PendingIntentRecord{107809d app.familycare.dulae startActivity}}
+      operation=PendingIntent{c77f11b: PendingIntentRecord{6a12b8 app.familycare.dulae broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    RTC_WAKEUP #37: Alarm{12e3891 type 0 origWhen 1798934160000 whenElapsed 50927478 app.familycare.dulae}
+      tag=*walarm*:spare
+      type=RTC_WAKEUP origWhen=2027-01-02 23:56:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x5
+      policyWhenElapsed: requester=+14h7m38s903ms app_standby=-1s84ms device_idle=-- battery_saver=-1s84ms tare=-1s84ms
+--
+      operation=PendingIntent{71073f6: PendingIntentRecord{b9a83f7 app.familycare.dulae broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    RTC #38: Alarm{d09a264 type 1 origWhen 1798934400000 whenElapsed 51167477 android}
+      tag=*alarm*:android.intent.action.DATE_CHANGED
+--
+    RTC_WAKEUP #41: Alarm{c24d9fc type 0 origWhen 1798934420000 whenElapsed 51187478 app.familycare.dulae}
+      tag=*walarm*:midnight
+      type=RTC_WAKEUP origWhen=2027-01-03 00:00:20.000 window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x20
+      policyWhenElapsed: requester=+14h11m58s903ms app_standby=-1s69ms device_idle=-- battery_saver=-1s69ms tare=-1s69ms
+--
+      operation=PendingIntent{b03c885: PendingIntentRecord{39316da app.familycare.dulae broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1, android:broadcast.flags=8}]
+    ELAPSED #42: Alarm{d33570b type 3 origWhen 64834370 whenElapsed 64834370 android}
+      tag=*alarm*:com.android.server.timedetector.NetworkTimeUpdateService.action.POLL
+--
+  Next wake from idle: Alarm{7a4ff47 type 0 origWhen 1798883340000 whenElapsed 107478 app.familycare.dulae}
+    tag=*walarm*:slot
+    type=RTC_WAKEUP origWhen=2027-01-02 09:49:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+    policyWhenElapsed: requester=+38s903ms app_standby=-1s92ms device_idle=-- battery_saver=-- tare=-1s92ms
+--
+      showIntent=PendingIntent{ef28374: PendingIntentRecord{107809d app.familycare.dulae startActivity}}
+    operation=PendingIntent{fcfc912: PendingIntentRecord{a848e3 app.familycare.dulae broadcastIntent}}
+    idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+  
+  Past-due non-wakeup alarms: (none)
+  mWakefulness=Awake
+Current Notification Manager state:
+  Notification List:
+    NotificationRecord(0x0375cb84: pkg=app.familycare.dulae user=UserHandle{0} id=100 tag=null importance=4 key=0|app.familycare.dulae|100|null|10192: Notification(channel=pill_alarm_1 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x96 color=0xff0e6657 category=alarm actions=2 vis=PUBLIC))
+      uid=10192 userId=0
+      opPkg=app.familycare.dulae
+      icon=Icon(typ=RESOURCE pkg=app.familycare.dulae id=0x7f07007c)
+      flags=0x96
+      originalFlags=0x96
+      pri=2
+      key=0|app.familycare.dulae|100|null|10192
+      seen=false
+      groupKey=0|app.familycare.dulae|100|null|10192
+      notification=
+            fullscreenIntent=PendingIntent{9420f6d: PendingIntentRecord{be02c34 app.familycare.dulae startActivity (allowlist: fcbb1ba:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+            contentIntent=PendingIntent{d21f7a2: PendingIntentRecord{e4d7fd2 app.familycare.dulae startActivity (allowlist: fcbb1ba:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+            deleteIntent=null
+            number=0
+            groupAlertBehavior=0
+            when=1798883340027
+            tickerText=null
+            vis=1
+            contentView=null
+            bigContentView=null
+            headsUpContentView=null
+            color=0xff0e6657
+            timeout=1970-01-01 00:05:00
+            actions={
+                [0] "ดูยา" -> PendingIntent{a35fc33: PendingIntentRecord{e4d7fd2 app.familycare.dulae startActivity (allowlist: fcbb1ba:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+                [1] "อีก 10 นาที" -> PendingIntent{e461bf0: PendingIntentRecord{22da5d app.familycare.dulae broadcastIntent (allowlist: fcbb1ba:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+              }
+            extras={
+  ACTIVITY app.familycare.dulae/.DbgActivity 914d0dc pid=4944 userId=0 uid=10192 displayId=0(type=INTERNAL)
+  ACTIVITY com.google.android.apps.nexuslauncher/.NexusLauncherActivity 66c65f0 pid=1084 userId=0 uid=10169 displayId=0(type=INTERNAL)
+  ACTIVITY app.familycare.dulae/.AlarmActivity 5f0daec pid=4944 userId=0 uid=10192 displayId=0(type=INTERNAL)
+main: notif=1 fire m by=main round=0 left=2 front=false
+spare: notif=1 fire m by=spare round=0 left=2 front=false
+tap [text="(Add automatically|Add to home screen|Add to Home screen|Add|เพิ่ม[^"]*)"] -> 831 2253
+tap [text="(Add automatically|Add to home screen|Add to Home screen|Add|เพิ่ม[^"]*)"] -> 831 2253
+tap [resource-id="app.familycare.dulae:id/sos"] -> 865 516
+    host=HostId{user:0, app:10169, hostId:1024, pkg:com.google.android.apps.nexuslauncher}
+    provider=ProviderId{user:0, app:10192, cmp:ComponentInfo{app.familycare.dulae/app.familycare.dulae.ElderWidget}}
+    host=HostId{user:0, app:10169, hostId:1024, pkg:com.google.android.apps.nexuslauncher}
+    provider=ProviderId{user:0, app:10192, cmp:ComponentInfo{app.familycare.dulae/app.familycare.dulae.FamilyWidget}}
+  [0] hostId=HostId{user:0, app:10169, hostId:1024, pkg:com.google.android.apps.nexuslauncher}
+  ACTIVITY app.familycare.dulae/.MainActivity eb423bb pid=4944 userId=0 uid=10192 displayId=0(type=INTERNAL)
+== after reboot
+walarm*:slot
+origWhen=2027-01-02 23:30:00
+walarm*:spare
+origWhen=2027-01-02 23:31:00
+walarm*:slot
+origWhen=2027-01-02 23:55:00
+walarm*:spare
+origWhen=2027-01-02 23:56:00
+walarm*:midnight
+origWhen=2027-01-03 00:00:20
+walarm*:slot
+origWhen=2027-01-02 23:30:00
+release signed ok
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 859 ms
+== release
+Status: ok
+TotalTime: 1345
+4357
+I/FirebaseApp( 1546): Device unlocked: initializing all Firebase APIs for app ONESIGNAL_SDK_FCM_APP_NAME
+I/WM-WorkerWrapper( 1546): Worker result SUCCESS for Work [ id=e9b0bf88-8eef-47ab-abd9-95add592ee73, tags={ com.onesignal.notifications.internal.restoration.impl.NotificationRestoreWorkManager$Notific
+I/FirebaseApp( 4357): Device unlocked: initializing all Firebase APIs for app ONESIGNAL_SDK_FCM_APP_NAME
+I/WM-WorkerWrapper( 4357): Worker result SUCCESS for Work [ id=08b44502-47cc-471d-a6a7-f5e265eb3a1c, tags={ com.onesignal.notifications.internal.restoration.impl.NotificationRestoreWorkManager$Notific

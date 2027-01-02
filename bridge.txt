@@ -1,0 +1,21 @@
+== bridge
+bridge => true
+sw => true
+info => {"v":11,"push":"e0282864-3d6d-4aaf-810c-1318f8691564","on":true,"fsi":true,"exact":true,"widget":true}
+size => "412x842 2.625"
+speech => "spoken"
+mode => {}
+pills => {}
+unknown => {"error":"unknown"}
+back => false
+iframe cannot see it => "object"
+origWhen=2027-01-02 17:30:00.000
+origWhen=2027-01-02 17:31:00.000
+origWhen=2027-01-03 00:00:20.000
+origWhen=2027-01-02 17:30:00.000
+find => [["โรงพยาบาลชลบุรี",13.3514518,100.9818996]]
+query => "screenType=BOOKING&dropOffLatitude=13.354100&dropOffLongitude=100.982600&pickUpLatitude=13.360000&pickUpLongitude=100.980000"
+bad input => {"ok":true}
+open => {"ok":true}
+grab://open?screenType=BOOKING
+grab://open?screenType=BOOKING&pickUpLatitude=13.360000&pickUpLongitude=100.980000&dropOffLatitude=13.354100&dropOffLongitude=100.982600

@@ -1,0 +1,7 @@
+Starting: Intent { cmp=app.familycare.dulae/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.familycare.dulae/.MainActivity
+TotalTime: 5274
+WaitTime: 5277
+Complete
