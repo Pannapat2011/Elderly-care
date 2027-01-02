@@ -31,7 +31,7 @@ object Widgets {
   /* บอกเฉพาะสิ่งที่รู้จริง เหมือนหน้า "วันนี้" ในแอป */
   fun state(d: JSONObject, nowMs: Long): Pair<Int, String> {
     val nm = d.optString("name").ifBlank { "ผู้สูงอายุ" }; val seen = d.optLong("seen"); val warn = d.optInt("warn")
-    return when { !d.isNull("sos") && d.optJSONObject("sos") != null -> R.drawable.i_phone to nm + "ขอความช่วยเหลือ"; warn > 0 -> R.drawable.i_pill to "$nm มี $warn เรื่องต้องดู"; seen > 0 && nowMs - seen > 30 * 60000L -> R.drawable.i_phone to "หน้าจอของ${nm}ขาดการติดต่อ"; d.optString("in").isNotBlank() -> R.drawable.i_ok to "$nm สบายดี"; else -> R.drawable.i_sun to "วันนี้ยังไม่มีข่าวจาก$nm" }
+    return when { !d.isNull("sos") && d.optJSONObject("sos") != null -> R.drawable.i_phone to nm + "ขอความช่วยเหลือ"; warn > 0 -> R.drawable.i_pill to "$nm มี $warn เรื่องต้องดู"; seen > 0 && nowMs - seen > 30 * 60000L -> R.drawable.i_phone to "หน้าจอของ${nm}ขาดการติดต่อ"; d.optString("in").isNotBlank() -> R.drawable.i_ok to "$nm สบาย\u2060ดี"; else -> R.drawable.i_sun to "วันนี้ยังไม่มีข่าวจาก$nm" }
   }
   fun familyView(c: Context): RemoteViews = RemoteViews(c.packageName, R.layout.w_family).apply {
     val p = c.fc(); val d = try { JSONObject(p.getString("board", "") ?: "") } catch (e: Exception) { null }; val at = p.getLong("boardAt", 0); val inn = p.getString("mode", "") == "family"; val err = p.getString("boardErr", "") ?: ""

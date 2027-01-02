@@ -6,7 +6,7 @@
       <ImageView android:id="@+id/icon" android:layout_width="64dp" android:layout_height="64dp" android:src="@drawable/i_ok" android:importantForAccessibility="no" />
       <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:orientation="vertical">
         <TextView android:id="@+id/head" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="20sp" android:textStyle="bold" android:textColor="@color/ink" android:maxLines="2" android:ellipsize="end" android:text="เปิดแอปเพื่อเริ่มใช้" />
-        <TextView android:id="@+id/sub" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/ink2" android:maxLines="1" android:ellipsize="end" />
+        <TextView android:id="@+id/sub" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/ink2" android:maxLines="2" android:ellipsize="end" />
       </LinearLayout>
       <ImageView android:id="@+id/sync" android:layout_width="44dp" android:layout_height="44dp" android:padding="10dp" android:src="@drawable/ic_sync" android:contentDescription="อัปเดตตอนนี้" />
     </LinearLayout>

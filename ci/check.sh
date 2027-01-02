@@ -20,6 +20,9 @@ adb shell settings put system font_scale 1.3; sleep 4; pg; s 9-home-bigfont; adb
 tap 'resource-id="app.familycare.dulae:id/sos"'; sleep 9; s 10-sos-tap; adb shell dumpsys appwidget | grep -E 'provider=.*familycare|host.*launcher' | head >> $O/alarm.txt; adb shell dumpsys activity top | grep "ACTIVITY $P" >> $O/alarm.txt
 # รีสตาร์ทเครื่องแล้วนาฬิกาปลุกต้องยังอยู่
 adb reboot; sleep 8; adb wait-for-device; for i in $(seq 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done; sleep 35; echo "== after reboot" >> $O/alarm.txt; adb shell dumpsys alarm | grep -A2 "$P" | grep -E "slot|midnight|origWhen" | head -12 >> $O/alarm.txt; adb shell input keyevent WAKEUP; adb shell wm dismiss-keyguard; sleep 3; pg; s 11-after-reboot
+# ตัวจริงที่จะส่ง (ย่อโค้ดแล้ว) เซ็นชั่วคราวเพื่อทดสอบเปิด
+U=$(ls app/build/outputs/apk/release/*unsigned.apk | head -1); BT=$(ls -d $ANDROID_HOME/build-tools/* | tail -1); $BT/zipalign -p -f 4 $U /tmp/r.apk; $BT/apksigner sign --ks ~/.android/debug.keystore --ks-pass pass:android /tmp/r.apk
+adb uninstall $P; adb install /tmp/r.apk >> $O/alarm.txt 2>&1; adb shell pm grant $P android.permission.POST_NOTIFICATIONS; echo "== release" >> $O/alarm.txt; adb shell am start -W -n $P/.MainActivity | grep -E "Status|Total" >> $O/alarm.txt; sleep 14; s 12-release; adb shell pidof $P >> $O/alarm.txt; adb logcat -d -v brief | grep -iE "onesignal" | tail -15 | cut -c1-200 >> $O/alarm.txt
 adb logcat -d -v brief | grep -iE "AndroidRuntime|FATAL|familycare|fc " | tail -80 > $O/log.txt
 adb shell dumpsys jobscheduler | grep -A4 "$P" | head -20 >> $O/log.txt
 exit 0
