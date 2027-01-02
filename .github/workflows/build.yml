@@ -1,0 +1,13 @@
+name: android
+on: { push: { branches: [android] } }
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir out; { echo "sdk $ANDROID_HOME"; ls $ANDROID_HOME/platforms $ANDROID_HOME/build-tools; java -version; gradle --version; ls -la /dev/kvm; } > out/env.txt 2>&1 || true
+      - if: always()
+        run: |
+          cd out; git init -q; git config user.name ci; git config user.email ci@users.noreply.github.com; git checkout -qb apk; git add -A; git commit -qm "build ${{ github.sha }}"; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" apk
