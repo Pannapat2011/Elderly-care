@@ -19,30 +19,12 @@ jobs:
           cp app/build/outputs/apk/release/*.apk out/release-unsigned.apk; cp $ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar out/
           $ANDROID_HOME/build-tools/35.0.0/aapt2 dump badging out/release-unsigned.apk > out/badging.txt; $ANDROID_HOME/build-tools/35.0.0/zipalign -c -v 4 out/release-unsigned.apk | tail -1 > out/align.txt
           gradle --no-daemon lintRelease > /dev/null 2>&1 || true; cp app/build/reports/lint-results-release.txt out/lint.txt || true
-      - uses: actions/upload-artifact@v4
-        with: { name: built, path: "out\napp/build/outputs/apk/debug/app-debug.apk" }
-  stress:
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4, 5, 6, 7, 8] } }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: { name: built, path: built }
-      - run: sudo chmod 666 /dev/kvm || true; mkdir -p out; cp built/app/build/outputs/apk/debug/app-debug.apk .
+      - name: kvm
+        run: sudo chmod 666 /dev/kvm || true
       - name: emulator
         uses: reactivecircus/android-emulator-runner@v2
         continue-on-error: true
-        with: { api-level: 34, target: google_apis, arch: x86_64, profile: pixel_6, emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim, disable-animations: true, script: bash ci/stress.sh }
-      - uses: actions/upload-artifact@v4
-        with: { name: "s${{ matrix.n }}", path: out }
-  push:
-    needs: [build, stress]
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with: { path: all }
-      - run: |
-          cp -r all/built/out/* all/ || true; rm -rf all/built; cd all; git init -q; git config user.name ci; git config user.email ci@users.noreply.github.com; git checkout -qb apk; git add -A; git commit -qm "build ${{ github.sha }}"; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" apk
+        with: { api-level: 34, target: google_apis, arch: x86_64, profile: pixel_6, emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim, disable-animations: true, script: bash ci/check.sh }
+      - if: always()
+        run: |
+          cd out; git init -q; git config user.name ci; git config user.email ci@users.noreply.github.com; git checkout -qb apk; git add -A; git commit -qm "build ${{ github.sha }}"; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" apk

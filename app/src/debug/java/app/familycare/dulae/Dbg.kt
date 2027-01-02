@@ -21,6 +21,7 @@ class DbgReceiver : BroadcastReceiver() {
   override fun onReceive(c: Context, i: Intent) { when (i.getStringExtra("do")) {
     "slots" -> { c.fc().edit().putString("mode", "elder").commit(); val t = i.getStringExtra("t") ?: "08:00"; Alarms.save(c, JSONObject("""{"day":"${Alarms.day()}","slots":[{"k":"m","label":"เช้า","time":"$t","names":["เมตฟอร์มิน 500 มก.","แอมโลดิปีน 5 มก."],"left":["เมตฟอร์มิน 500 มก.","แอมโลดิปีน 5 มก."]},{"k":"b","label":"ก่อนนอน","time":"23:55","names":["ซิมวาสแตติน"],"left":["ซิมวาสแตติน"]}]}""")) }
     "taken" -> Alarms.save(c, JSONObject("""{"day":"${Alarms.day()}","slots":[{"k":"m","label":"เช้า","time":"08:00","names":["เมตฟอร์มิน"],"left":[]}]}"""))
+    "nomain" -> c.getSystemService(android.app.AlarmManager::class.java).cancel(android.app.PendingIntent.getBroadcast(c, 100, Intent(c, AlarmReceiver::class.java).setAction("slot"), android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE))
     "mode" -> c.fc().edit().putString("mode", i.getStringExtra("t") ?: "").commit().also { Widgets.all(c) }
   } }
 }
