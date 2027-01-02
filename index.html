@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B4A40">
+<meta name="theme-color" content="#CFB283">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FamilyCare">
@@ -598,6 +598,169 @@ body[data-app=near] #app-near{display:block}.near{max-width:520px;margin:0 auto;
 .note .btn i{color:inherit}#confirm .grid-2:has(>[hidden]){grid-template-columns:1fr}body[data-app=elder] #y .xs{font-size:1rem}
 .y-nb{white-space:nowrap}#y-b .list>.btn{margin-bottom:10px}
 @media(min-width:720px){.y-pain{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:center}.y-pain .y-body{max-height:58vh;margin:0 auto}.y-pain .y-lv{grid-template-columns:1fr}.y-pain .y-lv button{min-height:52px}}
+/* =========================================================  v4.1 โต๊ะริมหน้าต่าง
+   ฉาก กรอบรูป และของบนปุ่ม เป็นภาพเรนเดอร์ 3 มิติ แสงมาจากซ้ายบนทั้งหมด เงาใน CSS จึงตกลงล่างขวาทิศเดียวกัน */
+body{--hi:#2B1C0C;--hi-2:#4A3216;--t-call:#CDE8DE;--t-call-x:#0A4338;--t-wat:#C9E2F4;--t-wat-x:#0D3A5F;--t-hea:#F8D4D1;--t-hea-x:#77191A;--t-mor:#F6DCA8;--t-mor-x:#553304;--lip:rgba(60,34,6,.13);--lift:0 2px 3px rgba(74,48,16,.1),5px 14px 22px -12px rgba(74,48,16,.38)}
+body:not([data-theme=dark]){--bg:#F5EEE2;--surface:#FFFDF9;--surface-2:#F5EFE4;--surface-3:#E9DFCE;--line:#E6DCCA;--line-2:#C6B598;--text:#22190E;--text-2:#4A3E2D;--muted:#665843;--shadow-1:0 1px 2px rgba(74,48,16,.07),3px 12px 24px -14px rgba(74,48,16,.3);--shadow-2:0 28px 64px -20px rgba(54,34,8,.5)}
+body[data-theme=dark]{--hi:#F6EBD6;--hi-2:#DFD0B2;--t-call:#14463B;--t-call-x:#D3F0E6;--t-wat:#163B59;--t-wat-x:#D5E9F8;--t-hea:#5A2422;--t-hea-x:#FFDCD8;--t-mor:#4D3813;--t-mor-x:#FBE6BC;--lip:rgba(0,0,0,.26);--lift:0 2px 3px rgba(0,0,0,.3),5px 14px 22px -12px rgba(0,0,0,.7)}
+
+/* ---------- ฉาก: รูปอยู่หลังภาพฉาก มองเห็นผ่านช่องกรอบ ใบไม้และถ้วยจึงบังกรอบจริง ---------- */
+.scene{position:relative;overflow:hidden;color:var(--hi);background:#CFB283;isolation:isolate;--x:25.5%;--y:34.5%;--w:59.7%;--h:44.2%;aspect-ratio:900/820}
+body[data-theme=dark] .scene{background:#33432B}
+.scene::after{content:'';position:absolute;inset:0;z-index:1;background:url(img/home-p-d.webp) center bottom/100% auto no-repeat;pointer-events:none}
+body[data-theme=dark] .scene::after{background-image:url(img/home-p-n.webp)}
+.pic{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);overflow:hidden;background:#E9D9B8;z-index:0}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;opacity:0;transition:opacity 1.4s ease}
+.pic img.on{opacity:1}
+.pic::after{content:'';position:absolute;inset:0;box-shadow:inset 5px 7px 12px rgba(40,22,4,.5),inset 0 0 3px rgba(40,22,4,.6)}
+body[data-theme=dark] .pic img{filter:brightness(.74) sepia(.16)}
+.scene>.sc-t{position:relative;z-index:2}
+@media(min-width:600px){
+  .scene{aspect-ratio:1400/720;--x:48.9%;--y:19.1%;--w:42.5%;--h:55.2%}
+  .scene::after{background-image:url(img/home-m-d.webp)}body[data-theme=dark] .scene::after{background-image:url(img/home-m-n.webp)}
+}
+@media(min-width:1024px){
+  .scene{aspect-ratio:4/1;--x:64.1%;--y:10.8%;--w:24%;--h:64.5%}
+  .scene::after{background-image:url(img/home-w-d.webp)}body[data-theme=dark] .scene::after{background-image:url(img/home-w-n.webp)}
+}
+
+/* ---------- จอผู้สูงอายุ ---------- */
+.e-hero.scene{border-radius:0;padding:0;box-shadow:none;order:0}
+.e-hero .sc-t{padding:calc(10px + var(--safe-t)) 16px 0}
+.e-top{padding:0;max-width:none;margin:0;gap:10px}.e-top .row{gap:8px;flex-shrink:0}
+.e-hero .e-hello{color:var(--hi-2);font-size:max(15px,min(1rem,20px))}.e-hero .e-name{font-size:max(20px,min(1.35rem,34px));line-height:1.3}
+.e-hero .avatar{width:46px;height:46px;font-size:20px}
+.e-hero .badge{background:rgba(255,253,247,.86);color:#1D3A2C}.e-hero .badge.b-bad{background:#FBE3E0;color:#8E1B12}.e-hero .badge.b-ok{color:#155C32}
+body[data-theme=dark] .e-hero .badge{background:rgba(10,24,16,.72);color:#DDEFE2}body[data-theme=dark] .e-hero .badge.b-bad{background:#4E1B17;color:#FFD0CA}
+.e-hero .btn-soft{background:rgba(255,253,247,.72);color:var(--hi)}body[data-theme=dark] .e-hero .btn-soft{background:rgba(10,24,16,.6)}
+.e-when{display:flex;align-items:baseline;gap:12px;margin-top:2px}
+.e-hero .e-clock{font-size:clamp(2.7rem,13vw,58px);font-weight:500;letter-spacing:-.02em;line-height:1.05}
+.e-hero .e-date{color:var(--hi);font-size:clamp(15px,4.4vw,19px);margin:0;line-height:1.3;font-weight:600}
+.e-wrap{padding:0 14px;gap:12px;display:block;max-width:1400px}
+.e-wrap>*+*{margin-top:12px}
+.now{position:relative;z-index:3;margin-top:-22px;background:var(--surface);border-radius:var(--r-xl);box-shadow:var(--lift);padding:12px 14px;display:grid;grid-template-columns:76px 1fr;gap:4px 12px;align-items:center}
+.now>img{width:84px;height:84px;margin:-4px 0 -4px -6px;object-fit:contain}
+.now h2{font-size:1.28rem;line-height:1.35}
+.now p,.now .e-next{color:var(--text-2);font-size:1.02rem;line-height:1.45;margin:0;padding:0;background:none;display:block;font-weight:500;border-radius:0}
+.now .e-next>i{display:none}
+.now.due{background:#FFE3BC}.now.due,.now.due p,.now.due .e-next{color:#3F2203}body[data-theme=dark] .now.due{background:#5B3C10}body[data-theme=dark] .now.due,body[data-theme=dark] .now.due p,body[data-theme=dark] .now.due .e-next{color:#FFEACB}
+.now-b{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}.now-b:not(:has(>:not([hidden]))){display:none}
+.now-b button{flex:1 1 180px;margin-top:6px}
+.e-checkin,.e-dose{min-height:62px;border-radius:var(--r-lg);font-size:1.25rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:12px;width:auto;color:#fff;background:linear-gradient(#17806C,#0E6657);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -5px 0 rgba(3,40,33,.34),3px 9px 14px -8px rgba(40,26,8,.55);padding:0 18px 4px;transition:transform .12s var(--ease),box-shadow .12s}
+.e-checkin i{color:#FFD98A}.e-dose{background:linear-gradient(#B85A12,#98440A);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -5px 0 rgba(70,26,0,.36),3px 9px 14px -8px rgba(40,26,8,.55)}
+.e-checkin:active,.e-dose:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(3,40,33,.34),1px 3px 6px -4px rgba(40,26,8,.5)}
+.now .e-day,.now .e-shout,.now .e-out{grid-column:1/-1;margin-top:6px}.now .e-day:empty{display:none}
+.now .e-day span{background:var(--surface-2);color:var(--text-2)}.now .e-day .hot{background:#F7B267;color:#3A1B02}
+
+.t4s{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.t4{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;text-align:left;min-height:134px;padding:12px 14px 17px;border-radius:24px;color:var(--c);background:linear-gradient(165deg,color-mix(in srgb,var(--b) 62%,#fff),var(--b) 62%);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -6px 0 var(--lip),var(--lift);transition:transform .12s var(--ease),box-shadow .12s;user-select:none}
+body[data-theme=dark] .t4{background:linear-gradient(165deg,color-mix(in srgb,var(--b) 88%,#fff),var(--b) 62%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -6px 0 var(--lip),var(--lift)}
+.t4:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -2px 0 var(--lip),0 1px 3px rgba(74,48,16,.25)}
+.t4>img{position:absolute;right:2px;top:-2px;width:88px;height:88px;object-fit:contain;transition:transform .25s var(--ease)}
+.t4:active>img{transform:scale(.94)}
+.t4 b{font-size:1.32rem;line-height:1.3;font-weight:700}.t4 small{font-size:.98rem;line-height:1.35;font-weight:500}
+.t4.call{--b:var(--t-call);--c:var(--t-call-x)}.t4.wat{--b:var(--t-wat);--c:var(--t-wat-x)}.t4.hea{--b:var(--t-hea);--c:var(--t-hea-x)}.t4.mor{--b:var(--t-mor);--c:var(--t-mor-x)}.t4.alb{--b:var(--t-mor);--c:var(--t-mor-x)}
+.t4 .cups{margin-top:5px}.t4 .cups span{height:12px;background:color-mix(in srgb,var(--c) 20%,transparent)}.t4 .cups span.f{background:#1F7FBF}body[data-theme=dark] .t4 .cups span.f{background:#7CC4F2}
+.t4 .cnt{position:absolute;left:12px;top:12px;min-width:34px;height:34px;border-radius:99px;background:var(--sos);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.05rem;padding:0 9px}
+.t4 .cnt[hidden]{display:none}
+.t4.alb{display:none}.t4.alb>img{width:96px;height:66px;object-fit:cover;right:12px;top:12px;border:6px solid #7A4A1F;border-radius:5px;box-shadow:2px 6px 9px -3px rgba(40,22,4,.55)}
+body.simple .t4.alb{display:flex}body.simple .t4.mor:not(.keep){display:none}body.simple .t4.mor.keep{grid-column:1/-1;min-height:104px}body.simple .slim{display:none}
+.slim{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.slim button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:8px 12px;border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--shadow-1);font-weight:600;font-size:1.06rem;line-height:1.3;transition:transform .15s var(--ease)}
+.slim button:active{transform:scale(.98)}.slim i{font-size:1.3rem;color:var(--warn)}.slim .gd i{color:var(--bad)}.slim .vc i{color:var(--brand)}
+.slim button[hidden]{display:none}
+.e-low{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);align-items:start}.e-low>div{display:grid;gap:14px}
+.e-sos-bar{padding:20px 14px calc(12px + var(--safe-b))}
+.e-sos,.lock .e-sos{background:linear-gradient(#DB3A2C,#BE2317);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -7px 0 rgba(88,8,2,.42),4px 14px 22px -10px rgba(110,16,8,.7);padding:15px 17px 21px;max-width:1372px;transition:transform .12s var(--ease),box-shadow .12s}
+.e-sos:active,.lock .e-sos:active{transform:translateY(4px);background:linear-gradient(#C93022,#B11E13);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),inset 0 -3px 0 rgba(88,8,2,.42),0 3px 8px -4px rgba(110,16,8,.7)}
+.lock-red .e-sos,.lock-red .e-sos:active{background:#fff;box-shadow:inset 0 -6px 0 rgba(88,8,2,.18),0 10px 20px -10px rgba(0,0,0,.5)}
+.e-faces{margin:0;padding:2px 2px 4px}.e-notice{max-width:1372px;margin:12px 14px 0}
+/* แผ่น "อื่น ๆ" */
+#e-more .e-tiles{grid-template-columns:repeat(3,1fr);gap:10px}#e-more .tile{grid-column:auto;background:var(--surface-2);box-shadow:none;min-height:108px}
+#e-more .tile.on{background:var(--brand)}#e-more-tile{display:block;min-height:0;font-size:inherit}#e-more-tile[hidden]{display:none}
+#e-more-tile h3{margin:20px 0 10px;font-size:1.2rem}
+@media(min-width:720px){#e-more .sheet-panel{max-width:820px}#e-more .e-tiles{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:600px){
+  .e-hero .sc-t{padding:calc(16px + var(--safe-t)) 24px 0}.e-hero .e-clock{font-size:clamp(70px,14vw,124px);font-weight:400}.e-hero .e-date{font-size:clamp(18px,2.7vw,25px)}
+  .e-when{display:block;max-width:46%;margin-top:clamp(6px,2.4vw,26px)}.e-top{align-items:flex-start}
+  .e-wrap{padding:0 20px}.now{grid-template-columns:104px 1fr auto;padding:14px 20px;gap:2px 18px;margin-top:-30px}.now>img{width:116px;height:116px;margin:-12px 0 -12px -8px;grid-row:1/3}
+  .now h2{font-size:1.6rem;align-self:end}.now .e-next,.now p{font-size:1.18rem;align-self:start;grid-column:2}.now-b{grid-column:3;grid-row:1/3;justify-content:flex-end}.now-b button{flex:0 1 auto;margin:0;min-height:76px;font-size:1.35rem;padding:0 26px 4px}
+  .t4{min-height:176px;padding:18px 20px 24px}.t4>img{width:132px;height:132px;right:8px;top:0}.t4 b{font-size:1.5rem}.t4 small{font-size:1.08rem}
+  .e-low{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.e-sos-bar,.e-notice{padding-inline:20px}.e-notice{margin-inline:20px}.slim button{font-size:1.15rem}
+}
+@media(min-width:1024px){
+  .e-hero .e-clock{font-size:clamp(84px,9.4vw,168px)}.e-when{display:flex;align-items:baseline;gap:22px;margin-top:clamp(2px,1vw,18px);max-width:none}.e-hero .e-date{font-size:clamp(22px,2vw,34px)}
+  .e-hero .e-when{flex-direction:column;gap:2px}
+  .e-wrap>*+*{margin-top:14px}.t4s{grid-template-columns:repeat(4,1fr);gap:14px}.t4{min-height:186px}body.simple .t4.mor.keep{grid-column:1/-1}
+}
+@media(min-width:1024px) and (max-height:860px){.t4{min-height:164px;padding:14px 18px 21px}.t4>img{width:112px;height:112px}}
+
+/* ---------- แอปลูกหลาน ---------- */
+#app-family{padding:calc(10px + var(--safe-t)) 14px calc(104px + var(--safe-b))}
+.f-head .f-name{font-size:1.3rem}.f-head .avatar{width:46px;height:46px;font-size:20px}.f-head{flex-wrap:nowrap}.f-head>.row{flex-shrink:0}
+.f-pane{display:none;flex-direction:column;gap:16px}
+body[data-ftab=now] [data-p=now],body[data-ftab=health] [data-p=health],body[data-ftab=help] [data-p=help],body[data-ftab=set] [data-p=set]{display:flex}
+.f-tabs{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--line);padding:6px 8px calc(6px + var(--safe-b));box-shadow:0 -10px 24px -18px rgba(54,34,8,.5)}
+.f-tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 6px;border-radius:14px;font-weight:600;font-size:.92rem;line-height:1.3;color:var(--muted);min-height:56px;transition:background .18s,color .18s}
+.f-tabs i{font-size:1.25rem}.f-tabs [aria-selected=true]{background:var(--brand-soft);color:var(--brand)}
+body[data-theme=light] .f-tabs [aria-selected=true]{color:#0A5347}
+.hi{border-radius:var(--r-xl);box-shadow:var(--lift)}
+.hi .sc-t{padding:14px 16px 0;display:flex;gap:10px;align-items:flex-start}
+.hi h2{font-size:clamp(1.25rem,6vw,1.6rem);line-height:1.35;display:flex;gap:10px;align-items:center}.hi p{color:var(--hi-2);font-weight:600;font-size:1rem;line-height:1.4}
+.hi .grow{min-width:0}.hi .st{width:62px;height:62px;object-fit:contain;flex-shrink:0;margin:-6px -4px 0 0}
+.hi+.qa2{margin-top:-2px}
+.qa2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qa2 button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;border-radius:18px;color:#fff;font-size:1.1rem;font-weight:700;background:linear-gradient(#17806C,#0E6657);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -5px 0 rgba(3,40,33,.34),3px 10px 16px -9px rgba(40,26,8,.55);padding-bottom:4px;transition:transform .12s var(--ease),box-shadow .12s}
+.qa2 button:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(3,40,33,.34),0 3px 6px -4px rgba(40,26,8,.5)}
+.tl .tools{grid-template-columns:repeat(3,1fr)}.tl h2{font-size:1.12rem;margin-bottom:8px}
+.tl .tools i{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;font-size:1.2rem;color:var(--c);background:linear-gradient(160deg,color-mix(in srgb,var(--b) 60%,#fff),var(--b) 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 0 var(--lip),2px 6px 9px -6px rgba(74,48,16,.45)}
+body[data-theme=dark] .tl .tools i{background:var(--b);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -3px 0 var(--lip)}
+.tl{--b:var(--t-call);--c:var(--t-call-x)}.tl.wat{--b:var(--t-wat);--c:var(--t-wat-x)}.tl.hea{--b:var(--t-hea);--c:var(--t-hea-x)}.tl.mor{--b:var(--t-mor);--c:var(--t-mor-x)}
+.tl .tools button{min-height:96px;padding-top:10px}
+.setq{display:grid;grid-template-columns:1fr;gap:12px;align-items:center}
+.qr{background:#fff;border-radius:18px;padding:16px;width:max-content;max-width:100%;margin:0 auto;box-shadow:var(--lift)}.qr img,.qr canvas{display:block;max-width:100%;height:auto}.qr.off{opacity:.14}
+.today{box-shadow:var(--shadow-1)}
+@media(min-width:600px){.hi .sc-t{padding:22px 24px;max-width:50%;flex-direction:column;gap:6px}.hi .st{order:-1;width:84px;height:84px;margin:-8px 0 0 -8px}.hi h2{font-size:clamp(1.5rem,3.6vw,2.1rem)}.tl .tools{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}}
+@media(min-width:1000px){
+  #app-family{padding:22px 24px 48px}.f-tabs{position:static;border:0;border-radius:18px;padding:6px;box-shadow:var(--shadow-1);max-width:640px;width:100%}.f-tabs button{flex-direction:row;justify-content:center;gap:10px;min-height:48px;font-size:1rem}
+  .f-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.f-2>*{min-width:0}
+}
+@media(min-width:1024px){.hi .sc-t{padding:clamp(16px,2vw,32px) 36px;max-width:42%;flex-direction:row;align-items:center;gap:18px}.hi .st{width:clamp(84px,9vw,120px);height:clamp(84px,9vw,120px)}}
+
+/* ---------- หน้าเข้าระบบ ---------- */
+.gate-side.glaze{background:#CFB283;color:#2B1C0C;position:relative;overflow:hidden;padding-bottom:0;isolation:isolate}body[data-theme=dark] .gate-side.glaze{background:#33432B;color:#F6EBD6}
+.gate-side p{color:#4A3216}body[data-theme=dark] .gate-side p{color:#DFD0B2}
+.gate-side .scene{background:none;margin:-34px -26px 0;width:auto;z-index:-1;aspect-ratio:1400/720;--x:48.9%;--y:19.1%;--w:42.5%;--h:55.2%}
+.gate-side .scene::after{background-image:url(img/home-m-d.webp);-webkit-mask-image:linear-gradient(transparent,#000 34%);mask-image:linear-gradient(transparent,#000 34%)}body[data-theme=dark] .gate-side .scene::after{background-image:url(img/home-m-n.webp)}
+.gate-side h1{font-size:1.6rem}.gate-side p{display:none}.gate-brand .logo-mark{background:none}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.95rem;margin:14px 0}.or::before,.or::after{content:'';flex:1;height:1px;background:var(--line-2)}
+.gq{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 16px 15px;border-radius:18px;background:linear-gradient(165deg,color-mix(in srgb,var(--t-mor) 60%,#fff),var(--t-mor) 65%);color:var(--t-mor-x);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -4px 0 var(--lip),var(--lift);font-weight:700;font-size:1.1rem;line-height:1.35;transition:transform .12s var(--ease)}
+body[data-theme=dark] .gq{background:var(--t-mor)}.gq:active{transform:translateY(3px)}.gq i{font-size:1.9rem}.gq small{display:block;font-weight:500;font-size:.95rem}.gq[hidden]{display:none}.gq[hidden]+#gate-qr+.or{display:none}
+@media(min-width:900px){.gate-side{justify-content:flex-start!important;gap:30px}.gate-side p{display:block}.gate-side h1{font-size:2.7rem}.gate-side .scene{margin:auto -56px 0;aspect-ratio:900/820;--x:25.5%;--y:34.5%;--w:59.7%;--h:44.2%;max-height:none}.gate-side .scene::after{background-image:url(img/home-p-d.webp)}body[data-theme=dark] .gate-side .scene::after{background-image:url(img/home-p-n.webp)}}
+@media(prefers-reduced-motion:reduce){.pic img,.t4,.t4>img,.e-sos{transition:none}}
+body[data-role=view] .tools .nov{display:none}
+.gate-wrap{position:relative;z-index:1}
+.now .e-next,.now p{grid-column:2}.now>img{grid-row:1/3}.now h2:has(+.e-next[hidden]){grid-row:1/3;align-self:center}
+.now-b button{flex:1 1 140px;padding-inline:10px;font-size:1.12rem;gap:9px}
+.qa2.qa button{grid-column:auto;background:linear-gradient(#17806C,#0E6657);min-height:62px}.qa2.qa i{color:#fff}.qa2.qa{grid-template-columns:1fr 1fr}
+.f-id .row-wrap{flex-wrap:nowrap;gap:4px}.f-id #f-batt{white-space:nowrap}
+#e-conn.b-ok span:last-child{position:absolute;clip-path:inset(50%)}#e-conn.b-ok{padding:10px}
+@media(max-width:600px){#f-nopush{padding:12px 14px;gap:10px 12px;flex-wrap:nowrap}#f-nopush .grow{flex:1 1 auto}#f-nopush .grow>div:not(.t){display:none}#f-nopush .t{font-size:1rem}#f-nopush .alert-ic{font-size:1.4rem;width:28px}#f-nopush>.btn{width:auto;flex-shrink:0}}
+@media(min-width:600px) and (max-width:1023px){.e-hero .e-clock{font-size:clamp(60px,10.4vw,104px)}.now-b{grid-column:1/-1;grid-row:auto}.now-b button{flex:1 1 200px;min-height:66px;margin-top:4px}}
+@media(min-width:1024px){.t4{min-height:190px}.now-b button{font-size:1.35rem}}
+@media(min-width:1024px) and (max-height:860px){.t4{min-height:176px;padding:14px 18px 20px}.t4>img{width:104px;height:104px;top:2px}}
+@media(min-width:900px){.gate-side .scene{position:absolute;left:0;right:0;bottom:0;margin:0}}
+body:not([data-theme=dark]){--ok:#1A6E3C}
+.t4>img,.t4.alb>img{position:static;align-self:flex-end;margin:-4px -6px auto 0;flex-shrink:0}.t4>img{width:84px;height:84px;margin-bottom:-6px}.t4{justify-content:space-between;min-height:0;gap:0}.t4.alb>img{margin:8px 2px auto 0;width:96px;height:66px}
+.slim{grid-template-columns:repeat(auto-fit,minmax(min(100%,9.6rem),1fr))}
+.e-low{grid-template-columns:repeat(auto-fit,minmax(min(100%,20.5rem),1fr))}.e-low>div{grid-template-columns:minmax(0,1fr)}
+.e-sos{font-size:min(1.55rem,7vw);white-space:nowrap}
+#y .big-steps+.note{margin-top:14px}.near .center>img{display:block;margin:0 auto}
+@media(min-width:600px){.t4>img{width:116px;height:116px;margin-bottom:-14px}.t4.alb>img{width:128px;height:86px;margin-bottom:14px}}
+@media(min-width:1024px) and (max-height:860px){.t4{min-height:0}.t4>img{width:108px;height:108px;margin-bottom:-18px}.t4.alb>img{width:112px;height:76px}}
+.now-b button{flex:1 1 auto;white-space:nowrap}.t4 b{margin-top:auto}
+@media(min-width:600px) and (max-width:1023px){.t4{min-height:0;padding:14px 18px 21px}.t4>img{width:104px;height:104px;margin-bottom:calc(1.5rem - 44px)}}
+@media(min-width:1024px){.now-b button{padding-inline:22px}}
 </style>
 <style id="dynamic-css"></style>
 </head>
@@ -610,6 +773,22 @@ body[data-app=near] #app-near{display:block}.near{max-width:520px;margin:0 auto;
   <button class="btn btn-ghost btn-block mt" id="y-x" data-close>ปิด</button>
 </div></div>
 <section id="app-near" class="app"><div class="near glaze-none"><h1><span id="near-t">FamilyCare เพื่อนบ้าน</span></h1><div id="near-b"></div></div></section>
+<div class="sheet" id="e-more"><div class="sheet-panel"><div class="grab"></div>
+  <div class="sheet-title"><i class="fa-solid fa-grip txt-brand"></i> อื่น ๆ</div>
+  <div class="e-tiles">
+    <button class="tile" onclick="Elder.openClips()"><i class="fa-solid fa-microphone-lines"></i>ข้อความเสียง<span class="cnt" id="e-clip-n" hidden></span></button>
+    <button class="tile" onclick="Move.open()"><i class="fa-solid fa-person-walking"></i>บริหารร่างกาย</button>
+    <button class="tile" onclick="Elder.openCal()"><i class="fa-regular fa-calendar"></i>วันสำคัญ</button>
+    <button class="tile" onclick="UI.open('e-mood')"><span class="mood-now" id="e-mood-ic"><i class="fa-regular fa-face-smile"></i></span><span id="e-mood-t">อารมณ์วันนี้</span></button>
+    <button class="tile s4" onclick="Elder.openGallery()"><i class="fa-regular fa-images"></i>อัลบั้มรูป</button>
+    <button class="tile" id="e-radio-tile" onclick="Elder.toggleRadio()"><i class="fa-solid fa-radio"></i><span id="e-radio-t">ฟังวิทยุ</span></button>
+    <button class="tile" onclick="Game.open()"><i class="fa-solid fa-puzzle-piece"></i>ฝึกสมอง</button>
+    <button class="tile" onclick="Elder.openMedical()"><i class="fa-regular fa-id-card"></i>ประวัติของฉัน</button>
+    <button class="tile" onclick="Elder.testSystem()"><i class="fa-solid fa-volume-high"></i>ทดสอบระบบ</button>
+  </div>
+  <div id="e-more-tile" hidden><h3>ลูกหลานเปิดไว้ให้</h3><div class="e-tiles" id="e-more-x"></div></div>
+  <button class="btn btn-soft btn-block btn-lg mt" data-close>ปิด</button>
+</div></div>
 <div id="toasts" aria-live="polite"></div>
 <audio id="radio" preload="none"></audio>
 
@@ -659,6 +838,7 @@ body[data-app=near] #app-near{display:block}.near{max-width:520px;margin:0 auto;
   <div class="gate-side glaze">
     <div class="gate-brand"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 9 11 26.5V51a5 5 0 0 0 5 5h32a5 5 0 0 0 5-5V26.5z" fill="#BFE6D9" stroke="#BFE6D9" stroke-width="5" stroke-linejoin="round"/><path d="M32 48S19 40.6 19 32.1A6.9 6.9 0 0 1 32 29a6.9 6.9 0 0 1 13 3.1C45 40.6 32 48 32 48z" fill="#0B4A40"/></svg></span>FamilyCare</div>
     <div><h1>อยู่ไกลกัน<br>ก็ดูแลกันได้ทุกวัน</h1><p>เตือนกินยา ส่ง SOS ถึงมือถือลูกหลาน<br>และวิดีโอคอลหากันได้ในจอเดียว</p></div>
+    <div class="scene" aria-hidden="true"><div class="pic"><img class="on" src="img/art.webp" alt=""></div></div>
   </div>
   <div class="gate-wrap">
     <div class="gate-card">
@@ -669,6 +849,9 @@ body[data-app=near] #app-near{display:block}.near{max-width:520px;margin:0 auto;
         <button type="button" data-mode="family" onclick="Gate.pick('family')">ครอบครัว</button>
         <button type="button" data-mode="admin" onclick="Gate.pick('admin')">แอดมิน</button>
       </div>
+      <button class="gq" type="button" id="g-qr-btn" onclick="Gate.scan()"><i class="fa-solid fa-qrcode"></i><span id="g-qr-t">สแกน QR Code</span></button>
+      <div id="gate-qr" hidden></div>
+      <div class="or">หรือใส่รหัสเอง</div>
       <form id="gate-form" onsubmit="event.preventDefault();Gate.login()">
         <div id="gate-user">
           <label class="field"><span>รหัสเครื่อง</span><input class="input" id="g-id" placeholder="ELDER_XXXXXX" autocomplete="username" autocapitalize="characters" spellcheck="false"></label>
@@ -680,8 +863,6 @@ body[data-app=near] #app-near{display:block}.near{max-width:520px;margin:0 auto;
           <label class="field"><span>รหัสผ่านผู้ดูแลระบบ</span><input class="input" id="g-apass" type="password" autocomplete="current-password"></label>
         </div>
         <button class="btn btn-primary btn-block btn-lg mt" id="g-submit" type="submit">เข้าสู่ระบบ</button>
-        <button class="btn btn-soft btn-block mt" type="button" id="g-qr-btn" onclick="Gate.scan()"><i class="fa-solid fa-qrcode"></i> สแกน QR Code</button>
-        <div id="gate-qr" hidden></div>
       </form>
       <div class="gate-foot">ข้อมูลระหว่างเครื่องเข้ารหัสทุกข้อความ</div>
     </div>
@@ -702,64 +883,63 @@ body[data-app=near] #app-near{display:block}.near{max-width:520px;margin:0 auto;
      =================================================================== -->
 <section id="app-elder" class="app">
   <div id="e-banner" class="e-banner" role="status" hidden></div>
-  <header class="e-top">
-    <div class="e-user">
-      <div class="avatar" id="e-avatar"><i class="fa-solid fa-user"></i></div>
-      <div class="grow"><div class="e-hello" id="e-greet">สวัสดีค่ะ</div><div class="e-name ellipsis" id="e-name"><span class="skel" style="width:140px"></span></div></div>
+  <section class="e-hero scene" aria-label="เวลาและรูปครอบครัว">
+    <button class="pic" id="e-fam" onclick="Elder.openGallery()" aria-label="ดูอัลบั้มรูป"></button>
+    <div class="sc-t">
+      <header class="e-top">
+        <div class="e-user">
+          <div class="avatar" id="e-avatar"><i class="fa-solid fa-user"></i></div>
+          <div class="grow"><div class="e-hello" id="e-greet">สวัสดีค่ะ</div><div class="e-name ellipsis" id="e-name"><span class="skel" style="width:140px"></span></div></div>
+        </div>
+        <div class="row">
+          <span class="badge" id="e-conn"><span class="dot"></span><span>กำลังเชื่อมต่อ</span></span>
+          <button class="btn btn-soft btn-icon" onclick="Elder.askLogout()" aria-label="ออกจากระบบ"><i class="fa-solid fa-power-off"></i></button>
+        </div>
+      </header>
+      <div class="e-when"><div class="e-clock" id="e-clock">--:--</div><div class="e-date" id="e-date"></div></div>
     </div>
-    <div class="row">
-      <span class="badge" id="e-conn"><span class="dot"></span><span>กำลังเชื่อมต่อ</span></span>
-      <button class="btn btn-soft btn-icon" onclick="Elder.askLogout()" aria-label="ออกจากระบบ"><i class="fa-solid fa-power-off"></i></button>
-    </div>
-  </header>
+  </section>
+  <main class="e-wrap">
+    <section class="now" id="e-now" aria-label="ตอนนี้ต้องทำอะไร">
+      <img id="e-now-img" src="img/ok.webp" alt="">
+      <h2 id="e-now-h">กำลังโหลด</h2>
+      <div class="e-next" id="e-next" hidden></div>
+      <div class="now-b">
+        <button class="e-dose" id="e-dose" hidden onclick="Elder.doseNow()"><i class="fa-solid fa-capsules"></i> กินยาแล้ว</button>
+        <button class="e-checkin" id="e-checkin" hidden onclick="Elder.checkIn()"><i class="fa-solid fa-sun"></i> ตื่นแล้ว สบายดี</button>
+      </div>
+      <button class="e-out" id="e-out" hidden onclick="Y.go('out')"></button>
+      <button class="e-shout" id="e-shout-c" hidden onclick="Shout.tap()"></button>
+      <div class="e-day" id="e-day"></div>
+    </section>
   <div class="note bad e-notice" id="e-relogin" hidden><i class="fa-solid fa-key"></i><div class="grow"><b>ต้องเข้าสู่ระบบใหม่</b><div>ตอนนี้ส่งข้อมูลหาลูกหลานไม่ได้ ถ้าฉุกเฉินให้โทรตามเบอร์ด้านล่าง</div></div><button class="btn btn-primary" onclick="App.logout()">เข้าสู่ระบบ</button></div>
   <button class="note warn e-notice" id="e-sound" hidden style="width:calc(100% - 32px);text-align:left"><i class="fa-solid fa-volume-xmark"></i><div class="grow"><b>แตะตรงนี้เพื่อเปิดเสียงเตือน</b></div></button>
 
-  <main class="e-wrap">
-    <div class="e-main">
-      <section class="e-hero glaze" aria-label="เวลา">
-        <div class="e-clock" id="e-clock">--:--</div>
-        <div class="e-date" id="e-date"></div>
-        <div class="e-day" id="e-day"></div>
-        <button class="e-shout" id="e-shout-c" hidden onclick="Shout.tap()"></button>
-        <button class="e-out" id="e-out" hidden onclick="Y.go('out')"></button>
-        <div class="e-next" id="e-next" hidden></div>
-        <button class="e-checkin" id="e-checkin" hidden onclick="Elder.checkIn()"><i class="fa-solid fa-sun"></i> ตื่นแล้ว สบายดี</button>
-      </section>
-      <section class="card e-card-pills">
-        <div class="card-h"><h2 class="card-t"><i class="fa-solid fa-capsules"></i> ยาวันนี้</h2></div>
-        <div class="list" id="e-pills"></div>
-      </section>
+    <div class="e-faces" id="e-faces" hidden></div>
+    <div class="t4s">
+      <button class="t4 call" onclick="Elder.requestCall()"><img src="img/phone.webp" alt=""><b>ขอให้โทรหา</b><small>แจ้งเข้ามือถือลูกหลาน</small></button>
+      <button class="t4 wat" onclick="Elder.drinkWater()"><img src="img/water.webp" alt=""><b id="e-water-t">ดื่มน้ำ</b><span class="cups" id="e-water-bar" aria-hidden="true"></span></button>
+      <button class="t4 hea" onclick="Elder.openHealth()"><img src="img/heart.webp" alt=""><b>สุขภาพ</b><small>จดความดันและน้ำตาล</small></button>
+      <button class="t4 alb" onclick="Elder.openGallery()"><img id="e-alb" src="img/art.webp" alt=""><b>อัลบั้มรูป</b><small>รูปที่ลูกหลานส่งมา</small></button>
+      <button class="t4 mor" onclick="Elder.openMore()"><img src="img/more.webp" alt=""><b>อื่น ๆ</b><small>เสียงหลาน วิทยุ รูป เกม</small><span class="cnt" id="e-more-n" hidden></span></button>
     </div>
-    <div class="e-side">
-      <div class="e-faces" id="e-faces" hidden></div>
-      <div class="e-tiles">
-        <button class="tile call" onclick="Elder.requestCall()"><i class="fa-solid fa-phone"></i><span>ขอให้ลูกหลานโทรหา<small>ส่งข้อความเข้ามือถือลูกหลาน</small></span></button>
-        <button class="tile big" onclick="Elder.drinkWater()"><span id="e-water-t">ดื่มน้ำ</span><span class="cups" id="e-water-bar" aria-hidden="true"></span></button>
-        <button class="tile big" onclick="Elder.openHealth()"><i class="fa-solid fa-heart-pulse"></i>บันทึกสุขภาพ</button>
-        <button class="tile half warn" onclick="Elder.openScam()"><i class="fa-solid fa-user-shield"></i>มีคนโทรมาน่าสงสัย</button>
-        <button class="tile half bad" onclick="Guide.open()"><i class="fa-solid fa-kit-medical"></i>คู่มือฉุกเฉิน</button>
-        <button class="tile half" id="e-voice-tile" style="grid-column:1/-1" hidden onclick="Listen.open()"><i class="fa-solid fa-microphone"></i>สั่งด้วยเสียง</button>
-        <button class="tile" onclick="Elder.openClips()"><i class="fa-solid fa-microphone-lines"></i>ข้อความเสียง<span class="cnt" id="e-clip-n" hidden></span></button>
-        <button class="tile" onclick="Move.open()"><i class="fa-solid fa-person-walking"></i>บริหารร่างกาย</button>
-        <button class="tile" onclick="Elder.openCal()"><i class="fa-regular fa-calendar"></i>วันสำคัญ</button>
-        <button class="tile" onclick="UI.open('e-mood')"><span class="mood-now" id="e-mood-ic"><i class="fa-regular fa-face-smile"></i></span><span id="e-mood-t">อารมณ์วันนี้</span></button>
-        <button class="tile s4" onclick="Elder.openGallery()"><i class="fa-regular fa-images"></i>อัลบั้มรูป</button>
-        <button class="tile" id="e-radio-tile" onclick="Elder.toggleRadio()"><i class="fa-solid fa-radio"></i><span id="e-radio-t">ฟังวิทยุ</span></button>
-        <button class="tile" onclick="Game.open()"><i class="fa-solid fa-puzzle-piece"></i>ฝึกสมอง</button>
-        <button class="tile" onclick="Elder.openMedical()"><i class="fa-regular fa-id-card"></i>ประวัติของฉัน</button>
-        <button class="tile" onclick="Elder.testSystem()"><i class="fa-solid fa-volume-high"></i>ทดสอบระบบ</button>
-        <button class="tile" id="e-more-tile" hidden onclick="Y.go('menu')"><i class="fa-solid fa-grip"></i>เมนูเพิ่มเติม</button>
+    <div class="slim">
+      <button onclick="Elder.openScam()"><i class="fa-solid fa-user-shield"></i>มีคนโทรมาน่าสงสัย</button>
+      <button class="gd" onclick="Guide.open()"><i class="fa-solid fa-kit-medical"></i>คู่มือฉุกเฉิน</button>
+      <button class="vc" id="e-voice-tile" hidden onclick="Listen.open()"><i class="fa-solid fa-microphone"></i>สั่งด้วยเสียง</button>
+    </div>
+    <div class="e-low">
+      <div>
+        <section class="card e-card-pills"><div class="card-h"><h2 class="card-t"><i class="fa-solid fa-capsules"></i> ยาวันนี้</h2></div><div class="list" id="e-pills"></div></section>
       </div>
-      <section class="card e-card-ap">
-        <div class="card-h"><h2 class="card-t"><i class="fa-regular fa-calendar-check"></i> นัดหมอ</h2></div>
-        <div class="list" id="e-appoints"></div>
-      </section>
-      <a class="e-rescue" id="e-rescue" href="tel:1669">
+      <div>
+        <section class="card e-card-ap"><div class="card-h"><h2 class="card-t"><i class="fa-regular fa-calendar-check"></i> นัดหมอ</h2></div><div class="list" id="e-appoints"></div></section>
+        <a class="e-rescue" id="e-rescue" href="tel:1669">
         <i class="fa-solid fa-truck-medical"></i>
         <div class="grow"><div id="e-rescue-name">หน่วยกู้ภัย</div><div class="num" id="e-rescue-phone">1669</div></div>
         <b>แตะเพื่อโทร</b>
       </a>
+      </div>
     </div>
   </main>
 
@@ -952,15 +1132,17 @@ body[data-app=near] #app-near{display:block}.near{max-width:520px;margin:0 auto;
         <div class="avatar" id="f-avatar"><i class="fa-solid fa-user"></i></div>
         <div class="grow">
           <button class="f-swap" onclick="Accts.open()" aria-label="สลับหรือเพิ่มคนที่ดูแล"><h1 class="f-name ellipsis" id="f-name">—</h1><i class="fa-solid fa-chevron-down" id="f-swap-i"></i></button>
-          <div class="row-wrap small"><span class="badge b-bad" id="f-online"><span class="dot"></span> ออฟไลน์</span><span class="badge" id="f-batt" hidden></span><span class="muted" id="f-last">ยังไม่ได้รับสัญญาณจากหน้าจอ</span></div>
+          <div class="row-wrap small"><span class="badge b-bad" id="f-online"><span class="dot"></span> ออฟไลน์</span><span class="badge" id="f-batt" hidden></span></div>
         </div>
       </div>
-      <div class="row">
-        <button class="btn btn-soft" onclick="Family.openNotify()"><i class="fa-solid fa-bell" id="f-bell"></i> แจ้งเตือน</button>
-        <button class="btn btn-soft btn-icon" onclick="Theme.toggle()" aria-label="สลับโหมดสว่างหรือมืด"><i class="fa-solid fa-circle-half-stroke"></i></button>
-        <button class="btn btn-soft btn-icon" onclick="App.logout()" aria-label="ออกจากระบบ"><i class="fa-solid fa-right-from-bracket"></i></button>
-      </div>
+      <div class="row"><button class="btn btn-soft btn-icon" onclick="Family.openNotify()" aria-label="ตั้งการแจ้งเตือน"><i class="fa-solid fa-bell" id="f-bell"></i></button></div>
     </header>
+    <nav class="f-tabs" role="tablist" aria-label="เมนูหลัก">
+      <button role="tab" data-tab="now" onclick="Tabs.go('now')"><i class="fa-solid fa-house"></i>วันนี้</button>
+      <button role="tab" data-tab="health" onclick="Tabs.go('health')"><i class="fa-solid fa-heart-pulse"></i>สุขภาพ</button>
+      <button role="tab" data-tab="help" onclick="Tabs.go('help')"><i class="fa-solid fa-people-carry-box"></i>ช่วยกัน</button>
+      <button role="tab" data-tab="set" onclick="Tabs.go('set')"><i class="fa-solid fa-gear"></i>ตั้งค่า</button>
+    </nav>
 
     <div id="f-sos" role="alert" hidden></div>
     <div id="f-callreq" role="alert" hidden></div>
@@ -971,10 +1153,16 @@ body[data-app=near] #app-near{display:block}.near{max-width:520px;margin:0 auto;
     <div id="f-suspended" class="alert-bar amber" hidden><i class="fa-solid fa-ban alert-ic"></i><div class="grow"><div class="t">บัญชีนี้ถูกระงับการใช้งาน</div>หน้าจอผู้สูงอายุจะใช้ได้เฉพาะปุ่มฉุกเฉิน กรุณาติดต่อผู้ให้บริการ</div><button class="btn" onclick="Family.openTicket()">แจ้งปัญหา</button></div>
 
     <div id="f-other" class="alert-bar red" role="alert" hidden></div>
-    <div class="note warn" id="f-trend" hidden><i class="fa-solid fa-chart-line"></i><span id="f-trend-t"></span></div>
-    <div class="row-wrap" id="f-day" hidden></div>
 
-    <section class="card today" aria-label="ภาพรวมวันนี้">
+    <div class="f-pane" data-p="now">
+      <section class="hi scene" aria-label="ตอนนี้เป็นอย่างไร">
+        <div class="pic" id="f-pic"></div>
+        <div class="sc-t"><div class="grow"><h2 id="f-hi-h">กำลังโหลด</h2><p id="f-hi-p"></p></div><img class="st" id="f-hi-i" src="img/ok.webp" alt=""></div>
+      </section>
+      <div class="qa2 qa"><button onclick="Call.start(true)"><i class="fa-solid fa-video"></i>วิดีโอคอล</button><button onclick="Call.start(false)"><i class="fa-solid fa-phone"></i>โทรเสียง</button></div>
+      <div class="note warn" id="f-trend" hidden><i class="fa-solid fa-chart-line"></i><span id="f-trend-t"></span></div>
+      <div class="row-wrap" id="f-day" hidden></div>
+      <section class="card today" aria-label="ภาพรวมวันนี้">
       <div class="today-dose glaze"><h2 id="f-dose-h">ยาวันนี้</h2><div class="dose-line" id="f-doses"></div></div>
       <div class="stats">
         <div class="stat"><div class="l"><i class="fa-solid fa-heart-pulse"></i> ความดันล่าสุด</div><div class="v" id="k-bp">—</div><div class="s" id="k-bp-s">ยังไม่มีข้อมูล</div></div>
@@ -983,36 +1171,17 @@ body[data-app=near] #app-near{display:block}.near{max-width:520px;margin:0 auto;
         <div class="stat"><div class="l"><i class="fa-solid fa-stethoscope"></i> ค่าที่ต้องระวัง</div><div class="v" id="k-flags">—</div><div class="s" id="k-flags-s"></div></div>
       </div>
     </section>
-
-    <div class="qa">
-      <button class="pri" onclick="Call.start(true)"><i class="fa-solid fa-video"></i>วิดีโอคอล</button>
-      <button class="pri" onclick="Call.start(false)"><i class="fa-solid fa-phone"></i>โทรเสียง</button>
-      <button onclick="Family.openHealth()"><i class="fa-solid fa-notes-medical"></i>ลงสุขภาพ</button>
-      <button onclick="Family.showChart()"><i class="fa-solid fa-chart-line"></i>กราฟ</button>
-      <button onclick="Family.openReport()"><i class="fa-regular fa-file-lines"></i>สรุปวัน</button>
-      <button onclick="Family.findDevice()"><i class="fa-solid fa-bullhorn"></i>หาเครื่อง</button>
-      <button class="last" onclick="Family.openTicket()"><i class="fa-solid fa-headset"></i>แจ้งปัญหา</button>
+      <div class="f-grid" style="grid-template-columns:minmax(0,1fr)"><section class="card">
+          <div class="card-h"><h2 class="card-t"><i class="fa-solid fa-clock-rotate-left"></i> กิจกรรมล่าสุด</h2><button class="btn btn-ghost btn-sm" onclick="Family.clearLog()">ล้าง</button></div>
+          <div class="log" id="f-log"></div>
+        </section></div>
+      <p class="small muted center" id="f-last">ยังไม่ได้รับสัญญาณจากหน้าจอ</p>
     </div>
 
-    <section class="card" aria-label="ผู้ช่วยดูแล"><div class="tools">
-      <button onclick="Care.openNotes()"><i class="fa-solid fa-book-open"></i>สมุดดูแล</button>
-      <button onclick="Clip.open()"><i class="fa-solid fa-microphone-lines"></i>ส่งเสียง</button>
-      <button onclick="Room.invite()"><i class="fa-solid fa-users"></i>สายกลุ่ม</button>
-      <button onclick="Care.openDocs()"><i class="fa-solid fa-folder-open"></i>เอกสารหมอ</button>
-      <button class="own" onclick="Care.openRoster()"><i class="fa-solid fa-user-clock"></i>เวรดูแล</button>
-      <button onclick="Care.openWeek()"><i class="fa-solid fa-chart-simple"></i>สรุป 7 วัน</button>
-      <button class="own" onclick="Care.openCal()"><i class="fa-regular fa-calendar"></i>วันสำคัญ</button>
-      <button class="own" onclick="Care.openMedia()"><i class="fa-solid fa-music"></i>เพลงและสวด</button>
-      <button onclick="Guide.open()"><i class="fa-solid fa-kit-medical"></i>คู่มือฉุกเฉิน</button>
-      <button class="own" onclick="Care.openEmg()"><i class="fa-solid fa-link"></i>ลิงก์ฉุกเฉิน</button>
-      <button class="own" onclick="Care.openCare()"><i class="fa-solid fa-sliders"></i>ตั้งค่าดูแล</button>
-      <button onclick="Watch.open()"><i class="fa-solid fa-stopwatch"></i>นาฬิกา</button>
-      <button onclick="Pay.open()" class="own"><i class="fa-solid fa-qrcode"></i>ต่ออายุ</button>
-    </div><button class="btn btn-primary btn-block mt" id="f-hub" onclick="Y.go('hub')"><i class="fa-solid fa-grip"></i> เครื่องมือเพิ่มเติม</button></section>
+    <div class="f-pane" data-p="health">
+      <section class="card tl hea" data-hub="2"><h2>จดและดูสุขภาพ</h2><div class="tools"><button class="nov" onclick="Family.openHealth()"><i class="fa-solid fa-notes-medical"></i>ลงสุขภาพ</button><button onclick="Family.showChart()"><i class="fa-solid fa-chart-line"></i>กราฟ</button><button onclick="Family.openReport()"><i class="fa-regular fa-file-lines"></i>สรุปวัน</button><button onclick="Care.openDocs()"><i class="fa-solid fa-folder-open"></i>เอกสารหมอ</button></div></section>
 
-    <div class="f-grid">
-      <div class="f-col">
-        <section class="card">
+      <div class="f-grid f-2"><section class="card">
           <div class="card-h"><h2 class="card-t"><i class="fa-solid fa-pills"></i> จัดการยา</h2><span class="badge b-ok" id="f-pill-sync"><i class="fa-solid fa-cloud"></i> ซิงก์อัตโนมัติ</span></div>
           <button class="btn btn-soft btn-block mb" onclick="Scan.open()"><i class="fa-solid fa-camera"></i> ถ่ายฉลากยา ให้กรอกอัตโนมัติ</button>
           <div class="grid-2"><input class="input" id="fp-name" placeholder="ชื่อยา"><input class="input" id="fp-qty" type="number" min="0" placeholder="จำนวนเม็ด"></div>
@@ -1022,15 +1191,43 @@ body[data-app=near] #app-near{display:block}.near{max-width:520px;margin:0 auto;
           <div class="divider"></div>
           <div class="list" id="f-pills"></div>
         </section>
+<section class="card">
+          <div class="card-h"><h2 class="card-t"><i class="fa-solid fa-calendar-check"></i> นัดหมายหมอ</h2></div>
+          <div class="grid-2"><input class="input" type="date" id="fa-date"><input class="input" type="time" id="fa-time"></div>
+          <input class="input mt" id="fa-text" placeholder="โรงพยาบาล / แพทย์ / แผนก">
+          <button class="btn btn-primary btn-block mt" onclick="Family.addAppoint()"><i class="fa-solid fa-plus"></i> เพิ่มนัดหมาย</button>
+          <div class="divider"></div>
+          <div class="list" id="f-appoints"></div>
+        </section></div>
+    </div>
 
-        <section class="card">
-          <div class="card-h"><h2 class="card-t"><i class="fa-solid fa-clock-rotate-left"></i> กิจกรรมล่าสุด</h2><button class="btn btn-ghost btn-sm" onclick="Family.clearLog()">ล้าง</button></div>
-          <div class="log" id="f-log"></div>
-        </section>
-      </div>
+    <div class="f-pane" data-p="help">
+      <section class="card tl " data-hub="3"><h2>ช่วยกันดูแล</h2><div class="tools"><button onclick="Care.openNotes()"><i class="fa-solid fa-book-open"></i>สมุดดูแล</button><button class="own" onclick="Care.openRoster()"><i class="fa-solid fa-calendar-days"></i>เวรดูแล</button><button onclick="Care.openWeek()"><i class="fa-solid fa-chart-simple"></i>สรุป 7 วัน</button></div></section>
 
-      <div class="f-col">
-        <section class="card">
+      <section class="card tl mor" data-hub="4"><h2>อยู่ใกล้กัน</h2><div class="tools"><button onclick="Clip.open()"><i class="fa-solid fa-microphone-lines"></i>ส่งเสียง</button><button onclick="Room.invite()"><i class="fa-solid fa-users"></i>สายกลุ่ม</button><button class="own" onclick="Care.openCal()"><i class="fa-regular fa-calendar"></i>วันสำคัญ</button><button class="own" onclick="Care.openMedia()"><i class="fa-solid fa-music"></i>เพลงและสวด</button></div></section>
+
+      <section class="card tl hea"><h2>เมื่อต้องรีบ</h2><div class="tools"><button onclick="Guide.open()"><i class="fa-solid fa-kit-medical"></i>คู่มือฉุกเฉิน</button><button class="own" onclick="Care.openEmg()"><i class="fa-solid fa-link"></i>ลิงก์ฉุกเฉิน</button><button class="nov" onclick="Family.findDevice()"><i class="fa-solid fa-bullhorn"></i>หาเครื่อง</button></div></section>
+
+      <div class="f-grid" style="grid-template-columns:minmax(0,1fr)"><section class="card">
+          <div class="card-h"><h2 class="card-t"><i class="fa-solid fa-display"></i> ควบคุมหน้าจอผู้สูงอายุ</h2></div>
+          <div class="row" style="margin-bottom:10px"><input class="input grow" id="fc-msg" placeholder="พิมพ์ข้อความ เช่น อีกครึ่งชั่วโมงหลานจะไปหานะ"><button class="btn btn-primary btn-icon" aria-label="ส่งข้อความ" onclick="Family.sendMessage()"><i class="fa-solid fa-paper-plane"></i></button></div>
+          <div class="row" style="margin-bottom:10px"><input class="input grow" id="fc-yt" placeholder="วางลิงก์ YouTube"><button class="btn btn-yt btn-icon" aria-label="เปิดวิดีโอบนหน้าจอ" onclick="Family.sendYouTube()"><i class="fa-solid fa-play"></i></button></div>
+          <div class="grid-2">
+            <label class="upload btn btn-soft"><i class="fa-regular fa-image"></i> ส่งรูปขึ้นอัลบั้ม<input type="file" accept="image/*" onchange="Family.sendPhoto(event)"></label>
+            <button class="btn btn-soft" id="fc-pillphoto" aria-pressed="false" onclick="Family.togglePillPhoto()"><i class="fa-solid fa-camera"></i> <span>ขอรูปยืนยันยา: ปิด</span></button>
+          </div>
+        </section></div>
+    </div>
+
+    <div class="f-pane" data-p="set">
+      <button class="gq" id="f-setq" hidden onclick="Y.go('setup')"><i class="fa-solid fa-qrcode"></i><span>ตั้งเครื่องผู้สูงอายุ<small>สแกนครั้งเดียว ไม่ต้องพิมพ์รหัส</small></span></button>
+      <section class="card tl wat" data-hub="0"><h2>หน้าจอผู้สูงอายุ</h2><div class="tools"><button class="own" onclick="Care.openCare()"><i class="fa-solid fa-sliders"></i>ตั้งค่าดูแล</button><button onclick="Watch.open()"><i class="fa-solid fa-stopwatch"></i>นาฬิกา</button></div></section>
+
+      <section class="card tl hea" data-hub="1"><h2>ความปลอดภัย</h2><div class="tools"></div></section>
+
+      <section class="card tl mor" data-hub="5"><h2>บัญชีและแอป</h2><div class="tools"><button class="own" onclick="Pay.open()"><i class="fa-solid fa-credit-card"></i>ต่ออายุ</button><button class="nov" onclick="Family.openTicket()"><i class="fa-solid fa-headset"></i>แจ้งปัญหา</button><button onclick="Theme.toggle()"><i class="fa-solid fa-circle-half-stroke"></i>สว่างหรือมืด</button><button onclick="App.logout()"><i class="fa-solid fa-right-from-bracket"></i>ออกจากระบบ</button></div></section>
+
+      <div class="f-grid" style="grid-template-columns:minmax(0,1fr)"><section class="card">
           <div class="card-h"><h2 class="card-t"><i class="fa-solid fa-user-doctor"></i> ประวัติส่วนตัว & กู้ภัย</h2></div>
           <div class="row mb">
             <div class="avatar" id="fp-photo" style="width:84px;height:84px;font-size:32px"><i class="fa-solid fa-user"></i></div>
@@ -1050,27 +1247,7 @@ body[data-app=near] #app-near{display:block}.near{max-width:520px;margin:0 auto;
             <label class="field"><span>เบอร์ฉุกเฉิน</span><input class="input" id="fp-rphone" type="tel" placeholder="1669"></label>
           </div>
           <button class="btn btn-primary btn-block" onclick="Family.saveProfile()"><i class="fa-solid fa-floppy-disk"></i> บันทึกและส่งขึ้นจอ</button>
-        </section>
-
-        <section class="card">
-          <div class="card-h"><h2 class="card-t"><i class="fa-solid fa-calendar-check"></i> นัดหมายหมอ</h2></div>
-          <div class="grid-2"><input class="input" type="date" id="fa-date"><input class="input" type="time" id="fa-time"></div>
-          <input class="input mt" id="fa-text" placeholder="โรงพยาบาล / แพทย์ / แผนก">
-          <button class="btn btn-primary btn-block mt" onclick="Family.addAppoint()"><i class="fa-solid fa-plus"></i> เพิ่มนัดหมาย</button>
-          <div class="divider"></div>
-          <div class="list" id="f-appoints"></div>
-        </section>
-
-        <section class="card">
-          <div class="card-h"><h2 class="card-t"><i class="fa-solid fa-display"></i> ควบคุมหน้าจอผู้สูงอายุ</h2></div>
-          <div class="row" style="margin-bottom:10px"><input class="input grow" id="fc-msg" placeholder="พิมพ์ข้อความ เช่น อีกครึ่งชั่วโมงหลานจะไปหานะ"><button class="btn btn-primary btn-icon" aria-label="ส่งข้อความ" onclick="Family.sendMessage()"><i class="fa-solid fa-paper-plane"></i></button></div>
-          <div class="row" style="margin-bottom:10px"><input class="input grow" id="fc-yt" placeholder="วางลิงก์ YouTube"><button class="btn btn-yt btn-icon" aria-label="เปิดวิดีโอบนหน้าจอ" onclick="Family.sendYouTube()"><i class="fa-solid fa-play"></i></button></div>
-          <div class="grid-2">
-            <label class="upload btn btn-soft"><i class="fa-regular fa-image"></i> ส่งรูปขึ้นอัลบั้ม<input type="file" accept="image/*" onchange="Family.sendPhoto(event)"></label>
-            <button class="btn btn-soft" id="fc-pillphoto" aria-pressed="false" onclick="Family.togglePillPhoto()"><i class="fa-solid fa-camera"></i> <span>ขอรูปยืนยันยา: ปิด</span></button>
-          </div>
-        </section>
-      </div>
+        </section></div>
     </div>
   </div>
 </section>
@@ -1614,7 +1791,7 @@ document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (
 const Theme = {
   key() { return document.body.dataset.app === 'elder' ? 'fc:theme:elder' : 'fc:theme'; },
   init() { this.set(store.get(this.key(), document.body.dataset.app !== 'elder' && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'), true); },
-  set(t, silent) { document.body.dataset.theme = t === 'light' ? 'light' : 'dark'; if (!silent) store.set(this.key(), t); const m = $('meta[name=theme-color]'); if (m) m.content = document.body.dataset.app === 'gate' ? '#0B4A40' : t === 'light' ? '#EAF1ED' : '#0A1512'; if (document.body.dataset.app === 'family' && Family.chart) Family.showChart(true); },
+  set(t, silent) { document.body.dataset.theme = t === 'light' ? 'light' : 'dark'; if (!silent) store.set(this.key(), t); const m = $('meta[name=theme-color]'); if (m) m.content = document.body.dataset.app === 'gate' ? (t === 'light' ? '#CFB283' : '#33432B') : t === 'light' ? (document.body.dataset.app === 'elder' ? '#CFB283' : '#F5EEE2') : '#0A1512'; if (document.body.dataset.app === 'family' && Family.chart) Family.showChart(true); },
   toggle() { this.set(document.body.dataset.theme === 'dark' ? 'light' : 'dark'); }
 };
 
@@ -2110,12 +2287,12 @@ const Gate = {
     const qp = new URLSearchParams(location.search), m = qp.get('mode');
     this.pick(['elder', 'family', 'admin'].indexOf(m) !== -1 ? m : (store.get('fc:lastmode', 'elder')));
     if (qp.has('kiosk')) $('#gate-tabs').hidden = true;
-    $('#g-id').value = store.get('fc:lastid', '') || '';
+    $('#g-id').value = store.get('fc:lastid', '') || ''; API.call({ action: 'ping' }, { raw: true }).then(r => { if (r.setup) { this.qs = true; this.pick(this.mode); } }).catch(() => {});
   },
   pick(m) {
     this.mode = m;
     $$('#gate-tabs [data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
-    $('#gate-user').hidden = m === 'admin'; $('#gate-admin').hidden = m !== 'admin'; $('#g-qr-btn').hidden = m === 'admin';
+    $('#gate-user').hidden = m === 'admin'; $('#gate-admin').hidden = m !== 'admin'; $('#g-qr-btn').hidden = m === 'admin'; $('#g-qr-t').innerHTML = m === 'elder' && this.qs ? 'สแกนจากมือถือลูกหลาน<small>ไม่ต้องพิมพ์รหัส</small>' : 'สแกนรหัสเครื่อง<small>แล้วใส่รหัสผ่านเอง</small>';
     $('#gate-sub').textContent = m === 'elder' ? 'สำหรับหน้าจอที่ตั้งไว้ให้ผู้สูงอายุใช้' : m === 'family' ? 'สำหรับมือถือของลูกหลาน' : 'สำหรับทีมงานที่ดูแลลูกค้า';
   },
   async login() {
@@ -2157,6 +2334,7 @@ const Gate = {
       await loadScript(LIBS.qrScan); box.innerHTML = '<div id="gate-qr-v"></div>';
       this.scanner = new Html5Qrcode('gate-qr-v');
       await this.scanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 230, height: 230 } }, txt => {
+        const k = /#s=([0-9a-f]{64})$/.exec(String(txt)); if (k) { if (this._su) return; this._su = true; this.scanner.stop().catch(() => {}); this.scanner = null; box.hidden = true; vibrate(40); Setup.go(k[1]).then(() => { this._su = false; }); return; }
         const m = String(txt).match(/ELDER_\d+/i); $('#g-id').value = (m ? m[0] : txt).toUpperCase();
         this.scanner.stop().catch(() => {}); this.scanner = null; box.hidden = true; vibrate(40); UI.toast('สแกนรหัสเครื่องสำเร็จ', 'ok'); $('#g-pass').focus();
       }, () => {});
@@ -4047,10 +4225,113 @@ Object.assign(Admin, {
   async saveShop() { const ln = $('#ap-line').value.trim(), r = await API.call({ action: 'shopSet', trial: $('#ap-trial').getAttribute('aria-pressed') === 'true', ref: +$('#ap-ref').value || 0, line: ln }); if (r.status !== 'success') return UI.toast(r.message, 'bad'); UI.toast(ln && !r.shop.line ? 'บันทึกแล้ว แต่ลิงก์ติดต่อใช้ไม่ได้ ต้องเป็น LINE หรือ Facebook' : 'บันทึกแล้ว', ln && !r.shop.line ? 'warn' : 'ok', 5000); this.loadShop(); }
 });
 /* =====================================================================
+   v4.1 หน้าจอใหม่: กรอบรูปครอบครัว การ์ด "ตอนนี้" แผ่น "อื่น ๆ" แท็บลูกหลาน สแกนตั้งเครื่อง
+   ===================================================================== */
+const ART = 'img/art.webp';
+/* รูปในกรอบ: สลับช้า ๆ ทีละรูป */
+const Pic = {
+  show(box, src) {
+    if (!box || box._s === src) return; box._s = src; const old = $$('img', box), im = new Image(); im.alt = '';
+    im.onload = () => { if (box._s !== src) return; box.appendChild(im); requestAnimationFrame(() => requestAnimationFrame(() => { im.classList.add('on'); old.forEach(o => { o.classList.remove('on'); setTimeout(() => o.remove(), 1500); }); })); };
+    im.onerror = () => { if (box._s === src && src !== ART) this.show(box, ART); }; im.src = src;
+  }
+};
+const now3 = k => 'img/' + k + '.webp';
+Object.assign(Elder, {
+  pics() { return this.frames && this.frames.length ? this.frames : this.photos.length ? this.photos : []; },
+  picTick() { const l = this.pics(), i = l.length ? Math.floor(Date.now() / 14000) % l.length : 0, s = l[i] || ART; Pic.show($('#e-fam'), s); const a = $('#e-alb'); if (a && a._s !== s) { a._s = s; a.src = s; } },
+  /* การ์ด "ตอนนี้": มีเรื่องเดียวที่ต้องทำ เรียงตามความสำคัญ */
+  nowDraw() {
+    const ck = !$('#e-checkin').hidden, cur = currentSlot(), due = cur ? this.pills.filter(p => p.slots.indexOf(cur) !== -1 && p.done.indexOf(cur) === -1) : [], st = pillStats(this.pills), ap = this.appoints.filter(a => a && a.date === today() && (!a.time || a.time >= hhmm()))[0], t = this.nextText(), n = $('#e-next');
+    let h, im, sub = t && !t.cls ? t.html : '';
+    if (due.length) { h = 'ถึงเวลายามื้อ' + slotLabel(cur) + ' ' + due.length + ' รายการ'; im = 'pill'; sub = esc(due.map(p => p.name).join(', ')); }
+    else if (ck) { h = 'ตื่นแล้วบอกลูกหลานหน่อยนะคะ'; im = 'sun'; }
+    else if (ap) { h = 'วันนี้มีนัดหมอ ' + esc(ap.time || ''); im = 'heart'; sub = esc(ap.text) + (sub ? '<br>' + sub : ''); }
+    else if (st.total && st.done >= st.total) { h = 'วันนี้กินยาครบแล้ว เก่งมากค่ะ'; im = 'ok'; }
+    else { h = 'ตอนนี้ไม่มีอะไรต้องทำค่ะ'; im = 'ok'; }
+    const c = $('#e-now'); c.classList.toggle('due', !!due.length); $('#e-now-h').textContent = h; n.hidden = !sub; n.innerHTML = sub; $('#e-dose').hidden = !due.length;
+    const g = $('#e-now-img'); if (g._k !== im) { g._k = im; g.src = now3(im); }
+  },
+  doseNow() { const k = currentSlot(); if (!k) return; const l = this.pills.filter(p => p.slots.indexOf(k) !== -1 && p.done.indexOf(k) === -1); if (l.length) this.remind(k, l); },
+  openMore() { UI.open('e-more'); }
+});
+{
+  const rn = Elder.renderNext, xr = Elder.xRender, ra = Elder.renderAppoints, st = Elder.start;
+  Elder.renderNext = function () { rn.apply(this, arguments); this.nowDraw(); };
+  Elder.renderAppoints = function () { ra.apply(this, arguments); this.nowDraw(); };
+  Elder.xRender = function () { xr.apply(this, arguments); this.nowDraw(); const n = (this.x.clips || []).filter(c => !c.heard).length, b = $('#e-more-n'); b.hidden = !n; b.textContent = n; };
+  Elder.start = function () { const r = st.apply(this, arguments); this.picTick(); setInterval(() => this.picTick(), 2000); return r; };
+  const ap = YE.apply; YE.apply = function () {
+    ap.apply(this, arguments); const l = EMENU.filter(m => Y.feat(m[0])), h = l.map(m => '<button class="tile" onclick="' + m[3] + '"><i class="fa-solid ' + m[2] + '"></i>' + m[1] + '</button>').join(''), b = $('#e-more-x'); if (b._h !== h) { b._h = h; b.innerHTML = h; } $('.t4.mor').classList.toggle('keep', !!l.length);
+  };
+  /* เลือกจากแผ่น "อื่น ๆ" แล้วแผ่นหุบเอง ยกเว้นวิทยุที่ต้องเห็นว่าเปิดอยู่ */
+  $('#e-more').addEventListener('click', e => { const b = e.target.closest('.tile'); if (b && b.id !== 'e-radio-tile') UI.close('e-more'); }, true);
+}
+
+/* ---------- แอปลูกหลาน: 4 แท็บ ---------- */
+const Tabs = {
+  L: ['now', 'health', 'help', 'set'],
+  go(t, keep) { if (this.L.indexOf(t) === -1) t = 'now'; document.body.dataset.ftab = t; $$('.f-tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t)); if (!keep) window.scrollTo(0, 0); },
+  /* เครื่องมือของแต่ละแท็บ ตามสิทธิ์ของคนที่เข้าใช้ */
+  hub() { $$('[data-hub]').forEach(el => { const L = el.dataset.hub.split(',').map(n => HUB[+n][1]).flat().filter(x => Y.can(x[3])); $$('.hb', el).forEach(b => b.remove()); $('.tools', el).insertAdjacentHTML('beforeend', L.map(x => '<button class="hb" onclick="Y.go(\'' + x[0] + '\')"><i class="fa-solid ' + x[2] + '"></i>' + x[1] + '</button>').join('')); el.hidden = !$$('.tools>button', el).some(b => getComputedStyle(b).display !== 'none'); }); $('#f-setq').hidden = Y.role !== 'owner' || !Y.caps.setup; }
+};
+Object.assign(Family, {
+  /* ประโยคแรกที่ลูกหลานเห็น: บอกเฉพาะสิ่งที่รู้จริง ไม่มีข้อมูลก็บอกว่ายังไม่รู้ */
+  hi() {
+    const nm = this.displayName() || 'ผู้สูงอายุ', d = today(), n = nowMin(), day = ((Care.d || {}).days || []).find(x => x.d === d) || {}, st = pillStats(this.pills), last = this.health[this.health.length - 1], fl = last && last.date === d ? healthFlags(last) : [];
+    const miss = SLOT_KEYS.filter(k => slotMin(k) + 30 <= n && this.pills.some(p => p.slots.indexOf(k) !== -1 && p.done.indexOf(k) === -1)), dose = st.total ? 'กินยาแล้ว ' + st.done + ' จาก ' + st.total + ' ครั้ง' : '', off = this.t0 && Date.now() - this.t0 > 30000 && !(this.lastBeat && Date.now() - this.lastBeat < 120000);
+    if (this.sosData) return ['phone', nm + 'ต้องการความช่วยเหลือ', 'ดูแถบสีแดงด้านบน แล้วติดต่อทันที'];
+    if (fl.length) return ['heart', fl[0], 'จากที่วัดวันนี้' + (last.time ? ' ' + last.time + ' น.' : '') + (dose ? ' ' + dose : '')];
+    if (miss.length) return ['pill', 'ยังไม่ได้กินยามื้อ' + miss.map(slotLabel).join(' และ '), day.in ? 'เช้านี้บอกว่าสบายดีเมื่อ ' + day.in + ' น.' : 'โทรไปเตือนได้จากปุ่มด้านล่าง'];
+    if (off) return ['phone', 'ติดต่อหน้าจอไม่ได้', this.lastBeat ? 'สัญญาณล่าสุด ' + thTime(this.lastBeat) + ' น.' : 'ดูว่าไฟและอินเทอร์เน็ตที่บ้านปกติไหม'];
+    if (day.in) return ['ok', nm + ' สบายดี', 'กดบอกเมื่อ ' + day.in + ' น.' + (dose ? ' ' + dose : '')];
+    if (st.done || this.water || this.mood) return ['ok', 'วันนี้' + nm + 'ใช้หน้าจอแล้ว', [dose, this.water ? 'ดื่มน้ำ ' + this.water + ' แก้ว' : ''].filter(Boolean).join(' ')];
+    return ['sun', 'วันนี้ยังไม่มีข่าวจาก' + nm, 'ยังไม่ได้กดว่าสบายดี ลองโทรไปคุยดู'];
+  },
+  hiDraw() { if (!this.t0) return; const h = this.hi(), g = $('#f-hi-i'); if (g._k !== h[0]) { g._k = h[0]; g.src = now3(h[0]); } $('#f-hi-h').textContent = h[1]; $('#f-hi-p').textContent = h[2]; Pic.show($('#f-pic'), this.profile.id_photo || ART); }
+});
+{
+  const wrap = (o, k, f) => { const g = o[k]; o[k] = function () { const r = g.apply(this, arguments); f.call(this); return r; }; };
+  ['renderKpis', 'renderHeader', 'showSOS', 'closeSOS', 'onBeat'].forEach(k => wrap(Family, k, Family.hiDraw)); wrap(Care, 'draw', () => Family.hiDraw()); wrap(Y, 'set', () => Tabs.hub());
+  const st = Family.start; Family.start = function () { this.t0 = Date.now(); Tabs.go('now', true); const r = st.apply(this, arguments); this.hiDraw(); setInterval(() => this.hiDraw(), 20000); return r; };
+}
+
+/* ---------- ตั้งเครื่องผู้สูงอายุด้วยการสแกนครั้งเดียว ---------- */
+VIEW.setup = {
+  t: 'ตั้งเครื่องผู้สูงอายุ', ic: 'fa-qrcode',
+  on() { this.k = null; this.done = false; this.make(); },
+  end() { clearInterval(this.tm); this.k = null; },
+  html() { return '<div class="qr" id="y-qr"><div style="width:230px;height:230px;display:grid;place-items:center;color:#5B4A30"><i class="fa-solid fa-circle-notch fa-spin fa-2x"></i></div></div><p class="center bold mt" id="y-qr-t" aria-live="polite">กำลังสร้าง QR</p><ol class="big-steps mt" style="font-size:1rem"><li>เปิด dulae.vercel.app หรือแอป FamilyCare บนเครื่องที่จะตั้งให้ผู้สูงอายุ</li><li>แตะ "สแกนจากมือถือลูกหลาน" แล้วส่อง QR นี้</li><li>เสร็จ ไม่ต้องพิมพ์รหัส</li></ol>' + Y.note('QR นี้เปิดข้อมูลทั้งบัญชีได้ อย่าถ่ายส่งให้คนอื่น ใช้ได้ครั้งเดียว', 'warn') + '<button class="btn btn-soft btn-block mt" id="y-qr-b" onclick="VIEW.setup.make()">สร้าง QR ใหม่</button>'; },
+  async make() {
+    clearInterval(this.tm); const b = $('#y-qr-b'); UI.busy(b, true, 'กำลังสร้าง'); const r = await API.call({ action: 'setupKey' }); UI.busy(b, false); if (Y.top() !== 'setup') return;
+    if (r.status !== 'success') { $('#y-qr-t').textContent = r.message || 'สร้างไม่สำเร็จ ลองใหม่'; return; }
+    try { await loadScript(LIBS.qrGen); } catch (e) { $('#y-qr-t').textContent = 'โหลดตัวสร้าง QR ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่'; return; }
+    const q = $('#y-qr'); if (!q) return; q.classList.remove('off'); q.innerHTML = ''; new QRCode(q, { text: CFG.HOME + '#s=' + r.key, width: 230, height: 230, correctLevel: QRCode.CorrectLevel.M }); this.k = r.key; this.exp = r.exp; this.n = 0; this.tick(); this.tm = setInterval(() => this.tick(), 1000);
+  },
+  async tick() {
+    const t = $('#y-qr-t'); if (!t) return clearInterval(this.tm); const s = Math.round((this.exp - API.now()) / 1000); if (s <= 0) { clearInterval(this.tm); this.k = null; $('#y-qr').classList.add('off'); t.textContent = 'QR หมดอายุแล้ว กดสร้างใหม่'; return; }
+    t.textContent = 'ใช้ได้อีก ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') + ' นาที';
+    if (++this.n % 5 === 0) { const r = await API.call({ action: 'setupState' }); if (r.status === 'success' && r.used && Y.top() === 'setup') { clearInterval(this.tm); this.k = null; $('#y-b').innerHTML = '<div class="center"><img src="' + now3('ok') + '" alt="" width="150" height="150"><h2>ตั้งเครื่องเสร็จแล้ว</h2><p class="muted mt">หน้าจอผู้สูงอายุพร้อมใช้ ข้อมูลยาและนัดหมอขึ้นให้เอง</p></div>'; Beep.tone(880, .2, .3); } }
+  }
+};
+const Setup = {
+  /* เปิดจากลิงก์: ให้แตะยืนยันหนึ่งครั้ง กันลิงก์ถูกใช้ไปโดยไม่ตั้งใจ และปลดล็อกเสียงของเบราว์เซอร์ */
+  page(key) {
+    document.body.dataset.app = 'near'; Theme.init(); history.replaceState(null, '', location.pathname); this.key = key; const s = Session.get() || {}, el = $('#near-b'); $('#near-t').textContent = 'FamilyCare';
+    el.innerHTML = '<div class="center"><img src="' + now3('sun') + '" alt="" width="150" height="150"><h2>ตั้งเครื่องนี้เป็นหน้าจอผู้สูงอายุ</h2><p class="muted mt mb">วางไว้ในที่ที่ท่านเห็นบ่อย และเสียบสายชาร์จไว้</p></div>' + (s.mode === 'family' || s.mode === 'admin' ? Y.note('เครื่องนี้เข้าแอป' + (s.mode === 'admin' ? 'แอดมิน' : 'ลูกหลาน') + 'อยู่ ถ้าทำต่อจะออกจากแอปนั้น', 'warn') : s.mode === 'elder' ? Y.note('เครื่องนี้เป็นหน้าจอผู้สูงอายุอยู่แล้ว ทำต่อเพื่อเข้าระบบใหม่', '') : '') + '<button class="btn btn-primary btn-block btn-lg mt" id="su-go" onclick="Setup.go()">เริ่มใช้เครื่องนี้</button><button class="btn btn-ghost btn-block" onclick="location.replace(location.pathname)">ไม่ใช่เครื่องนี้</button>'; App.ready();
+  },
+  async go(key) {
+    key = key || this.key; const b = $('#su-go'), old = Session.get() || {}; if (b) UI.busy(b, true, 'กำลังตั้งเครื่อง'); const r = await API.call({ action: 'setupClaim', key: key }, { raw: true }); if (b) UI.busy(b, false);
+    if (r.status !== 'success') { UI.toast(r.offline ? 'ต่ออินเทอร์เน็ตไม่ได้ ลองใหม่' : r.message, 'bad', 6000); return false; }
+    if (old.mode === 'family') { API.uid = old.id; API.token = old.token; await Promise.race([Accts.pushOff().then(() => Push.off()), new Promise(x => setTimeout(x, 3500))]).catch(() => {}); store.del('fc:accts'); }
+    store.del('fc:near'); store.set('fc:lastmode', 'elder'); store.set('fc:lastid', r.id); if (r.profile) store.set('fc:e:' + r.id + ':profile', r.profile); Session.set({ mode: 'elder', id: r.id, token: r.token, rt: r.rt || null, at: Date.now() }); UI.toast('ตั้งเครื่องเสร็จแล้ว', 'ok'); setTimeout(() => location.replace(location.pathname), 700); return true;
+  }
+};
+/* =====================================================================
    APP BOOT
    ===================================================================== */
 const Update = {
-  V: 'fc-v4.0.1', busy() { return !!(Call.pc || Room.on || Elder.sos || Elder.sosTimer || Family.sosData || UI.anyOpen()); },
+  V: 'fc-v4.1.0', busy() { return !!(Call.pc || Room.on || Elder.sos || Elder.sosTimer || Family.sosData || UI.anyOpen()); },
   async check() {
     if (!navigator.onLine || this.found) return; let m; try { m = /const V = '([^']+)'/.exec(await (await fetch('sw.js', { cache: 'no-store' })).text()); } catch (e) { return; } if (!m || m[1] === this.V) return; this.found = true;
     const b = document.createElement('button'); b.className = 'upd'; b.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i> มีรุ่นใหม่ แตะเพื่ออัปเดต'; b.onclick = () => { if (this.busy()) return UI.toast('รอจบสายหรือเหตุฉุกเฉินก่อน', 'warn'); location.reload(); }; document.body.appendChild(b);
@@ -4060,7 +4341,9 @@ const Update = {
 const App = {
   start() {
     Voice.init(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-    window.addEventListener('hashchange', () => { if (/^#[ej]=/.test(location.hash)) location.reload(); });
+    window.addEventListener('hashchange', () => { if (/^#[ejs]=/.test(location.hash)) location.reload(); });
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const su = /^#s=([0-9a-f]{64})$/.exec(location.hash); if (su) return Setup.page(su[1]);
     const jn = /^#j=([0-9a-f]{64})$/.exec(location.hash); if (jn) return Join.go(jn[1]);
     const nr = store.get('fc:near'), uq = new URLSearchParams(location.search); if (nr && !/^#e=/.test(location.hash) && (uq.get('mode') === 'near' || !(Session.get() || {}).mode || (uq.get('eid') === nr.id && !Accts.all().some(a => a.id === nr.id)))) return Near.start(nr);
     const em = /^#e=([0-9a-f]{64})$/.exec(location.hash); if (em) { Emg.show(em[1]); this.ready(); return; }

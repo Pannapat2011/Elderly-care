@@ -1,11 +1,12 @@
 /* FamilyCare service worker: เปิดได้แม้เน็ตหลุด + รับแจ้งเตือนฉุกเฉินแม้ปิดแอป */
-const V = 'fc-v4.0.1', SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/badge.png'];
+const V = 'fc-v4.1.0', SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/badge.png'];
 const CDN = ['https://cdn.jsdelivr.net/npm/mqtt@5.18.1/dist/mqtt.min.js', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css',
   'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/webfonts/fa-solid-900.woff2', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/webfonts/fa-regular-400.woff2'];
+const IMG = ['art', 'phone', 'water', 'heart', 'more', 'pill', 'sun', 'ok', 'home-w-d', 'home-w-n', 'home-m-d', 'home-m-n', 'home-p-d', 'home-p-n'].map(k => 'img/' + k + '.webp');   // ภาพหน้าจอ เก็บไว้ให้เห็นตอนเน็ตหลุด
 const CACHE_HOSTS = ['cdn.jsdelivr.net', 'unpkg.com', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'images.unsplash.com'];
 
 self.addEventListener('install', e => e.waitUntil((async () => {
-  const c = await caches.open(V); await c.addAll(SHELL); await Promise.all(CDN.map(u => c.add(u).catch(() => {}))); self.skipWaiting();
+  const c = await caches.open(V); await c.addAll(SHELL); await Promise.all(CDN.concat(IMG).map(u => c.add(u).catch(() => {}))); self.skipWaiting();
 })()));
 self.addEventListener('activate', e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith('fc-v') && k !== V) await caches.delete(k); await self.clients.claim();
